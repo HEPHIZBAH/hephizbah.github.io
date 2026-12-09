@@ -132,7 +132,9 @@ document.addEventListener('DOMContentLoaded', function () {
       var G = GROUPS[g];
       html += '<section aria-labelledby="g-' + g + '"><div class="group-title"><h2 class="t-h3" id="g-' + g + '">' + esc(G.name) + '</h2><p>' + esc(G.when) + '</p></div>' +
         '<p class="group-note">' + esc(G.note) + (items.some(function (d) { return d.status !== 'live'; }) ? ' Sites marked offline have since been taken down or changed hands, so they show the screenshot from launch.' : '') + '</p>' +
-        '<div class="grid-work">' + items.map(tile).join('') + '</div></section>';
+        '<div class="grid-work">' + items.map(tile).join('') + '</div>' +
+        (g === 'tbg' ? '<div class="callout" style="margin-top:32px"><div><h3 class="t-h3">Plus 80+ more client sites at TBG</h3><p class="muted" style="margin:8px 0 0">These six are a sample. My profile on The Business Growers website lists the wider set of projects I have built and managed there.</p></div><a class="btn btn--solid" href="https://thebusinessgrowers.com/our-team/meet-joy-udoh/" target="_blank" rel="noopener">See 80+ more projects</a></div>' : '') +
+        '</section>';
     });
     root.innerHTML = html || '<p class="lead">No projects match both filters. Pick a different platform or choose All work.</p>';
     countEl.textContent = shown === 1 ? 'Showing 1 project' : 'Showing ' + shown + ' projects';
