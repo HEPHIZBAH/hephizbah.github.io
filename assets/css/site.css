@@ -349,3 +349,5 @@ dialog.detail[open] { animation: pop .28s var(--ease); }
 .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; background: var(--night); color: var(--on-night); border-radius: var(--r); padding: 18px 20px; overflow: auto; line-height: 1.55; }
 .callout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--up); border-radius: var(--r); padding: clamp(22px, 3vw, 32px); }
 @media (max-width: 700px) { .callout { grid-template-columns: 1fr; } }
+.form[hidden] { display: none; }
+.form-done { align-self: start; align-content: start; }
