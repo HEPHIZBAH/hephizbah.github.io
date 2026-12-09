@@ -59,21 +59,47 @@
   window.JU = window.JU || {};
   window.JU.setScrollSpeed = setScrollSpeed;
 
-  /* Contact form composes an email in the visitor's own mail app */
+  /* Contact form: sends straight to Joy's inbox through FormSubmit (formsubmit.co).
+     If the service cannot be reached, it falls back to the visitor's own email app. */
+  var MAIL_TO = 'joyflourish2022@gmail.com';
   var form = document.querySelector('[data-mail-form]');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = form.querySelector('.err');
+      var btn = form.querySelector('button[type="submit"]');
       var name = form.elements.name.value.trim();
       var email = form.elements.email.value.trim();
+      var company = form.elements.company ? form.elements.company.value.trim() : '';
       var msg = form.elements.message.value.trim();
       if (!name || !email || !msg) { err.textContent = 'Add your name, email and a short message, then try again.'; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'That email address looks incomplete. Check it and try again.'; return; }
+      if (form.elements._honey && form.elements._honey.value) return;
       err.textContent = '';
+      btn.disabled = true; btn.textContent = 'Sending...';
       var subject = 'Portfolio enquiry from ' + name;
-      var body = msg + '\n\n' + name + '\n' + email + (form.elements.company && form.elements.company.value ? '\n' + form.elements.company.value : '');
-      window.location.href = 'mailto:joyflourish2022@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+      function fallback() {
+        var body = msg + '\n\n' + name + '\n' + email + (company ? '\n' + company : '');
+        err.textContent = 'The form could not send just now, so your email app is opening with the message filled in.';
+        btn.disabled = false; btn.textContent = 'Send message';
+        window.location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+
+      fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, company: company, message: msg, _subject: subject, _replyto: email, _template: 'table' })
+      })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (data) {
+          if (data && (data.success === true || data.success === 'true')) {
+            var done = document.querySelector('[data-form-done]');
+            form.hidden = true; form.style.display = 'none';
+            if (done) { done.hidden = false; done.focus(); }
+          } else { fallback(); }
+        })
+        .catch(fallback);
     });
   }
 
