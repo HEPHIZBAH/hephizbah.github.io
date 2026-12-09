@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work | Joy Udoh, Senior Web Developer</title>
+  <meta name="description" content="Client websites built and maintained by Joy Udoh at The Business Growers, Yildiz Cloud Consulting and in independent work. WordPress, Shopify, React and Laravel.">
+  <link rel="canonical" href="https://hephizbah.github.io/work/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work | Joy Udoh, Senior Web Developer">
+  <meta property="og:description" content="Client websites across managed IT, telecom, SaaS, e-commerce and nonprofits.">
+  <meta property="og:url" content="https://hephizbah.github.io/work/">
+  <meta property="og:image" content="https://hephizbah.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Joy Udoh, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      Joy Udoh
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/work/" aria-current="page">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/wordpress/">WordPress lab</a>
+      <a href="/landing-pages/">Landing pages</a>
+      <a class="btn btn--solid" href="/#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> / Work</p>
+      <h1 class="t-hero" style="max-width:16ch">Websites I have built and kept running</h1>
+      <p class="lead">Client sites from my agency, consulting and independent work. Open any project for the brief, the stack and the live site. Hover a screenshot to scroll the full page.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter by where I built it" data-filter="group">
+        <button class="filter" aria-pressed="true" data-value="all">All work</button>
+        <button class="filter" aria-pressed="false" data-value="tbg">The Business Growers</button>
+        <button class="filter" aria-pressed="false" data-value="yildiz">Yildiz Cloud Consulting</button>
+        <button class="filter" aria-pressed="false" data-value="indie">Independent and earlier</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by platform" data-filter="platform" style="margin-top:-16px">
+        <button class="filter" aria-pressed="true" data-value="all">Any platform</button>
+        <button class="filter" aria-pressed="false" data-value="wordpress">WordPress</button>
+        <button class="filter" aria-pressed="false" data-value="shopify">Shopify</button>
+        <button class="filter" aria-pressed="false" data-value="react">React</button>
+        <button class="filter" aria-pressed="false" data-value="laravel">Laravel</button>
+        <button class="filter" aria-pressed="false" data-value="custom">Custom platforms</button>
+      </div>
+      <p class="muted small" aria-live="polite" data-count></p>
+
+      <div data-groups></div>
+      <noscript><p>The project list needs JavaScript. You can also see my selected work on the <a href="/">home page</a>.</p></noscript>
+    </div>
+  </section>
+</main>
+
+<dialog class="detail" aria-labelledby="d-title">
+  <button class="close" type="button" aria-label="Close project details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="detail-in">
+    <div class="detail-shot"><img alt="" data-d="img"></div>
+    <div class="detail-body">
+      <p class="feature-meta" data-d="meta"></p>
+      <h2 id="d-title" data-d="name"></h2>
+      <p data-d="summary"></p>
+      <div data-d="extra"></div>
+      <div class="btn-row" data-d="actions"></div>
+    </div>
+  </div>
+</dialog>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> Joy Udoh. Client names and sites belong to their owners and are shown as examples of my work.</span>
+    <span><a href="/">Home</a> &nbsp; <a href="/wordpress/">WordPress lab</a> &nbsp; <a href="/landing-pages/">Landing pages</a></span>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/projects.js" defer></script>
+<script defer>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var DATA = window.JU_WORK, GROUPS = window.JU_GROUPS;
+  var IMG = '/assets/img/work/';
+  var root = document.querySelector('[data-groups]');
+  var countEl = document.querySelector('[data-count]');
+  var state = { group: 'all', platform: 'all' };
+  var PLATFORM = { wordpress: 'WordPress', shopify: 'Shopify', react: 'React', laravel: 'Laravel', custom: 'Custom platform' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function tile(d) {
+    var src = IMG + (d.full || d.img);
+    var live = d.status === 'live';
+    return '<article class="tile" data-group="' + d.group + '" data-platform="' + d.platform + '">' +
+      '<button class="open" type="button" data-id="' + d.id + '" aria-label="Open details for ' + esc(d.name) + '">' +
+        '<div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">' + esc(d.domain) + '</span></div>' +
+        '<div class="frame-view"><img ' + (d.full ? 'class="scrolls" ' : '') + 'src="' + src + '" alt="' + esc(d.name) + ' website" loading="lazy" decoding="async"></div></div>' +
+      '</button>' +
+      '<div><h3>' + esc(d.name) + '</h3><p>' + esc(d.sector) + (d.loc ? ', ' + esc(d.loc) : '') + '</p></div>' +
+      '<div class="tile-foot">' +
+        (live ? '<span class="badge badge--live">Live</span>' : '<span class="badge badge--off">Offline now</span>') +
+        '<span class="muted">' + esc(PLATFORM[d.platform] || '') + '</span>' +
+        (live ? '<a href="https://' + esc(d.domain) + '" target="_blank" rel="noopener">Visit site<span class="sr-only"> ' + esc(d.name) + ' (opens in a new tab)</span></a>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    var html = '', shown = 0;
+    Object.keys(GROUPS).forEach(function (g) {
+      if (state.group !== 'all' && state.group !== g) return;
+      var items = DATA.filter(function (d) { return d.group === g && (state.platform === 'all' || d.platform === state.platform); });
+      if (!items.length) return;
+      items.sort(function (a, b) { return (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1); });
+      shown += items.length;
+      var G = GROUPS[g];
+      html += '<section aria-labelledby="g-' + g + '"><div class="group-title"><h2 class="t-h3" id="g-' + g + '">' + esc(G.name) + '</h2><p>' + esc(G.when) + '</p></div>' +
+        '<p class="group-note">' + esc(G.note) + (items.some(function (d) { return d.status !== 'live'; }) ? ' Sites marked offline have since been taken down or changed hands, so they show the screenshot from launch.' : '') + '</p>' +
+        '<div class="grid-work">' + items.map(tile).join('') + '</div></section>';
+    });
+    root.innerHTML = html || '<p class="lead">No projects match both filters. Pick a different platform or choose All work.</p>';
+    countEl.textContent = shown === 1 ? 'Showing 1 project' : 'Showing ' + shown + ' projects';
+    root.querySelectorAll('img.scrolls').forEach(function (img) { window.JU.setScrollSpeed(img); });
+  }
+
+  document.querySelectorAll('[data-filter]').forEach(function (bar) {
+    var key = bar.getAttribute('data-filter');
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('.filter'); if (!b) return;
+      bar.querySelectorAll('.filter').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      state[key] = b.getAttribute('data-value');
+      render();
+    });
+  });
+
+  /* Project detail dialog */
+  var dlg = document.querySelector('dialog.detail');
+  var lastFocus = null;
+  function q(k) { return dlg.querySelector('[data-d="' + k + '"]'); }
+  function open(id) {
+    var d = DATA.filter(function (x) { return x.id === id; })[0]; if (!d) return;
+    var G = GROUPS[d.group];
+    var img = q('img'); img.src = IMG + (d.full || d.img); img.alt = (d.full ? 'Full homepage of ' : 'Homepage of ') + d.name;
+    dlg.querySelector('.detail-shot').scrollTop = 0;
+    q('meta').innerHTML = '<strong>' + esc(G.name) + '</strong>, ' + esc(G.when);
+    q('name').textContent = d.name;
+    q('summary').textContent = d.summary;
+    var x = '<dl>';
+    x += '<dt>Sector</dt><dd>' + esc(d.sector) + '</dd>';
+    if (d.loc) x += '<dt>Location</dt><dd>' + esc(d.loc) + '</dd>';
+    x += '<dt>My role</dt><dd>' + esc(d.role || 'Build and ongoing maintenance as part of the TBG web team') + '</dd>';
+    x += '<dt>Stack</dt><dd>' + esc(d.stack.join(', ')) + '</dd>';
+    if (d.headline) x += '<dt>Hero line</dt><dd>' + esc(d.headline) + '</dd>';
+    x += '</dl>';
+    if (d.services) x += '<p class="feature-meta"><strong>Services on the site</strong></p><ul class="chips">' + d.services.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+    if (d.palette) x += '<p class="feature-meta"><strong>Brand palette</strong></p><div class="palette">' + d.palette.map(function (c) { return '<span style="background:' + c + '" title="' + c + '"></span>'; }).join('') + '</div>';
+    q('extra').innerHTML = x;
+    q('actions').innerHTML = d.status === 'live'
+      ? '<a class="btn btn--solid" href="https://' + esc(d.domain) + '" target="_blank" rel="noopener">Visit ' + esc(d.domain) + '</a>'
+      : '<p class="muted small" style="margin:0">This site is no longer online. The screenshot is from launch.</p>';
+    lastFocus = document.activeElement;
+    dlg.showModal();
+  }
+  root.addEventListener('click', function (e) { var b = e.target.closest('button.open'); if (b) open(b.getAttribute('data-id')); });
+  dlg.querySelector('.close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (lastFocus) lastFocus.focus(); });
+
+  render();
+});
+</script>
+</body>
+</html>

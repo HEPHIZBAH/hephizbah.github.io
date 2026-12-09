@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Web Vitals Clinic, live session | Fieldnotes (template)</title>
+<meta name="description" content="Event and webinar registration template with a live countdown, agenda, speaker cards and a calendar download. Built by Joy Udoh.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Syne";src:url("../fonts/syne.woff2") format("woff2");font-weight:400 800;font-display:swap}@font-face{font-family:"Karla";src:url("../fonts/karla.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--plum:#2A1B3D;--plum-2:#3B2756;--orange:#FF8A3D;--peach:#FFD8BE;--cream:#FFF6EE;--ink:#2A1B3D;--muted:#6E5E80;--line:#E9DCEF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.6 Karla,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2,h3{font-family:Syne,sans-serif;margin:0;line-height:1.02;letter-spacing:-.02em}
+a{color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.hero{background:var(--plum);color:#fff;padding:28px 0 0;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:800 22px Syne;text-decoration:none}
+.when{font-weight:700;color:var(--peach)}
+.hero-grid{display:grid;grid-template-columns:1.5fr .7fr;gap:48px;padding:64px 0 72px;align-items:end}
+.kicker{display:inline-block;background:var(--orange);color:var(--plum);font-weight:700;border-radius:6px;padding:4px 12px;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,6vw,84px);font-weight:800;max-width:12ch}
+.hero p{font-size:21px;color:#D9CFE6;max-width:30em;margin:24px 0 0}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.count div{background:var(--plum-2);border-radius:14px;padding:16px 8px;text-align:center}
+.count b{display:block;font:800 clamp(30px,3.6vw,44px)/1 Syne;font-variant-numeric:tabular-nums;color:#fff}
+.count span{font-size:14px;color:#C4B6D6}
+.count-label{margin:0 0 12px;color:#C4B6D6;font-weight:700}
+.ticker{background:var(--orange);color:var(--plum);font:700 18px Syne;white-space:nowrap;overflow:hidden;padding:12px 0}
+.ticker div{display:inline-block;animation:slide 30s linear infinite;padding-left:100%}
+@keyframes slide{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:24px}}
+.main{display:grid;grid-template-columns:1fr 400px;gap:56px;padding-top:80px;padding-bottom:80px}
+.main>*{min-width:0}
+.main h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:20px}
+.agenda{list-style:none;padding:0;margin:0 0 56px}
+.agenda li{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:18px 0;border-top:2px solid var(--line)}
+.agenda time{font:700 18px Syne;color:#B5470F}
+.agenda h3{font:700 20px Karla;letter-spacing:0;margin-bottom:4px}
+.agenda p{margin:0;color:var(--muted)}
+.speakers{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sp{background:#fff;border-radius:18px;padding:22px;display:flex;gap:16px;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 22px Syne;color:#fff}
+.sp h3{font:700 19px Karla;letter-spacing:0}
+.sp p{margin:2px 0 0;color:var(--muted);font-size:15px}
+aside{position:sticky;top:20px;align-self:start}
+.reg{background:#fff;border-radius:22px;padding:28px;box-shadow:0 30px 70px -40px rgba(42,27,61,.6)}
+.reg h2{font-size:28px;margin-bottom:6px}
+.reg .seats{color:var(--muted);margin:0 0 18px;font-size:16px}
+.reg .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.reg .bar i{display:block;height:100%;width:72%;background:var(--orange)}
+.f{display:grid;gap:6px;font-weight:700;font-size:15px;margin-bottom:14px}
+.f input,.f select{font:500 16px Karla;padding:12px 14px;border:2px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}
+.f input:focus,.f select:focus{outline:none;border-color:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--plum);color:#fff;font:700 18px Karla;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--plum-2)}
+.btn.alt{background:var(--orange);color:var(--plum)}
+.small{font-size:14px;color:var(--muted);margin:12px 0 0}
+.done{display:none}
+.done p{color:var(--muted)}
+footer{background:var(--plum);color:#C4B6D6;padding:22px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:960px){.hero-grid,.main{grid-template-columns:1fr}aside{position:static}.speakers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><a class="logo" href="#">fieldnotes.</a><span class="when" data-when-label></span></div>
+  <div class="hero-grid">
+    <div>
+      <span class="kicker">Free live session, 60 minutes</span>
+      <h1>The Core Web Vitals Clinic</h1>
+      <p>Bring your slowest page. We fix real sites live: images, fonts, scripts and caching, with the before and after numbers on screen.</p>
+    </div>
+    <div>
+      <p class="count-label">Starts in</p>
+      <div class="count" role="timer" aria-live="off">
+        <div><b data-d>00</b><span>days</span></div><div><b data-h>00</b><span>hours</span></div><div><b data-m>00</b><span>mins</span></div><div><b data-s>00</b><span>secs</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ticker" aria-hidden="true"><div>LCP under 2.5s &nbsp;&#9670;&nbsp; INP under 200ms &nbsp;&#9670;&nbsp; CLS under 0.1 &nbsp;&#9670;&nbsp; Live audits &nbsp;&#9670;&nbsp; WordPress, Shopify and Webflow &nbsp;&#9670;&nbsp; Recording sent to every registrant &nbsp;&#9670;&nbsp; LCP under 2.5s &nbsp;&#9670;&nbsp; INP under 200ms</div></div>
+</header>
+
+<main class="wrap main">
+  <div>
+    <h2>What we cover</h2>
+    <ol class="agenda">
+      <li><time>0:00</time><div><h3>Reading the field data</h3><p>Where your Core Web Vitals numbers come from and which page to fix first.</p></div></li>
+      <li><time>0:15</time><div><h3>Largest Contentful Paint</h3><p>Hero images, font loading and server response, fixed on a real WordPress site.</p></div></li>
+      <li><time>0:30</time><div><h3>Interaction to Next Paint</h3><p>Finding the script that blocks the main thread, and what to defer.</p></div></li>
+      <li><time>0:45</time><div><h3>Your pages, live</h3><p>Attendees submit URLs. We audit as many as the time allows.</p></div></li>
+    </ol>
+    <h2>Hosts</h2>
+    <div class="speakers">
+      <div class="sp"><div class="av" style="background:#FF8A3D;color:#2A1B3D">AM</div><div><h3>Ada Mensah</h3><p>Performance engineer, sample speaker</p></div></div>
+      <div class="sp"><div class="av" style="background:#3B2756">TR</div><div><h3>Tomas Reyes</h3><p>WordPress lead, sample speaker</p></div></div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="reg" id="register">
+      <form id="regform" novalidate>
+        <h2>Save your seat</h2>
+        <p class="seats">Live seats are limited to 500. Everyone gets the recording.</p>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <label class="f">Name<input name="name" autocomplete="name" required></label>
+        <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="f">Your platform<select name="platform"><option>WordPress</option><option>Shopify</option><option>Webflow</option><option>Something else</option></select></label>
+        <button class="btn" type="submit">Register free</button>
+        <p class="small" aria-live="polite" data-msg>We send one reminder the day before. Unsubscribe any time.</p>
+      </form>
+      <div class="done" data-done tabindex="-1">
+        <h2>You are in.</h2>
+        <p>Your joining link is on its way. Add the session to your calendar so you do not miss it.</p>
+        <a class="btn alt" href="#" data-ics download="core-web-vitals-clinic.ics">Add to calendar</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer><div class="wrap"><span>Fieldnotes and the hosts are fictional. Event page template by <a href="/">Joy Udoh</a>.</span><a href="/landing-pages/">All templates</a></div></footer>
+
+<script>
+(function(){
+  /* Event is always next Thursday at 16:00 UTC, so the demo never shows a finished countdown */
+  var now=new Date(),start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),16));
+  var add=(4-start.getUTCDay()+7)%7||7;start.setUTCDate(start.getUTCDate()+add);
+  var end=new Date(start.getTime()+3600000);
+  document.querySelector('[data-when-label]').textContent=start.toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+  var el={d:document.querySelector('[data-d]'),h:document.querySelector('[data-h]'),m:document.querySelector('[data-m]'),s:document.querySelector('[data-s]')};
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){var ms=Math.max(0,start-new Date()),s=Math.floor(ms/1000);el.d.textContent=pad(Math.floor(s/86400));el.h.textContent=pad(Math.floor(s%86400/3600));el.m.textContent=pad(Math.floor(s%3600/60));el.s.textContent=pad(s%60);}
+  tick();setInterval(tick,1000);
+  function ics(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
+  var cal=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//fieldnotes//clinic//EN','BEGIN:VEVENT','UID:cwv-clinic@fieldnotes.example','DTSTAMP:'+ics(new Date()),'DTSTART:'+ics(start),'DTEND:'+ics(end),'SUMMARY:The Core Web Vitals Clinic (live)','DESCRIPTION:Joining link arrives by email.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  document.querySelector('[data-ics]').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(cal);
+  var f=document.getElementById('regform'),msg=f.querySelector('[data-msg]'),done=document.querySelector('[data-done]');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.elements.name.value.trim()){msg.textContent='Add your name to register.';f.elements.name.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)){msg.textContent='Add a valid email so we can send your link.';f.email.focus();return;}
+    f.style.display='none';done.style.display='block';done.focus();
+  });
+})();
+</script>
+</body>
+</html>

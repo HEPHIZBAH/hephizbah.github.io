@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WordPress lab | Joy Udoh, Senior Web Developer</title>
+  <meta name="description" content="Open a live WordPress dashboard with Joy Udoh's custom block theme, two custom plugins and a client-style plugin stack. Runs in your browser with WordPress Playground.">
+  <link rel="canonical" href="https://hephizbah.github.io/wordpress/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WordPress lab | Joy Udoh">
+  <meta property="og:description" content="A live WordPress dashboard with my theme and plugins, one click away.">
+  <meta property="og:url" content="https://hephizbah.github.io/wordpress/">
+  <meta property="og:image" content="https://hephizbah.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    .launch { background: #1D6990; color: #fff; border-radius: var(--r-lg); padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+    .launch h2 { color: #fff; }
+    .launch p { color: #fff; margin: 12px 0 0; }
+    .launch .btn--solid { background: #fff; border-color: #fff; color: #0f4a66; }
+    .launch .btn--solid:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+    .launch .btn--light { border-color: rgba(255,255,255,.7); }
+    .launch ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .launch li { display: flex; gap: 10px; align-items: baseline; color: #fff; }
+    .launch li b { color: #fff; }
+    .launch li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); transform: translateY(-2px); }
+    .what { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .what .card { display: flex; flex-direction: column; gap: 12px; }
+    .what .card ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 15px; }
+    .what .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; font-weight: 600; }
+    .plugins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .plugins div { background: var(--paper); padding: 18px; }
+    .plugins b { display: block; font-family: var(--display); font-size: 17px; }
+    .plugins span { font-size: 14px; color: var(--ink-2); }
+    .tour { counter-reset: t; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .tour li { counter-increment: t; display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; }
+    .tour li::before { content: counter(t); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; }
+    .tour code, .card code { font-size: 14px; background: var(--paper-2); padding: 1px 6px; border-radius: 4px; }
+    @media (max-width: 900px) { .launch, .what { grid-template-columns: 1fr; } .plugins { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Joy Udoh, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      Joy Udoh
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/work/">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/wordpress/" aria-current="page">WordPress lab</a>
+      <a href="/landing-pages/">Landing pages</a>
+      <a class="btn btn--solid" href="/#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> / WordPress lab</p>
+      <h1 class="t-hero" style="max-width:16ch">A live WordPress site you can log in to</h1>
+      <p class="lead">This lab boots a real WordPress install in your browser, already logged in as admin, with my custom block theme, two plugins I wrote and the plugin stack I run on client sites. Click around, edit, break things. It resets every time you open it.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="launch">
+        <div>
+          <h2 class="t-h2">Open the lab</h2>
+          <p>Runs on WordPress Playground, the official in-browser WordPress from the WordPress.org project. First load takes about a minute while plugins install. Works best in Chrome, Edge or Firefox on a laptop.</p>
+          <div class="btn-row" style="margin-top:24px">
+            <a class="btn btn--solid" href="https://playground.wordpress.net/?blueprint-url=https://hephizbah.github.io/wordpress/blueprint.json" target="_blank" rel="noopener">Open the dashboard</a>
+            <a class="btn btn--light" href="https://playground.wordpress.net/?blueprint-url=https://hephizbah.github.io/wordpress/blueprint-site.json" target="_blank" rel="noopener">View the demo site</a>
+          </div>
+        </div>
+        <ul>
+          <li><span><b>Demo site:</b> Northline IT, a fictional managed IT company</span></li>
+          <li><span><b>Login:</b> automatic, as an administrator</span></li>
+          <li><span><b>Cost to you:</b> nothing, no account needed</span></li>
+          <li><span><b>Data:</b> stays in your browser and is wiped on reload</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="inside">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="t-h2" id="inside">What is inside</h2>
+        <p>All three are open source in this repository. Download the zip and install it on any WordPress 6.4+ site.</p>
+      </div>
+      <div class="what">
+        <div class="card">
+          <h3>Joy Studio theme</h3>
+          <p>A block theme for service businesses, editable end to end in the Site Editor.</p>
+          <ul>
+            <li>Design tokens in <code>theme.json</code>: palette, fluid type, spacing</li>
+            <li>Header, footer and page templates</li>
+            <li>Hero, services, proof and call to action patterns</li>
+            <li>Card and checklist block styles</li>
+          </ul>
+          <div class="links"><a href="/wordpress/downloads/joy-studio.zip" download>Download zip</a><a href="https://github.com/HEPHIZBAH/hephizbah.github.io/tree/main/wordpress/src/themes/joy-studio" target="_blank" rel="noopener">Read the code</a></div>
+        </div>
+        <div class="card">
+          <h3>Site Care Toolkit</h3>
+          <p>The checklist I run on every site I maintain, turned into a plugin.</p>
+          <ul>
+            <li>Dashboard health report scored out of 100</li>
+            <li>Checks core, PHP, updates, HTTPS, debug and search visibility</li>
+            <li>Switches for XML-RPC, version hiding, file editor lock, emoji and revisions</li>
+            <li>Settings API, capability checks, escaped output</li>
+          </ul>
+          <div class="links"><a href="/wordpress/downloads/joy-site-care.zip" download>Download zip</a><a href="https://github.com/HEPHIZBAH/hephizbah.github.io/tree/main/wordpress/src/plugins/joy-site-care" target="_blank" rel="noopener">Read the code</a></div>
+        </div>
+        <div class="card">
+          <h3>Project Showcase</h3>
+          <p>A portfolio system for agency and freelancer sites.</p>
+          <ul>
+            <li>Projects post type with a Platform taxonomy</li>
+            <li>Client, URL, year and result fields with nonce-checked saving</li>
+            <li>Fields exposed in the REST API</li>
+            <li><code>[joy_projects]</code> shortcode with platform filters</li>
+          </ul>
+          <div class="links"><a href="/wordpress/downloads/joy-projects.zip" download>Download zip</a><a href="https://github.com/HEPHIZBAH/hephizbah.github.io/tree/main/wordpress/src/plugins/joy-projects" target="_blank" rel="noopener">Read the code</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="stack">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="t-h2" id="stack">The plugin stack</h2>
+        <p>Installed from WordPress.org on every boot, the same tools I set up and maintain on client sites.</p>
+      </div>
+      <div class="plugins">
+        <div><b>Elementor</b><span>Page building for marketing teams</span></div>
+        <div><b>Yoast SEO</b><span>Titles, schema and sitemaps</span></div>
+        <div><b>Advanced Custom Fields</b><span>Structured content fields</span></div>
+        <div><b>Contact Form 7</b><span>Forms on the Contact page</span></div>
+        <div><b>Query Monitor</b><span>Debugging queries and hooks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" aria-labelledby="tour">
+    <div class="wrap" style="max-width:860px">
+      <h2 class="t-h2" id="tour" style="margin-bottom:28px">A two minute tour</h2>
+      <ol class="tour">
+        <li><p style="margin:0">On the dashboard, find the <b>Site Care report</b> widget and its score.</p></li>
+        <li><p style="margin:0">Go to <b>Tools, Site Care</b>, turn on the file editor lock and save. The score goes up and the <b>Theme File Editor</b> is now blocked for every user.</p></li>
+        <li><p style="margin:0">Open <b>Projects</b>, add a project with a platform, then visit the <b>Our work</b> page to see it in the filterable grid.</p></li>
+        <li><p style="margin:0">Open <b>Appearance, Editor</b> and change a colour in Styles. The whole theme follows, because every block reads from <code>theme.json</code>.</p></li>
+        <li><p style="margin:0">Open the <b>Query Monitor</b> menu in the admin bar to see the queries behind any page.</p></li>
+      </ol>
+      <p class="muted" style="margin-top:28px">How it works: <a href="/wordpress/blueprint.json">blueprint.json</a> tells Playground which WordPress and PHP versions to load, writes the theme and plugins, installs the plugin stack and seeds the demo content.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> Joy Udoh. WordPress Playground is an open source project of WordPress.org.</span>
+    <span><a href="/">Home</a> &nbsp; <a href="/work/">Work</a> &nbsp; <a href="/landing-pages/">Landing pages</a></span>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hephizbah.github.io/sitemap.xml

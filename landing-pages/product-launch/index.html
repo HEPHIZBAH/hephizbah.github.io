@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettle One by Ostra | Pre-order (template)</title>
+<meta name="description" content="E-commerce product launch template with variant picker, pre-order buy box and spec table, in the style of a Shopify product page. Built by Joy Udoh.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Fraunces";src:url("../fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:"Work Sans";src:url("../fonts/work-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--stone:#E9E4DC;--clay:#B5553C;--clay-dark:#8E3F2C;--ink:#22201C;--muted:#625C53;--sage:#7B8F78;--line:#D4CCC0;--white:#FBFAF8;--k:#B5553C}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.65 "Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--white)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:70px}
+.logo{font:700 24px Fraunces,serif;text-decoration:none;letter-spacing:-.03em}
+.bag{display:flex;gap:8px;align-items:center;font-weight:600;background:none;border:0;font:600 16px "Work Sans";cursor:pointer;color:var(--ink)}
+.bag b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:#fff;font-size:13px}
+.pdp{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;padding-top:24px;padding-bottom:80px;align-items:start}
+.pdp>*{min-width:0}
+.stage{position:sticky;top:20px;background:var(--stone);border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.stage svg{width:72%;height:auto;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.stage:hover svg{transform:rotate(-4deg) scale(1.03)}
+@media (prefers-reduced-motion:reduce){.stage svg{transition:none}.stage:hover svg{transform:none}}
+.chip{position:absolute;left:20px;top:20px;background:var(--white);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.buy h1{font-size:clamp(40px,5vw,64px)}
+.buy .tag{color:var(--muted);font-size:19px;margin:14px 0 22px}
+.price{display:flex;align-items:baseline;gap:12px;font-size:28px;font-family:Fraunces,serif;font-weight:700}
+.price s{font:400 18px "Work Sans";color:var(--muted)}
+.ship{font-size:15px;color:#55684F;font-weight:600;margin:6px 0 26px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:600;margin-bottom:10px}
+legend span{font-weight:400;color:var(--muted)}
+.swatches{display:flex;gap:12px}
+.swatches label{cursor:pointer}
+.swatches input{position:absolute;opacity:0}
+.swatches i{display:block;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);outline:2px solid transparent;outline-offset:3px}
+.swatches input:checked+i{outline-color:var(--ink)}
+.swatches input:focus-visible+i{outline-color:var(--clay)}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sizes label{cursor:pointer}
+.sizes input{position:absolute;opacity:0}
+.sizes span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600}
+.sizes span small{display:block;font-weight:400;color:var(--muted)}
+.sizes input:checked+span{border-color:var(--ink);background:#fff}
+.sizes input:focus-visible+span{outline:3px solid var(--clay);outline-offset:2px}
+.qty{display:flex;gap:12px;margin:8px 0 14px}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.stepper button{width:44px;height:52px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
+.stepper output{width:28px;text-align:center;font-weight:600}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;border:0;background:var(--clay);color:#fff;font:600 17px "Work Sans";cursor:pointer;text-decoration:none;padding:0 24px}
+.btn:hover{background:var(--clay-dark)}
+.perks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.perks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sage);margin-right:10px;vertical-align:middle}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:600;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.story{background:var(--ink);color:var(--stone);padding:96px 0}
+.story .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.story h2{grid-column:1/-1;font-size:clamp(34px,4.6vw,60px);max-width:16ch;color:#fff}
+.story h3{font-size:24px;color:#fff;margin-bottom:8px}
+.story p{margin:0;color:#C9C2B6}
+.specs{padding:96px 0}
+.specs .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.specs h2{font-size:clamp(30px,3.6vw,46px)}
+dl{margin:0;display:grid;grid-template-columns:1fr 1.4fr}
+dt,dd{padding:14px 0;border-bottom:1px solid var(--line);margin:0}
+dt{color:var(--muted)}dd{font-weight:500}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){.pdp,.specs .wrap,.story .wrap{grid-template-columns:1fr}.stage{position:relative;top:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">Ostra</a>
+  <button class="bag" type="button" aria-label="Bag, items: 0">Bag <b data-count>0</b></button>
+</div></header>
+
+<main>
+<div class="wrap pdp">
+  <div class="stage">
+    <span class="chip">Pre-order, ships in March</span>
+    <svg viewBox="0 0 320 300" role="img" aria-label="Illustration of the Kettle One gooseneck kettle">
+      <ellipse cx="160" cy="276" rx="110" ry="12" fill="#000" opacity=".08"/>
+      <path data-body d="M80 120c0-26 36-40 80-40s80 14 80 40v120c0 18-36 30-80 30s-80-12-80-30z" fill="var(--k)"/>
+      <path d="M80 120c0 18 36 28 80 28s80-10 80-28" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+      <path d="M240 140c30 0 34 50 6 70" fill="none" stroke="#22201C" stroke-width="12" stroke-linecap="round"/>
+      <path d="M84 228C52 224 44 196 44 160C44 128 40 104 22 92" fill="none" stroke="#22201C" stroke-width="10" stroke-linecap="round"/><path d="M22 92l-10-4" stroke="#22201C" stroke-width="7" stroke-linecap="round"/>
+      <rect x="138" y="62" width="44" height="22" rx="10" fill="#22201C"/>
+      <circle cx="198" cy="204" r="9" fill="#FBFAF8" opacity=".85"/>
+    </svg>
+  </div>
+
+  <div class="buy">
+    <h1>Kettle One</h1>
+    <p class="tag">A gooseneck kettle that holds your brew temperature to the degree, in stoneware-glazed steel.</p>
+    <div class="price"><span data-price>$129</span><s>$159</s></div>
+    <p class="ship">Launch price for pre-orders. Free shipping in the US.</p>
+
+    <form id="buy" novalidate>
+      <fieldset>
+        <legend>Colour: <span data-colour-name>Terracotta</span></legend>
+        <div class="swatches">
+          <label><input type="radio" name="colour" value="Terracotta" data-hex="#B5553C" checked><i style="background:#B5553C"></i><span class="sr-only" style="position:absolute;left:-9999px">Terracotta</span></label>
+          <label><input type="radio" name="colour" value="Sage" data-hex="#7B8F78"><i style="background:#7B8F78"></i><span style="position:absolute;left:-9999px">Sage</span></label>
+          <label><input type="radio" name="colour" value="Chalk" data-hex="#E3DED4"><i style="background:#E3DED4"></i><span style="position:absolute;left:-9999px">Chalk</span></label>
+          <label><input type="radio" name="colour" value="Basalt" data-hex="#3A3833"><i style="background:#3A3833"></i><span style="position:absolute;left:-9999px">Basalt</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Size</legend>
+        <div class="sizes">
+          <label><input type="radio" name="size" value="0.6 L" data-price="129" checked><span>0.6 litre<small>2 to 3 cups</small></span></label>
+          <label><input type="radio" name="size" value="1.0 L" data-price="149"><span>1.0 litre<small>4 to 6 cups</small></span></label>
+        </div>
+      </fieldset>
+      <div class="qty">
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Decrease quantity">&minus;</button><output data-qty aria-live="polite">1</output><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
+        <button class="btn" type="submit">Pre-order now</button>
+      </div>
+    </form>
+    <ul class="perks"><li>Holds 40 to 100&deg;C, set in one degree steps</li><li>Two year warranty, 30 day returns</li><li>Cancel your pre-order any time before it ships</li></ul>
+  </div>
+</div>
+
+<section class="story"><div class="wrap">
+  <h2>Made for the slow part of the morning.</h2>
+  <div><h3>Pour where you mean to</h3><p>A narrow gooseneck spout gives a steady, thin stream for even extraction.</p></div>
+  <div><h3>Heat to the degree</h3><p>Green tea at 80, pour-over at 94. The base remembers your last setting.</p></div>
+  <div><h3>Built to keep</h3><p>Stainless steel inside, glazed outside, with a replaceable heating base.</p></div>
+</div></section>
+
+<section class="specs"><div class="wrap">
+  <h2>Specifications</h2>
+  <dl>
+    <dt>Capacity</dt><dd>0.6 L or 1.0 L</dd>
+    <dt>Temperature</dt><dd>40 to 100&deg;C, hold for 60 minutes</dd>
+    <dt>Power</dt><dd>1200 W, 120 V US plug</dd>
+    <dt>Materials</dt><dd>304 stainless steel, glazed finish, oak handle</dd>
+    <dt>In the box</dt><dd>Kettle, heating base, quick start card</dd>
+  </dl>
+</div></section>
+</main>
+
+<div class="toast" role="status" data-toast></div>
+<footer><div class="wrap"><span>Ostra and Kettle One are fictional. Product page template by <a href="/">Joy Udoh</a>.</span><a href="/landing-pages/">All templates</a></div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('buy'),body=document.querySelector('[data-body]'),price=document.querySelector('[data-price]'),name=document.querySelector('[data-colour-name]'),qtyEl=document.querySelector('[data-qty]'),count=document.querySelector('[data-count]'),toast=document.querySelector('[data-toast]'),qty=1,bag=0,t;
+  f.addEventListener('change',function(e){
+    if(e.target.name==='colour'){document.documentElement.style.setProperty('--k',e.target.getAttribute('data-hex'));name.textContent=e.target.value;}
+    if(e.target.name==='size'){price.textContent='$'+e.target.getAttribute('data-price');}
+  });
+  f.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){qty=Math.min(9,Math.max(1,qty+Number(b.getAttribute('data-step'))));qtyEl.textContent=qty;});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();bag+=qty;count.textContent=bag;count.parentNode.setAttribute('aria-label','Bag, items: '+bag);
+    toast.textContent='Added '+qty+' Kettle One, '+f.colour.value+', '+f.size.value+' to your bag';
+    toast.classList.add('on');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('on');},2800);
+  });
+})();
+</script>
+</body>
+</html>

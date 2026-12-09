@@ -1,0 +1,9 @@
+/* Joy Studio: rules that theme.json cannot express */
+.is-style-card { border: 1px solid var(--wp--preset--color--line); border-radius: 14px; background: var(--wp--preset--color--base); box-shadow: 0 18px 40px -28px rgba(14, 42, 71, .45); }
+.is-style-checks { list-style: none; padding-left: 0; }
+.is-style-checks li { position: relative; padding-left: 1.8em; margin: .45em 0; }
+.is-style-checks li::before { content: ""; position: absolute; left: 0; top: .35em; width: 1.05em; height: 1.05em; border-radius: 4px; background: var(--wp--preset--color--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat; }
+.wp-block-navigation a:hover { text-decoration: underline; text-underline-offset: 4px; }
+:where(.wp-site-blocks) :focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 3px; }
+.joy-kpi strong { display: block; font-family: var(--wp--preset--font-family--display); font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.1; color: var(--wp--preset--color--contrast); }
+.wp-block-post-content > .alignfull { margin-block-start: 0; margin-block-end: 0; }

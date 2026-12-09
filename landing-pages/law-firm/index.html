@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Visa Consultation | Okafor Reyes Immigration Law (template)</title>
+<meta name="description" content="Professional services landing page template for a law firm: case type selector, attorney profile, fee transparency and consultation booking. Built by Joy Udoh.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Libre Caslon Text";src:url("../fonts/libre-caslon-text-400.woff2") format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Libre Caslon Text";src:url("../fonts/libre-caslon-text-700.woff2") format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"IBM Plex Sans";src:url("../fonts/ibm-plex-sans.woff2") format("woff2");font-weight:100 700;font-display:swap}
+:root{--forest:#123B33;--forest-2:#1C4C42;--brass:#B48A3C;--brass-soft:#EAD9B5;--stone:#ECEEEB;--ink:#1D2623;--muted:#56625E;--line:#CED5D1;--white:#FFFFFF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.7 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--white)}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;margin:0;line-height:1.15}
+a{color:inherit}:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:80px;gap:16px}
+.logo{text-decoration:none;font:700 20px "Libre Caslon Text",serif;line-height:1.1}
+.logo small{display:block;font:500 12px "IBM Plex Sans";color:var(--muted);letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:4px;background:var(--forest);color:#fff;font:600 16px "IBM Plex Sans";text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--forest-2)}
+.btn.line{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--forest)}
+.btn.line:hover{background:var(--forest);color:#fff}
+.hero{padding:72px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(36px,4.6vw,58px);color:var(--forest)}
+.hero p{font-size:19px;color:var(--muted);margin:22px 0 30px;max-width:34em}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.picker{background:var(--stone);border-radius:6px;padding:30px;border-top:4px solid var(--brass)}
+.picker h2{font-size:24px;margin-bottom:6px}
+.picker>p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.opts{display:grid;gap:10px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:12px 16px;font-weight:500}
+.opts input:checked+span{border-color:var(--forest);box-shadow:inset 4px 0 0 var(--forest)}
+.opts input:focus-visible+span{outline:3px solid var(--brass);outline-offset:2px}
+.answer{margin-top:18px;background:#fff;border-radius:4px;padding:16px;font-size:15px;border:1px solid var(--line)}
+.answer b{display:block;font-family:"Libre Caslon Text";font-size:18px;color:var(--forest);margin-bottom:4px}
+.trust{background:var(--forest);color:#DCE7E3;padding:30px 0}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.trust b{display:block;font:700 26px "Libre Caslon Text";color:var(--brass-soft)}
+.trust span{font-size:15px}
+section.s{padding:88px 0}
+.cols{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.s h2{font-size:clamp(28px,3.2vw,40px);color:var(--forest)}
+.s .intro{color:var(--muted);margin:14px 0 0}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.areas div{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+.areas div:nth-child(odd){border-right:1px solid var(--line)}
+.areas div:nth-child(even){padding-left:20px}
+.areas h3{font-size:20px;margin-bottom:4px}
+.areas p{margin:0;color:var(--muted);font-size:15px}
+.profile{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start;background:var(--stone);border-radius:6px;padding:40px}
+.portrait{aspect-ratio:4/5;border-radius:4px;background:linear-gradient(160deg,var(--forest),var(--forest-2));display:grid;place-items:center;color:var(--brass-soft);font:700 64px "Libre Caslon Text"}
+.profile h3{font-size:28px;color:var(--forest)}
+.profile .role{color:#8A6420;font-weight:600;margin:4px 0 14px}
+.profile ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+.fees{width:100%;border-collapse:collapse;margin-top:8px}
+.fees th,.fees td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}
+.fees th{font-size:14px;color:var(--muted);font-weight:600}
+.fees td:last-child{font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.book{background:var(--forest);color:#fff;padding:80px 0}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.book h2{font-size:clamp(28px,3.2vw,40px);color:#fff}
+.book p{color:#C9D9D3}
+form.c{background:#fff;color:var(--ink);border-radius:6px;padding:28px;display:grid;gap:14px}
+.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.f input,.f select,.f textarea{font:400 16px "IBM Plex Sans";padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;color:var(--ink);background:#fff}
+.f textarea{min-height:100px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--forest)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.check input{margin-top:5px}
+.ok{display:none;background:#fff;color:var(--ink);border-radius:6px;padding:24px}
+.disclaimer{font-size:13px;color:var(--muted);background:var(--stone);padding:18px 0}
+footer{padding:22px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){.fees td:last-child{white-space:normal}.hero-grid>*,.cols>*{min-width:0}.hero-grid,.cols,.book .wrap,.profile{grid-template-columns:1fr}.trust .wrap{grid-template-columns:1fr 1fr}.areas{grid-template-columns:1fr}.areas div:nth-child(odd){border-right:0}.areas div:nth-child(even){padding-left:0}.portrait{max-width:220px}header .btn{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">Okafor Reyes<small>IMMIGRATION LAW</small></a>
+  <a class="btn" href="#book">Book a consultation</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Clear advice on your work visa, from a lawyer who answers your calls.</h1>
+    <p>We help skilled workers, employers and families through US employment visas and green cards, with fixed fees agreed before any work starts.</p>
+    <div class="row"><a class="btn" href="#book">Book a 30 minute consultation</a><a class="btn line" href="#fees">See our fees</a></div>
+  </div>
+  <div class="picker">
+    <h2>What do you need help with?</h2>
+    <p>Pick the closest match and we will show you where to start.</p>
+    <div class="opts" role="radiogroup" aria-label="Case type">
+      <label><input type="radio" name="case" value="h1b" checked><span>A work visa such as H-1B or O-1</span></label>
+      <label><input type="radio" name="case" value="gc"><span>A green card through my employer</span></label>
+      <label><input type="radio" name="case" value="family"><span>Bringing my family to the US</span></label>
+      <label><input type="radio" name="case" value="employer"><span>Sponsoring an employee</span></label>
+    </div>
+    <div class="answer" aria-live="polite" data-answer></div>
+  </div>
+</div></section>
+
+<div class="trust"><div class="wrap">
+  <div><b>18 years</b><span>in immigration practice</span></div>
+  <div><b>3 languages</b><span>English, Spanish and Yoruba</span></div>
+  <div><b>Fixed fees</b><span>agreed in writing up front</span></div>
+  <div><b>Remote</b><span>consultations in every state</span></div>
+</div></div>
+
+<section class="s"><div class="wrap cols">
+  <div><h2>Practice areas</h2><p class="intro">We only practise immigration law, so every hour we spend is on cases like yours.</p></div>
+  <div class="areas">
+    <div><h3>Employment visas</h3><p>H-1B, L-1, O-1 and TN, including transfers and extensions.</p></div>
+    <div><h3>Green cards</h3><p>PERM labour certification, I-140 and adjustment of status.</p></div>
+    <div><h3>Family petitions</h3><p>Spouses, children and parents of citizens and residents.</p></div>
+    <div><h3>Employer compliance</h3><p>I-9 audits and sponsorship policies for growing teams.</p></div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <div class="profile">
+    <div class="portrait" aria-hidden="true">NO</div>
+    <div>
+      <h3>Ngozi Okafor</h3>
+      <p class="role">Founding attorney (sample profile)</p>
+      <p>Ngozi has represented engineers, researchers and the companies that hire them since 2008. She handles every consultation personally and stays on your case from first call to approval.</p>
+      <ul><li>Admitted in New York and New Jersey</li><li>Member, American Immigration Lawyers Association</li><li>Speaks English and Yoruba</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="fees" style="padding-top:0"><div class="wrap cols">
+  <div><h2>What it costs</h2><p class="intro">Government filing fees are separate and paid directly to USCIS. We list them in your engagement letter.</p></div>
+  <div>
+    <table class="fees">
+      <thead><tr><th scope="col">Service</th><th scope="col">Legal fee</th></tr></thead>
+      <tbody>
+        <tr><td>Initial consultation, 30 minutes</td><td>$150, credited if you hire us</td></tr>
+        <tr><td>H-1B petition</td><td>from $2,500</td></tr>
+        <tr><td>O-1 petition</td><td>from $5,000</td></tr>
+        <tr><td>Employment green card, full process</td><td>from $8,500</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Sample fees for a template. Final fees depend on your case and are confirmed in writing before work starts.</p>
+  </div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <div>
+    <h2>Book a consultation</h2>
+    <p>Tell us a little about your situation. We confirm a time within one business day. Consultations are by video or phone.</p>
+    <p>Sending this form does not create an attorney-client relationship. Please do not include confidential details until we have confirmed your consultation.</p>
+  </div>
+  <div>
+    <form class="c" id="consult" novalidate>
+      <label class="f">Full name<input name="fullname" autocomplete="name" required></label>
+      <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="f">Case type<select name="type" data-type><option value="h1b">Work visa</option><option value="gc">Employment green card</option><option value="family">Family petition</option><option value="employer">Employer sponsorship</option></select></label>
+      <label class="f">Anything we should know? (optional)<textarea name="notes"></textarea></label>
+      <label class="check"><input type="checkbox" name="agree" required>I understand this request does not make Okafor Reyes my lawyer yet.</label>
+      <button class="btn" type="submit">Request consultation</button>
+      <p aria-live="polite" data-msg style="margin:0;font-size:14px;color:var(--muted)"></p>
+    </form>
+    <div class="ok" data-ok tabindex="-1"><h3 style="color:var(--forest);font-size:22px">Request received</h3><p style="color:var(--muted);margin:8px 0 0">We will email you within one business day with consultation times.</p></div>
+  </div>
+</div></section>
+</main>
+
+<div class="disclaimer"><div class="wrap">Attorney advertising. Prior results do not guarantee a similar outcome. This page is general information, not legal advice.</div></div>
+<footer><div class="wrap"><span>Okafor Reyes Immigration Law is a fictional firm. Landing page template by <a href="/">Joy Udoh</a>.</span><a href="/landing-pages/">All templates</a></div></footer>
+
+<script>
+(function(){
+  var copy={
+    h1b:['Start with a work visa review','We check your role, degree and employer against H-1B or O-1 criteria and map the timeline to your start date.'],
+    gc:['Start with a green card plan','We look at your current status and your employer\'s readiness for PERM, then estimate the timeline by country.'],
+    family:['Start with a family petition review','We confirm who can sponsor whom, which forms apply and how long each category is taking right now.'],
+    employer:['Start with a sponsorship call','We review the role and your hiring timeline and explain costs, compliance and what HR needs to prepare.']
+  };
+  var ans=document.querySelector('[data-answer]'),sel=document.querySelector('[data-type]');
+  function show(v){ans.innerHTML='<b>'+copy[v][0]+'</b>'+copy[v][1];sel.value=v;}
+  document.querySelectorAll('input[name=case]').forEach(function(r){r.addEventListener('change',function(){show(r.value);});});
+  show('h1b');
+  var f=document.getElementById('consult'),msg=f.querySelector('[data-msg]'),ok=document.querySelector('[data-ok]');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.elements.fullname.value.trim()){msg.textContent='Add your full name.';f.elements.fullname.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value)){msg.textContent='Add a valid email address.';f.elements.email.focus();return;}
+    if(!f.elements.agree.checked){msg.textContent='Tick the box to confirm you have read the note above.';f.elements.agree.focus();return;}
+    f.style.display='none';ok.style.display='block';ok.focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline | Bookkeeping that closes itself (template)</title>
+<meta name="description" content="SaaS landing page template with a product-led hero, pricing toggle and trial signup. Built by Joy Udoh.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("../fonts/space-grotesk.woff2") format("woff2");font-weight:300 700;font-display:swap}@font-face{font-family:"Inter Tight";src:url("../fonts/inter-tight.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#F7F7FB;--ink:#16123A;--muted:#5D5A7A;--violet:#5B3DF5;--violet-2:#4528D9;--lime:#C8F169;--line:#E2E0EE;--card:#fff;--pos:#0B7350;--neg:#C2410C}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 "Inter Tight",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;line-height:1.08;letter-spacing:-.03em}
+a{color:inherit}:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}
+.logo{font:700 21px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--violet);display:inline-block;box-shadow:6px 6px 0 var(--lime)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:500;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.links a.btn,.links a.btn:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px "Inter Tight",sans-serif;background:var(--violet);color:#fff}
+.btn:hover{background:var(--violet-2)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero{padding:48px 0 40px;text-align:center}
+.hero h1{font-size:clamp(42px,6.4vw,84px);max-width:12ch;margin:0 auto}
+.hero p{font-size:20px;color:var(--muted);max-width:36em;margin:24px auto 30px}
+.signup{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto}
+.signup input{flex:1 1 240px;min-height:50px;border:1.5px solid var(--line);border-radius:999px;padding:0 20px;font:inherit;background:#fff}
+.signup input:focus{outline:none;border-color:var(--violet)}
+.hint{font-size:14px;color:var(--muted);margin-top:12px}
+/* Product mock, drawn in HTML so it scales and stays crisp */
+.app{margin:56px auto 0;max-width:980px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 90px -50px rgba(22,18,58,.55);display:grid;grid-template-columns:200px 1fr;overflow:hidden;text-align:left}
+.side{background:var(--ink);color:#C9C4F2;padding:20px;font-size:14px;display:grid;align-content:start;gap:4px}
+.side b{color:#fff;font-family:"Space Grotesk";margin-bottom:12px}
+.side span{padding:8px 10px;border-radius:8px}
+.side span.on{background:rgba(255,255,255,.1);color:#fff}
+.main{padding:24px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi small{color:var(--muted)}
+.kpi strong{display:block;font:700 26px "Space Grotesk";letter-spacing:-.02em}
+.kpi em{font-style:normal;font-size:13px;color:var(--pos)}
+.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.row{display:grid;grid-template-columns:1.4fr 1fr .8fr .9fr;gap:10px;padding:11px 14px;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0;background:#FAFAFD;color:var(--muted);font-weight:600}
+.tag{justify-self:start;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF9F3;color:var(--pos)}
+.tag.rev{background:#FFF4E8;color:var(--neg)}
+.amount{text-align:right;font-variant-numeric:tabular-nums}
+section.s{padding:96px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.s h2{font-size:clamp(32px,4vw,52px)}
+.s p.lead{color:var(--muted);font-size:19px;margin:18px 0 0}
+.feats{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.feats li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.feats h3{font-size:20px;margin-bottom:6px}
+.feats p{margin:0;color:var(--muted)}
+.big-quote{background:var(--violet);color:#fff;border-radius:24px;padding:56px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.big-quote strong{font:700 clamp(56px,8vw,110px)/1 "Space Grotesk";color:var(--lime);letter-spacing:-.04em}
+.big-quote p{font-size:22px;margin:0;max-width:28em}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin:24px 0 36px}
+.toggle button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font:600 15px "Inter Tight";cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.plan.pick{border:2px solid var(--violet);position:relative}
+.plan.pick::before{content:"Most teams choose this";position:absolute;top:-13px;left:24px;background:var(--lime);color:var(--ink);font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px}
+.plan h3{font-size:22px}
+.price{font:700 44px "Space Grotesk";letter-spacing:-.03em}
+.price small{font:500 15px "Inter Tight";color:var(--muted);letter-spacing:0}
+.plan ul{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:6px}
+.plan .btn{margin-top:auto}
+.final{text-align:center;padding:96px 0 110px}
+.final h2{font-size:clamp(32px,4vw,52px)}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.links a:not(.btn){display:none}.app{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:1fr 1fr 1fr}.split,.plans{grid-template-columns:1fr}.big-quote{grid-template-columns:1fr;padding:36px}.row{grid-template-columns:1.4fr .9fr}.row>:nth-child(2),.row>:nth-child(3){display:none}}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="#"><i aria-hidden="true"></i>Ledgerline</a>
+  <div class="links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a class="btn" href="#start">Start free trial</a></div>
+</nav></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Your books, closed before you ask.</h1>
+  <p>Ledgerline matches every bank transaction to an invoice or receipt as it lands, so month-end takes an afternoon instead of a week.</p>
+  <form class="signup" id="start" novalidate>
+    <label class="sr" for="em" style="position:absolute;left:-9999px">Work email</label>
+    <input id="em" type="email" placeholder="you@company.com" autocomplete="email" required>
+    <button class="btn" type="submit">Start free trial</button>
+  </form>
+  <p class="hint" aria-live="polite" data-hint>14 days free. No card needed.</p>
+
+  <div class="app" aria-label="Product preview: reconciliation dashboard">
+    <div class="side"><b>Ledgerline</b><span class="on">Reconcile</span><span>Invoices</span><span>Expenses</span><span>Reports</span><span>Settings</span></div>
+    <div class="main">
+      <div class="kpis">
+        <div class="kpi"><small>Matched this month</small><strong>1,284</strong><em>97% automatic</em></div>
+        <div class="kpi"><small>Needs review</small><strong>38</strong><em style="color:var(--neg)">Down from 211</em></div>
+        <div class="kpi"><small>Cash position</small><strong>$84,310</strong><em>Updated 2 min ago</em></div>
+      </div>
+      <div class="rows" role="table" aria-label="Recent transactions">
+        <div class="row" role="row"><span role="columnheader">Payee</span><span role="columnheader">Matched to</span><span role="columnheader">Status</span><span role="columnheader" class="amount">Amount</span></div>
+        <div class="row" role="row"><span role="cell">Northwind Supplies</span><span role="cell">INV-2041</span><span role="cell" class="tag">Matched</span><span role="cell" class="amount">-$2,450.00</span></div>
+        <div class="row" role="row"><span role="cell">Acme Retail Ltd</span><span role="cell">INV-1988</span><span role="cell" class="tag">Matched</span><span role="cell" class="amount">+$9,800.00</span></div>
+        <div class="row" role="row"><span role="cell">Cloud hosting</span><span role="cell">Receipt.pdf</span><span role="cell" class="tag">Matched</span><span role="cell" class="amount">-$312.40</span></div>
+        <div class="row" role="row"><span role="cell">Unknown transfer</span><span role="cell">No match yet</span><span role="cell" class="tag rev">Review</span><span role="cell" class="amount">-$1,200.00</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="features"><div class="wrap split">
+  <div>
+    <h2>Stop chasing receipts.</h2>
+    <p class="lead">Forward receipts to your Ledgerline inbox or snap them on your phone. We read the amount, date and supplier, then match them for you.</p>
+  </div>
+  <ul class="feats">
+    <li><h3>Live bank feeds</h3><p>Connect business accounts once. Transactions arrive within minutes, not at month-end.</p></li>
+    <li><h3>Rules that learn</h3><p>Correct a match once and Ledgerline applies it next time, across every account.</p></li>
+    <li><h3>Accountant access</h3><p>Invite your accountant with their own login and a clean audit trail of every change.</p></li>
+  </ul>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <div class="big-quote"><strong>4 hrs</strong><p>is how long month-end takes for a typical 20 person team on Ledgerline, measured across our beta customers.</p></div>
+</div></section>
+
+<section class="s" id="pricing" style="text-align:center"><div class="wrap">
+  <h2>Simple pricing</h2>
+  <div class="toggle" role="group" aria-label="Billing period"><button aria-pressed="false" data-bill="m">Monthly</button><button aria-pressed="true" data-bill="y">Yearly, 2 months free</button></div>
+  <div class="plans">
+    <div class="plan"><h3>Solo</h3><div class="price"><span data-m="19" data-y="16">$16</span><small> per month</small></div><ul><li>1 user, 2 bank accounts</li><li>Receipt capture</li><li>Monthly reports</li></ul><a class="btn ghost" href="#start">Start free trial</a></div>
+    <div class="plan pick"><h3>Team</h3><div class="price"><span data-m="49" data-y="41">$41</span><small> per month</small></div><ul><li>5 users, unlimited accounts</li><li>Smart matching rules</li><li>Accountant access</li></ul><a class="btn" href="#start">Start free trial</a></div>
+    <div class="plan"><h3>Business</h3><div class="price"><span data-m="129" data-y="108">$108</span><small> per month</small></div><ul><li>Unlimited users</li><li>Multi-entity books</li><li>Priority support</li></ul><a class="btn ghost" href="#start">Start free trial</a></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>Close this month in an afternoon.</h2>
+  <p class="lead" style="color:var(--muted);margin:16px 0 28px">Try every feature free for 14 days.</p>
+  <a class="btn" href="#start">Start free trial</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Ledgerline is a fictional product. Landing page template by <a href="/">Joy Udoh</a>.</span><a href="/landing-pages/">All templates</a></div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-bill]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var y=b.getAttribute('data-bill')==='y';
+      document.querySelectorAll('[data-bill]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      document.querySelectorAll('[data-m]').forEach(function(p){p.textContent='$'+p.getAttribute(y?'data-y':'data-m');});
+    });
+  });
+  var f=document.getElementById('start'),hint=document.querySelector('[data-hint]');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=f.querySelector('input').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){hint.textContent='Enter a work email like you@company.com to start.';f.querySelector('input').focus();return;}
+    hint.textContent='Trial started. Check '+v+' for your sign-in link.';
+  });
+})();
+</script>
+</body>
+</html>
