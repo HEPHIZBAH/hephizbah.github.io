@@ -338,10 +338,15 @@
         <label>Work email<input name="email" type="email" autocomplete="email" required></label>
         <label>Company (optional)<input name="company" autocomplete="organization"></label>
         <label>Message<textarea name="message" required></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <p class="err" role="alert" aria-live="polite"></p>
-        <button class="btn btn--solid" type="submit">Write the email</button>
-        <p class="note">This opens your email app with the message filled in, so nothing is stored on this site.</p>
+        <button class="btn btn--solid" type="submit">Send message</button>
+        <p class="note">Your message goes straight to my inbox. I reply from joyflourish2022@gmail.com.</p>
       </form>
+      <div class="form form-done" data-form-done tabindex="-1" hidden>
+        <h3 style="color:#fff;font-size:24px">Message sent</h3>
+        <p class="note" style="font-size:16px">Thanks for getting in touch. I will reply to the email address you gave.</p>
+      </div>
     </div>
   </section>
 
