@@ -11,6 +11,18 @@ window.AF_DATA = {
   SPECIALISATIONS: ["WordPress", "SEO", "Web Design", "Digital Marketing", "Ecommerce", "Creative", "Full-service"],
   RELEVANCE: ["High", "Medium", "Low", "Unknown"],
   HIRING_STATUSES: ["Not checked yet", "No careers page found", "Careers page found, no roles detected", "Hiring (other roles)", "Hiring a WordPress or web role"],
+  /* Stage 3: business opportunities, kept apart from vacancies */
+  OPP_CATEGORIES: ["Developer partnership", "Advertised contract work"],
+  OPP_CATEGORY_NOTES: {
+    "Developer partnership": "No job ad: an agency that might outsource work to you.",
+    "Advertised contract work": "The agency advertised freelance, contract, part-time or subcontract work.",
+  },
+  OPP_TYPES: ["White-label development", "Subcontracting", "Overflow development", "Freelance project", "Contract",
+    "Part-time", "Maintenance contract", "Support retainer", "Agency partnership", "Elementor builds", "PHP troubleshooting",
+    "Website migrations"],
+  OPP_STATUSES: ["New prospect", "Researching", "Ready to contact", "Contacted", "Interested", "Negotiating", "Won", "Lost", "Not suitable"],
+  OPP_CLOSED: ["Won", "Lost", "Not suitable"],
+  TECHNOLOGIES: ["WordPress", "Elementor", "Divi", "WooCommerce", "PHP", "JavaScript", "React", "Shopify", "HTML/CSS"],
   OUTREACH_STATUSES: ["Not contacted", "Researching contact", "Ready to contact", "Email sent", "LinkedIn contacted", "Awaiting response", "Follow-up due", "Responded", "Interested", "Opportunity discussed", "Partnership established", "Rejected", "Archived"],
   SEED: [
    {

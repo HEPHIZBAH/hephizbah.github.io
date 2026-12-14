@@ -59,4 +59,10 @@ A separate page, `agencies.html` (switch between the two with **Jobs | Agencies*
 
 The Vacancies tab keeps three kinds apart: **Collected automatically**, **Added by you** (saved in your browser and included in backups), and **Search shortcuts** (seven Google `site:` searches per agency plus any of 15 role titles, never counted as vacancies). A job that disappears from a careers page is marked "No longer listed" and dropped after 30 days. Agencies you add in the browser aren't part of the daily check.
 
-**Next stages:** 3. contract, white-label and partnership opportunities; 4. outreach tracker; 5. full backups and tuning.
+**Stage 3 (live):** the Opportunities tab tracks possible business separately from vacancies.
+
+- **Your pipeline:** opportunities you add, as either a *Developer partnership* (no job ad: an agency that might outsource work to you) or *Advertised contract work* (needs a link to the ad). Each has a type (white-label, subcontracting, overflow, maintenance contract, Elementor builds, PHP troubleshooting, migrations and more), technologies, description, value, status (New prospect to Won, Lost or Not suitable), next action and date. Overdue next actions are flagged. Saved in your browser and included in backups.
+- **Potential agency clients:** every agency, sorted by evidence the daily check read from its own homepage: whether the site runs on WordPress, which tools it mentions, and services such as white-label work, care plans, freelancers, agency partnerships, outsourcing or migrations. These signals never mark an agency as hiring. Each has Google searches of its own site for the same signals.
+- **Find more:** Google searches for agencies that outsource WordPress work, for anywhere, the US or the UK.
+
+**Next stages:** 4. outreach tracker; 5. full backups and tuning.

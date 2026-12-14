@@ -39,6 +39,10 @@ window.AFStore = (() => {
   function loadVacancies() { const v = get("vacancies", []); return Array.isArray(v) ? v : []; }
   function saveVacancies(list) { return set("vacancies", list); }
 
+  /* Opportunities you track (Stage 3) */
+  function loadOpportunities() { const v = get("opportunities", []); return Array.isArray(v) ? v : []; }
+  function saveOpportunities(list) { return set("opportunities", list); }
+
   function remember(id) {  // a deleted starting agency stays deleted when the seed list grows
     const deleted = get("deleted", []);
     if (!deleted.includes(id)) { deleted.push(id); set("deleted", deleted); }
@@ -47,7 +51,7 @@ window.AFStore = (() => {
   function backup() {
     return {
       app: "Agency Finder", format: 1, exported_at: new Date().toISOString(),
-      data: { agencies: get("agencies", []), vacancies: loadVacancies(), deleted: get("deleted", []),
+      data: { agencies: get("agencies", []), vacancies: loadVacancies(), opportunities: loadOpportunities(), deleted: get("deleted", []),
         seedVersion: get("seedVersion", D.SEED_VERSION), settings: get("settings", {}) },
     };
   }
@@ -59,6 +63,7 @@ window.AFStore = (() => {
     if (bad) return "The backup file is damaged: an agency is missing its name.";
     set("agencies", obj.data.agencies);
     set("vacancies", Array.isArray(obj.data.vacancies) ? obj.data.vacancies : []);
+    set("opportunities", Array.isArray(obj.data.opportunities) ? obj.data.opportunities : []);
     set("deleted", Array.isArray(obj.data.deleted) ? obj.data.deleted : []);
     set("seedVersion", obj.data.seedVersion || D.SEED_VERSION);
     set("settings", obj.data.settings || {});
@@ -80,5 +85,5 @@ window.AFStore = (() => {
     return [cols.join(",")].concat(list.map((a) => cols.map((c) => cell(a[c])).join(","))).join("\n");
   }
 
-  return { get, set, available, loadAgencies, saveAgencies, loadVacancies, saveVacancies, remember, backup, restore, reset, csv };
+  return { get, set, available, loadAgencies, saveAgencies, loadVacancies, saveVacancies, loadOpportunities, saveOpportunities, remember, backup, restore, reset, csv };
 })();

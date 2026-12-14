@@ -10,6 +10,7 @@
   <script src="agency/agency-data.js" defer></script>
   <script src="agency/agency-storage.js" defer></script>
   <script src="agency/agency-search.js" defer></script>
+  <script src="agency/agency-opportunities.js" defer></script>
   <script src="agency/agencies.js" defer></script>
 </head>
 <body>
@@ -33,7 +34,7 @@
     <button class="tab" role="tab" id="tab-overview" aria-controls="overview" data-tab="overview">Overview</button>
     <button class="tab" role="tab" id="tab-directory" aria-controls="directory" data-tab="directory">Directory</button>
     <button class="tab" role="tab" id="tab-vacancies" aria-controls="vacancies" data-tab="vacancies">Vacancies</button>
-    <button class="tab" role="tab" id="tab-opportunities" aria-controls="opportunities" data-tab="opportunities">Opportunities <span class="soon">Stage 3</span></button>
+    <button class="tab" role="tab" id="tab-opportunities" aria-controls="opportunities" data-tab="opportunities">Opportunities</button>
     <button class="tab" role="tab" id="tab-outreach" aria-controls="outreach" data-tab="outreach">Outreach <span class="soon">Stage 4</span></button>
     <button class="tab" role="tab" id="tab-saved" aria-controls="saved" data-tab="saved">Saved</button>
     <button class="tab" role="tab" id="tab-settings" aria-controls="settings" data-tab="settings">Settings</button>
@@ -111,8 +112,52 @@
       <div id="vacList"></div>
     </section>
     <section id="opportunities" role="tabpanel" aria-labelledby="tab-opportunities" hidden>
-      <div class="panel"><h2>Contract, white-label and partnership opportunities: coming in Stage 3</h2>
-        <p class="hint">For agencies that might outsource WordPress work, such as Elementor builds, maintenance, PHP fixes, migrations or white-label development, even without a job ad. These will be tracked separately from vacancies.</p></div>
+      <div class="tools">
+        <span class="seg" role="group" aria-label="View">
+          <button type="button" data-oview="pipeline" aria-pressed="true">Your pipeline</button>
+          <button type="button" data-oview="prospects" aria-pressed="false">Potential agency clients</button>
+          <button type="button" data-oview="discover" aria-pressed="false">Find more</button>
+        </span>
+      </div>
+      <p class="kind-note" id="oNote"></p>
+
+      <div id="oPipeline">
+        <div class="chips" id="oStatusChips" aria-label="Status"></div>
+        <div class="tools">
+          <input type="search" id="oQ" placeholder="Search agencies, descriptions and notes" aria-label="Search opportunities">
+          <select id="oCountry" aria-label="Country"><option value="">All countries</option><option value="US">United States</option><option value="UK">United Kingdom</option></select>
+          <select id="oCategory" aria-label="Kind"><option value="">Both kinds</option></select>
+          <select id="oType" aria-label="Opportunity type"><option value="">All types</option></select>
+          <select id="oTech" aria-label="Technology"><option value="">All technologies</option></select>
+          <label class="check"><input type="checkbox" id="oOpen" checked> Hide won, lost and not suitable</label>
+          <button class="btn small" type="button" id="addOpp">+ Add an opportunity</button>
+        </div>
+        <p class="count" id="oCount" aria-live="polite"></p>
+        <ul class="grid" id="oList"></ul>
+      </div>
+
+      <div id="oProspects" hidden>
+        <div class="tools">
+          <select id="pCountry" aria-label="Country"><option value="">All countries</option><option value="US">United States</option><option value="UK">United Kingdom</option></select>
+          <select id="pTech" aria-label="Technology mentioned"><option value="">Any technology</option></select>
+          <select id="pService" aria-label="Service signal"><option value="">Any signal</option></select>
+          <label class="check"><input type="checkbox" id="pWp"> Site runs on WordPress</label>
+          <label class="check"><input type="checkbox" id="pNew"> Not in my pipeline yet</label>
+        </div>
+        <p class="count" id="pCount" aria-live="polite"></p>
+        <ul class="grid" id="pList"></ul>
+      </div>
+
+      <div id="oDiscover" hidden>
+        <div class="tools">
+          <span class="seg" role="group" aria-label="Market">
+            <button type="button" data-dmarket="" aria-pressed="true">Anywhere</button>
+            <button type="button" data-dmarket="US" aria-pressed="false">United States</button>
+            <button type="button" data-dmarket="UK" aria-pressed="false">United Kingdom</button>
+          </span>
+        </div>
+        <ul class="shortcuts" id="dList"></ul>
+      </div>
     </section>
     <section id="outreach" role="tabpanel" aria-labelledby="tab-outreach" hidden>
       <div class="panel"><h2>Outreach tracker: coming in Stage 4</h2>
@@ -158,6 +203,42 @@
     <button class="btn ghost" type="button" data-close>Close</button>
     <button class="btn" type="button" id="dEdit">Edit</button>
   </div>
+</dialog>
+
+<!-- Add or edit an opportunity -->
+<dialog id="oEditor" aria-labelledby="oTitle">
+  <form id="oForm" novalidate>
+    <div class="dlg-head"><h2 id="oTitle">Add an opportunity</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <div class="dlg-body">
+      <p class="hint">A possible piece of business, tracked separately from vacancies. Saved in this browser.</p>
+      <div class="row">
+        <label class="field">Agency *<select name="agencyId" required></select></label>
+        <label class="field">Kind<select name="category"></select><small id="oCatNote"></small></label>
+      </div>
+      <div class="row">
+        <label class="field">Opportunity type<select name="type"></select></label>
+        <label class="field">Status<select name="status"></select></label>
+      </div>
+      <fieldset><legend>Technologies</legend><div id="oTechBoxes"></div></fieldset>
+      <label class="field">Description *<textarea name="description" maxlength="2000" placeholder="e.g. Builds lots of Elementor sites and mentions white-label work. Could use overflow help."></textarea></label>
+      <div class="row">
+        <label class="field">Where you found it<input name="sourceUrl" type="url" placeholder="https://"><small>The ad, page or post, if there is one.</small></label>
+        <label class="field">Date discovered<input name="dateDiscovered" type="date"></label>
+      </div>
+      <div class="row">
+        <label class="field">Estimated value<input name="estimatedValue" maxlength="80" placeholder="e.g. £1,500 a month"><small>Only if you know it.</small></label>
+        <label class="field">Next action date<input name="nextActionDate" type="date"></label>
+      </div>
+      <label class="field">Next action<input name="nextAction" maxlength="200" placeholder="e.g. Find the studio director on LinkedIn"></label>
+      <label class="field">Notes<textarea name="notes" maxlength="4000"></textarea></label>
+      <p class="err" id="oError" role="alert"></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger" type="button" id="oDelete" hidden>Delete</button>
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
 </dialog>
 
 <!-- Add or edit a vacancy you found yourself -->

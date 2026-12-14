@@ -245,7 +245,8 @@
     const last = S.get("lastBackup", null);
     $("lastBackup").textContent = last ? "Last backup downloaded " + new Date(last).toLocaleString() + "." : "No backup downloaded from this browser yet.";
   }
-  function render() { renderOverview(); renderDirectory(); renderVacancies(); renderSaved(); renderSettings(); }
+  let opps = null;  // Stage 3, set up at the start
+  function render() { renderOverview(); renderDirectory(); renderVacancies(); if (opps) opps.render(); renderSaved(); renderSettings(); }
 
   // ---- Details ----
   function openDetails(id) {
@@ -284,6 +285,9 @@
       </dl>
       <h3 class="name" style="font-size:16px;margin-top:14px">Vacancies</h3>
       ${vacs.length ? `<ul class="mini">${vacs.map((v) => `<li>${ext(v.applicationUrl, v.title)} <span class="meta">· ${v.collected === "manual" ? "added by you" : "collected automatically"}${v.status === "No longer listed" ? " · no longer listed" : ""}</span></li>`).join("")}</ul>` : `<p class="meta">None found yet.</p>`}
+      <h3 class="name" style="font-size:16px;margin-top:14px">Opportunities</h3>
+      ${opps && opps.forAgency(a.id).length ? `<ul class="mini">${opps.forAgency(a.id).map((o) => `<li>${esc(o.type)} · ${esc(o.status)}<span class="meta"> · ${esc(o.category)}</span></li>`).join("")}</ul>` : `<p class="meta">None in your pipeline.</p>`}
+      ${r && r.signals && (r.signals.wordpress_site || r.signals.services.length) ? `<p class="meta">Homepage signals: ${esc([r.signals.wordpress_site ? "site runs on WordPress" : ""].concat(r.signals.services.map((s) => s.toLowerCase())).filter(Boolean).join(", "))}.</p>` : ""}
       <h3 class="name" style="font-size:16px;margin-top:14px">Search shortcuts</h3>
       <div class="actions" style="margin-top:4px">${F.standard(a).map(([label, url]) => ext(url, label)).join("")}</div>`;
     $("details").showModal();
@@ -475,10 +479,10 @@
     if (!confirm("Replace everything in this browser with the backup? Your current list will be overwritten.")) return;
     const problem = S.restore(obj);
     if (problem) { toast(problem); return; }
-    agencies = S.loadAgencies(); manual = S.loadVacancies(); render(); toast("Backup restored.");
+    agencies = S.loadAgencies(); manual = S.loadVacancies(); opps.reload(); render(); toast("Backup restored.");
   });
   on("reset", "click", () => {
-    if (!confirm("Reset to the original 40 agencies? Your edits, saved and added agencies will be removed. Vacancies you added stay.")) return;
+    if (!confirm("Reset to the original 40 agencies? Your edits, saved and added agencies will be removed. Vacancies and opportunities you added stay.")) return;
     agencies = S.reset(); render(); toast("Reset to the original 40 agencies.");
   });
 
@@ -494,6 +498,8 @@
   $("specBoxes").innerHTML = D.SPECIALISATIONS.map((s) => `<label class="check"><input type="checkbox" name="spec" value="${esc(s)}"> ${esc(s)}</label>`).join("");
   $("fCountry").value = state.country; $("fCategory").value = state.category; $("fSpec").value = state.spec;
   $("storageAlert").hidden = canSave;
+  opps = window.AFOpps.init({ D, S, F, esc, ext, safe, isUrl, toast, byId, auto, collected,
+    agencies: () => agencies, rerender: () => render() });
   showTab(state.tab);
   render();
   loadCheck();

@@ -34,5 +34,29 @@ window.AFSearch = (() => {
   function standard(agency) { return STANDARD.map(([label, words]) => [label, siteSearch(agency, words)]); }
   function role(agency, title) { return siteSearch(agency, `"${title}"`); }
 
-  return { host, siteSearch, findCareers, findWebsite, standard, role, ROLES };
+  /* Stage 3: signs an agency might outsource, searched on its own site */
+  const SIGNALS = [["White label", '"white label" OR "white-label"'], ["Partners", 'partner OR partnership OR "for agencies"'],
+    ["Outsourcing", "outsource OR outsourcing"], ["Freelancers", "freelance OR freelancer OR contractor"],
+    ["Maintenance plans", '"maintenance plan" OR "care plan" OR "support plan" OR retainer'], ["Elementor", "Elementor"],
+    ["Migrations", "migration OR migrate"]];
+  function signalSearches(agency) { return SIGNALS.map(([label, words]) => [label, siteSearch(agency, words)]); }
+
+  /* Finding new agencies that outsource, across the web. market: "", "US" or "UK" */
+  const DISCOVERY = [
+    ["White-label WordPress agencies", '"white label" WordPress development agency'],
+    ["Agencies looking for WordPress subcontractors", '"WordPress" subcontractor OR "sub-contractor" agency'],
+    ["Overflow development partners", '"overflow" development partner WordPress agency'],
+    ["Agencies hiring freelance WordPress developers", 'agency "freelance WordPress developer"'],
+    ["WordPress maintenance for agencies", '"WordPress maintenance" "for agencies"'],
+    ["Outsourced WordPress development", '"outsourced WordPress development" agency'],
+    ["Agency partner programmes", 'WordPress "agency partner" programme OR program'],
+    ["Remote contract WordPress developers wanted", '"contract WordPress developer" remote agency'],
+  ];
+  function discovery(market) {
+    const where = market === "UK" ? " UK" : market === "US" ? ' ("United States" OR USA)' : "";
+    const gl = market === "UK" ? "&gl=uk" : market === "US" ? "&gl=us" : "";
+    return DISCOVERY.map(([label, q]) => [label, G + encodeURIComponent(q + where) + gl]);
+  }
+
+  return { host, siteSearch, findCareers, findWebsite, standard, role, ROLES, signalSearches, discovery };
 })();

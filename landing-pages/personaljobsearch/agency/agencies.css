@@ -130,3 +130,11 @@ footer { color: var(--ink-2); font-size: 13px; padding: 32px 0 40px; }
 .auto ul { margin: 4px 0 0; padding-left: 18px; }
 .mini { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; }
 .mini li { padding: 4px 0; border-top: 1px solid var(--line); }
+
+/* Stage 3: opportunities */
+.b.status-New, .b.status-Researching { background: var(--paper); }
+.b.status-Ready, .b.status-Contacted { background: var(--blue-soft); color: var(--blue-dark); border-color: transparent; }
+.b.status-Interested, .b.status-Negotiating, .b.status-Won { background: var(--green-soft); color: var(--green); border-color: transparent; }
+.b.status-Lost, .b.status-Not { background: var(--red-soft); color: var(--red); border-color: transparent; }
+.due { color: var(--amber); font-weight: 700; }
+.signal-note { font-size: 13px; color: var(--ink-2); }

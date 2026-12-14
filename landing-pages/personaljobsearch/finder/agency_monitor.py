@@ -178,6 +178,32 @@ def tidy_title(label):
     return t
 
 
+# What a homepage says about the agency's work. Evidence only: these never mean the agency is hiring.
+TECH_SIGNALS = {
+    "WordPress": r"\bwordpress\b", "Elementor": r"\belementor\b", "Divi": r"\bdivi\b", "WooCommerce": r"\bwoocommerce\b",
+    "PHP": r"\bphp\b", "JavaScript": r"\bjavascript\b", "React": r"\breact(?:\.?js)?\b", "Shopify": r"\bshopify\b",
+    "HTML/CSS": r"\bhtml5?\b|\bcss3?\b",
+}
+SERVICE_SIGNALS = {
+    "White-label work": r"white[- ]label",
+    "Maintenance or care plans": r"(?:maintenance|care|support)\s+(?:plans?|packages?|retainers?|contracts?)|website care",
+    "Works with freelancers": r"\bfreelance(?:rs?)?\b",
+    "Partners with agencies": r"agency partners?|partner(?:ing)? with agencies|for agencies|reseller",
+    "Outsourcing": r"outsourc",
+    "Website migrations": r"\bmigrat(?:e|ion|ions|ing)\b",
+}
+
+
+def signals(html):
+    """Facts from the homepage: whether the site itself runs on WordPress, and what it mentions."""
+    text = sources.clean(html).lower()
+    return {
+        "wordpress_site": bool(re.search(r"/wp-content/|/wp-includes/|<meta[^>]+generator[^>]+wordpress", html, re.I)),
+        "tech": [k for k, p in TECH_SIGNALS.items() if re.search(p, text)],
+        "services": [k for k, p in SERVICE_SIGNALS.items() if re.search(p, text)],
+    }
+
+
 def keywords(title):
     return [k for k, pattern in ROLE_KEYWORDS.items() if re.search(pattern, title, re.I)]
 
@@ -228,7 +254,7 @@ def check_agency(agency, t):
         r = sources.get(url)
         html = r.text
         info = page_info(html)
-        result.update(site_ok=True, final_url=r.url, title=info["title"], description=info["description"])
+        result.update(site_ok=True, final_url=r.url, title=info["title"], description=info["description"], signals=signals(html))
         result["name_confirmed"] = name_matches(agency["name"], info["title"], info["description"], info["site_name"], r.url)
         if not same_site(r.url, url):
             result["note"] = f"The website now goes to {urlparse(r.url).hostname}."

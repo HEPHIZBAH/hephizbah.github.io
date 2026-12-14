@@ -83,6 +83,29 @@ class Careers(unittest.TestCase):
         self.assertIn("fueled.com", res["note"])
 
 
+class Signals(unittest.TestCase):
+    def test_homepage_signals(self):
+        html = ("<html><head><meta name='generator' content='WordPress 6.7'><link href='/wp-content/themes/x/style.css'></head>"
+                "<body>We build WordPress and WooCommerce sites with Elementor. White-label development for agencies. "
+                "Website care plans from £99. Shopify too.</body></html>")
+        s = m.signals(html)
+        self.assertTrue(s["wordpress_site"])
+        self.assertEqual(s["tech"], ["WordPress", "Elementor", "WooCommerce", "Shopify"])
+        self.assertEqual(s["services"], ["White-label work", "Maintenance or care plans", "Partners with agencies"])
+
+    def test_no_signals_on_a_plain_page(self):
+        s = m.signals("<html><body>We are a creative studio in Leeds.</body></html>")
+        self.assertEqual(s, {"wordpress_site": False, "tech": [], "services": []})
+
+    def test_signals_saved_with_the_check(self):
+        with mock.patch.object(sources, "allowed", return_value=True), \
+             mock.patch.object(m, "try_page", return_value=(False, "")), \
+             mock.patch.object(sources, "get", return_value=resp("<title>Bright</title><p>WordPress maintenance plans</p>", "https://bright.test/")):
+            res, _ = m.check_agency({"name": "Bright", "website": "https://bright.test/"}, NOW)
+        self.assertEqual(res["signals"]["services"], ["Maintenance or care plans"])
+        self.assertEqual(res["hiring_status"], "No careers page found")  # signals never change the hiring status
+
+
 class Titles(unittest.TestCase):
     def test_tidy_titles(self):
         for raw, want in [("Mid-level WordPress Developer More Info", "Mid-level WordPress Developer"),
