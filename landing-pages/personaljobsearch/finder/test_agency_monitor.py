@@ -83,6 +83,23 @@ class Careers(unittest.TestCase):
         self.assertIn("fueled.com", res["note"])
 
 
+class Titles(unittest.TestCase):
+    def test_tidy_titles(self):
+        for raw, want in [("Mid-level WordPress Developer More Info", "Mid-level WordPress Developer"),
+                          ("Digital designer Digital designer", "Digital designer"),
+                          ("Open Web Developer (AI-Led) Full Time", "Web Developer (AI-Led)"),
+                          ("Senior Project Manager ↗", "Senior Project Manager"),
+                          ("Senior Project Manager Project Management ↗", "Senior Project Manager"),
+                          ("Head of Design", "Head of Design"),
+                          ("WordPress Developer", "WordPress Developer")]:
+            self.assertEqual(m.tidy_title(raw), want)
+
+    def test_portfolio_page_is_not_a_careers_page(self):
+        home = "<a href='/portfolio/job-board-direct/'>Job Board Direct</a>"
+        with mock.patch.object(m, "try_page", return_value=(False, "")):
+            self.assertEqual(m.find_careers("https://cude.test/", home), ("", ""))
+
+
 class Vacancies(unittest.TestCase):
     A = [{"id": "bright", "name": "Bright Agency", "country": "UK"}]
     RES = {"bright": {"site_ok": True, "careers_url": "https://bright.test/careers/"}}

@@ -122,7 +122,7 @@ def find_careers(home_url, html):
     candidates = []
     for url, label in links(html, home_url):
         text = f"{label} {urlparse(url).path}"
-        if not re.search(CAREERS_WORDS, text, re.I) or re.search(r"(?i)blog|news|case[- ]stud|/tag/|/category/", url):
+        if not re.search(CAREERS_WORDS, text, re.I) or re.search(r"(?i)blog|news|case[- ]stud|/tag/|/category/|portfolio|/projects?/|/our-work/|/work/", url):
             continue
         on_board = bool(sources.board_links(url))
         if not (same_site(url, home_url) or on_board):
@@ -160,6 +160,24 @@ def try_page(url):
         return False, url
 
 
+def tidy_title(label):
+    """Job link text often carries button words or repeats itself: "WordPress developer WordPress developer More Info"."""
+    t = re.sub(r"\s*[↗→›»]\s*", " ", label).strip()
+    for _ in range(3):
+        t = re.sub(r"(?i)^(open|new|now hiring|hiring)[:\s-]+|\s+(more info|read more|learn more|apply( now)?|view( job| role| details)?|find out more|details|full[- ]time|part[- ]time|remote|contract|freelance)$", "", t).strip(" -–|·")
+    half = len(t) // 2
+    if len(t) % 2 == 1 and t[:half] == t[half + 1:]:
+        t = t[:half]
+    # a department label after the title, e.g. "Senior Project Manager Project Management"
+    dept = re.match(r"(?i)^(.*\b(?:developer|designer|engineer|specialist|manager|lead|executive|director|"
+                    r"consultant|strategist|analyst|coordinator|officer|assistant|writer|editor|producer))\s+"
+                    r"(project management|design|development|engineering|marketing|operations|sales|creative|"
+                    r"strategy|technology|delivery|account management|client services)$", t)
+    if dept:
+        t = dept.group(1)
+    return t
+
+
 def keywords(title):
     return [k for k, pattern in ROLE_KEYWORDS.items() if re.search(pattern, title, re.I)]
 
@@ -186,7 +204,7 @@ def read_careers(agency, careers_url):
         if not re.search(JOB_LINK, url) or not re.search(JOB_NOUN, label):
             continue
         done.add(url)
-        out.append({"title": label, "applicationUrl": url, "jobType": "", "location": "", "datePosted": None,
+        out.append({"title": tidy_title(label), "applicationUrl": url, "jobType": "", "location": "", "datePosted": None,
                     "sourceType": "Careers page"})
         if len(out) >= 30:
             break
