@@ -31,18 +31,24 @@ class Titles(unittest.TestCase):
 
     def test_wanted_titles(self):
         for title in ["WordPress Developer", "Senior WordPress Engineer", "Shopify Developer", "Web Developer",
-                      "Senior Website Developer", "Full Stack WordPress Developer"]:
+                      "Senior Website Developer", "Full Stack WordPress Developer", "PHP Developer",
+                      "Frontend Developer", "Front-End Developer", "Elementor Expert", "Website Support Specialist"]:
             self.assertIsNotNone(self.check(title=title), title)
 
     def test_unwanted_titles(self):
         for title in ["React Developer", "WordPress / React Developer", "Full Stack Web Developer",
-                      "Front-End Web Developer", "Laravel Developer", "Senior .NET Developer", "Java Developer",
+                      "Laravel Developer", "Senior .NET Developer", "Java Developer",
                       "Junior WordPress Developer", "Marketing Manager", "Software Engineer"]:
             self.assertIsNone(self.check(title=title), title)
 
-    def test_plain_web_developer_needs_wordpress_or_shopify(self):
+    def test_plain_web_developer_needs_web_skills(self):
         self.assertIsNone(self.check(title="Web Developer", text="Remote, building internal tools"))
         self.assertIsNotNone(self.check(title="Web Developer", text="Remote. We build sites on WordPress"))
+
+    def test_frontend_built_on_react_skipped(self):
+        self.assertIsNone(self.check(title="Frontend Developer", text="React, TypeScript, CSS. Remote."))
+        self.assertIsNotNone(self.check(title="Frontend Developer", text="HTML, CSS and JavaScript for our WordPress sites. Remote."))
+        self.assertIsNotNone(self.check(title="PHP Developer", text="PHP and MySQL, remote"))
 
 
 class Rules(unittest.TestCase):
@@ -67,9 +73,17 @@ class Rules(unittest.TestCase):
     def test_hybrid_skipped(self):
         self.assertIsNone(self.check(text="WordPress. This is a hybrid role, some remote days"))
 
-    def test_keyword_buttons(self):
-        tags = self.check(text="WooCommerce sites, DNS and hosting, remote", type="Part-time")["tags"]
-        self.assertEqual(tags, ["WordPress", "Hosting & DNS", "Part-time & contract"])
+    def test_skills_and_contract(self):
+        j = self.check(title="WordPress Developer", text="WooCommerce sites, custom plugins, DNS and hosting, remote", type="Part-time")
+        self.assertEqual(j["skills"], ["WordPress Developer", "WooCommerce", "Plugin Development", "Hosting & DNS"])
+        self.assertTrue(j["contract"])
+
+    def test_markets(self):
+        self.assertEqual(self.check(loc="Worldwide")["markets"], ["Worldwide"])
+        self.assertEqual(self.check(loc="Austin, TX")["markets"], ["US"])
+        self.assertEqual(self.check(loc="London, UK")["markets"], ["UK"])
+        self.assertEqual(self.check(loc="US or UK")["markets"], ["US", "UK"])
+        self.assertEqual(self.check(loc="")["markets"], ["Unclear"])
 
 
 class Dates(unittest.TestCase):
@@ -81,17 +95,24 @@ class Dates(unittest.TestCase):
         self.assertEqual(sources.when(1797242400000), "2026-12-14T10:00:00Z")
         self.assertEqual(sources.when("not a date"), "")
 
-    def test_only_last_24_hours(self):
+    def test_only_last_7_days(self):
         jobs = collect.merge([], [raw(url="https://x.test/new", posted=ago(5)),
-                                  raw(url="https://x.test/old", title="Shopify Developer", posted=ago(30)),
+                                  raw(url="https://x.test/week", title="Shopify Developer", posted=ago(24 * 6)),
+                                  raw(url="https://x.test/old", title="PHP Developer", posted=ago(24 * 8)),
                                   raw(url="https://x.test/undated", title="Web Developer", posted="")], CFG, NOW)
-        self.assertEqual([j["url"] for j in jobs], ["https://x.test/new"])
+        self.assertEqual([j["url"] for j in jobs], ["https://x.test/new", "https://x.test/week"])
 
     def test_keeps_earliest_date_and_no_repeats(self):
         first = collect.merge([], [raw(posted=ago(5))], CFG, NOW)
         again = collect.merge(first, [raw(posted=ago(1)), raw(url="https://other.test/9", posted=ago(1))], CFG, NOW)
         self.assertEqual(len(again), 1)
         self.assertEqual(again[0]["posted"], ago(5))
+
+    def test_same_job_on_two_sites_shown_once(self):
+        jobs = collect.merge([], [raw(url="https://a.test/1", source="Himalayas"),
+                                  raw(url="https://b.test/2", source="Jobicy")], CFG, NOW)
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual((jobs[0]["source"], jobs[0]["also_on"]), ("Himalayas", ["Jobicy"]))
 
     def test_careers_pages_without_dates(self):
         meta = {}
@@ -103,6 +124,7 @@ class Dates(unittest.TestCase):
                  raw(url="https://a.test/2", posted="", source="Agency")]
         collect.date_undated(again, meta, later)
         self.assertEqual([r["posted"] for r in again], ["", later.strftime(collect.FMT)])
+        self.assertFalse(matcher.evaluate(again[1], CFG)["dated"])  # shown as "first seen", not "posted"
 
 
 class Runs(unittest.TestCase):
@@ -124,12 +146,16 @@ class Runs(unittest.TestCase):
     def test_full_run(self):
         found = [raw(url=f"https://x.test/{i}", title=f"Shopify Developer {i}", source="Himalayas",
                      company="Bright Digital Agency" if i == 0 else "Acme") for i in range(3)]
-        report = [{"name": "Himalayas", "kind": "board", "ok": 1, "failed": 0, "listings": 3}]
+        report = [{"name": "Himalayas", "kind": "auto", "ok": 1, "failed": 0, "listings": 3, "checked_at": ago(0)}]
         with mock.patch.object(collect, "collect", return_value=(found, report)):
             collect.run()
         data = collect.read("jobs.json", {})
         self.assertEqual(len(data["jobs"]), 3)
-        self.assertEqual(data["meta"]["sources"][0]["on_page"], 3)
+        rows = {s["name"]: s for s in collect.read("sources.json", {})["sources"]}
+        self.assertEqual(len([r for r in rows.values() if not r.get("extra")]), 40)
+        self.assertEqual(rows["Himalayas"]["vacancies"], 3)
+        self.assertNotIn("vacancies", rows["Indeed US"])  # search links are never counted
+        self.assertEqual(rows["Indeed US"]["domains"], ["www.indeed.com"])
         self.assertEqual(collect.read("agencies.json", {})["found"][0]["name"], "Bright Digital Agency")
 
 
@@ -163,6 +189,31 @@ class Feeds(unittest.TestCase):
                b"<pubDate>Mon, 14 Dec 2026 10:00:00 +0000</pubDate></item></channel></rss>")
         with self.fake(content=rss):
             self.assertEqual(sources.wwr("feed")[0]["posted"], "2026-12-14T10:00:00Z")
+
+
+class Boards(unittest.TestCase):
+    def test_boards_found_in_listings_are_remembered(self):
+        r = raw(text='Apply at <a href="https://jobs.lever.co/brightco/abc">our site</a>, remote', company="BrightCo")
+        self.assertEqual(r["boards"], ["lever:brightco"])
+        meta = {}
+        collect.remember_boards([r], [], [], meta, NOW)
+        self.assertIn("lever:brightco", meta["boards"])
+        names = [name for name, kind, _ in collect.tasks(CFG, [], [], meta, NOW) if kind == "board"]
+        self.assertEqual(names, ["BrightCo"])
+
+    def test_failing_board_dropped_after_three_tries(self):
+        meta = {"boards": {"lever:gone": {"company": "Gone", "fails": 2, "last_found": ago(1)}}}
+        collect.remember_boards([], [{"name": "Gone", "kind": "board", "ok": 0, "failed": 1}], [], meta, NOW)
+        self.assertEqual(meta["boards"], {})
+
+    def test_smartrecruiters(self):
+        r = mock.Mock()
+        r.json.return_value = {"content": [{"id": "77", "name": "WordPress Developer", "releasedDate": "2026-12-14T10:00:00.000Z",
+                                             "location": {"city": "London", "country": "gb", "remote": True},
+                                             "company": {"name": "Acme Ltd"}}]}
+        with mock.patch.object(sources, "get", return_value=r):
+            j = sources.board("smartrecruiters:acme", "Acme")[0]
+        self.assertEqual((j["url"], j["ats"], j["posted"]), ("https://jobs.smartrecruiters.com/acme/77", "smartrecruiters", "2026-12-14T10:00:00Z"))
 
 
 class NewSources(unittest.TestCase):

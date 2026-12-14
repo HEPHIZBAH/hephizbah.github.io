@@ -8,37 +8,35 @@ The page is public to anyone with the link, but it isn't linked from the portfol
 ## How it works
 
 1. Every 3 hours, GitHub runs `finder/collect.py` (schedule: `.github/workflows/update-jobs.yml` at the top of the repository).
-2. It reads free job feeds and agency careers pages, keeps remote jobs that match your skills, and saves them to `data/jobs.json` and `data/agencies.json`.
-3. The page reads those files. **Refresh** shows the newest list. It doesn't start a new search.
+2. It reads the job boards that allow automatic collection, agency careers pages and employer job boards, keeps remote WordPress, Shopify, PHP, frontend and web developer jobs posted in the last 7 days, and saves them to `data/jobs.json`, `data/sources.json` and `data/agencies.json`.
+3. The page reads those files. **Refresh** shows the newest list; it doesn't start a new search.
 
-## What it shows
+## Tabs
 
-- Only WordPress, Shopify and web developer jobs (no React, Laravel, full-stack or junior roles)
-- Only jobs posted in the last 24 hours (`max_age_hours` in `finder/config.yaml`)
-- Buttons: WordPress, Shopify, Hosting & DNS, Part-time & contract, plus an "open to applicants anywhere" filter
-- A Sources tab listing every job board and careers page checked, and whether the last check worked
-- Save jobs with ☆ (kept in this browser)
+- **Jobs:** collected vacancies only, numbered, with skill filters, market (US, UK, worldwide, Europe), posted within 24 hours (default), 3 or 7 days, part-time and contract, and grouping by source. Each links to the original listing. A job found on two sites shows once, with "also on".
+- **Search the web:** Google `site:` links (and the site's own search for Indeed and LinkedIn) for all 41 sources, built from the skills and market you pick. These are links, not vacancies, and are never counted.
+- **Sources:** every source, how it's read, and what happened at its last check.
+- **Saved:** jobs you starred, kept in this browser.
 
-Careers pages don't show dates, so a job there counts as posted when it first appears on the page.
-Himalayas dates a listing by its last update, which is usually, but not always, the posting date.
+## Sources (`finder/sources.yaml`)
 
-## Sources
+- **Collected automatically:** WordPress Jobs, We Work Remotely, Remotive, Himalayas, Remote OK, Working Nomads, plus Jobicy as an extra.
+- **Needs a free key:** Reed. Sign up at https://www.reed.co.uk/developers/jobseeker, then add the key on GitHub under Settings > Secrets and variables > Actions as `REED_API_KEY`.
+- **Employer job boards:** Greenhouse, Lever, Ashby, Workable and SmartRecruiters are read for agencies in `finder/agencies.yaml`, and for any company whose board link turns up in a collected job. Those are remembered and checked each run.
+- **Search links only:** the other 28, including Indeed, LinkedIn, Glassdoor and Reed's website, which don't allow automatic collection.
 
-Read automatically: WordPress Jobs (jobs.wordpress.net), We Work Remotely, Working Nomads, Himalayas, Jobicy, Remote OK, Remotive, the agency careers pages in `finder/agencies.yaml`, and Reed once a key is added.
-
-**Turning on Reed:** sign up for a free key at https://www.reed.co.uk/developers/jobseeker, then add it on GitHub under Settings > Secrets and variables > Actions as `REED_API_KEY`.
-
-LinkedIn, Indeed, Glassdoor and similar sites don't allow automatic collection. The Sources tab has Google links for them instead.
+Dates: job boards give a posting date. Careers pages don't, so a job there counts from when it first appears and is shown as "First seen". Himalayas dates a listing by its last update, which is usually the posting date.
 
 ## Not included
 
 - Applying for jobs, or contacting agencies
-- LinkedIn, Indeed or Google results inside the page (Google is links only)
+- Reading LinkedIn, Indeed or Google results automatically
 - Alerts by WhatsApp, Telegram or email
 
 ## Changing things
 
-- `finder/config.yaml`: wanted and unwanted job titles, how recent a job must be, buttons, sources
+- `finder/config.yaml`: wanted and unwanted job titles, how many days to keep, skill filters, feed settings
+- `finder/sources.yaml`: the source list, its search domains and site search links
 - `finder/agencies.yaml`: the agency watchlist. Only add a careers link after opening it yourself.
 
 After editing on GitHub, commit. The next update uses the new settings.

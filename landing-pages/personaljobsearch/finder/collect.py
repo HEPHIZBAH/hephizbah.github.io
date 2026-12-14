@@ -1,4 +1,4 @@
-"""Collects jobs and writes ../data/jobs.json and ../data/agencies.json.
+"""Collects jobs and writes ../data/jobs.json, ../data/sources.json and ../data/agencies.json.
 
 Run:  python collect.py
 """
@@ -42,6 +42,10 @@ def write(name, data):
     (DATA / name).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def load_yaml(name):
+    return yaml.safe_load((HERE / name).read_text(encoding="utf-8")) or []
+
+
 def norm_url(u):
     p = urlparse(u.strip())
     query = [(k, v) for k, v in parse_qsl(p.query) if not re.match(r"utm_|ref$|source$", k)]
@@ -52,47 +56,82 @@ def make_id(url):
     return hashlib.sha1(norm_url(url).encode()).hexdigest()[:12]
 
 
-def tasks(cfg, agencies, meta, t):
+def name_key(j):
+    """Company and title, used to spot the same job on two sites (not when the company is unknown)."""
+    if j["company"] in ("Unknown", "Not stated"):
+        return ""
+    return f"{j['company']}|{j['title']}".lower()
+
+
+# ---- Collecting ----
+
+def tasks(cfg, catalog, agencies, meta, t):
     src = cfg["sources"]
-    out = [(a["name"], lambda a=a: sources.careers(a)) for a in agencies if a.get("careers") or a.get("board")]
-    out += [("We Work Remotely", lambda f=f: sources.wwr(f)) for f in src.get("wwr_feeds", [])]
-    out += [("Himalayas", lambda q=q: sources.himalayas(q)) for q in src.get("himalayas_queries", [])]
-    if src.get("jobicy_tags"):
-        out.append(("Jobicy", lambda: sources.jobicy(src["jobicy_tags"])))
+    out = [(a["name"], "careers", lambda a=a: sources.careers(a)) for a in agencies if a.get("careers") or a.get("board")]
+    watched = {a["board"] for a in agencies if a.get("board")}
+    boards = [(k, v) for k, v in meta.get("boards", {}).items() if k not in watched]
+    boards.sort(key=lambda kv: kv[1].get("last_found", ""), reverse=True)
+    out += [(v["company"], "board", lambda k=k, c=v["company"]: sources.board(k, c))
+            for k, v in boards[: src.get("max_discovered_boards", 40)]]
     if src.get("wordpress_jobs"):
-        out.append(("WordPress Jobs", sources.wordpress_jobs))
+        out.append(("WordPress Jobs", "auto", sources.wordpress_jobs))
+    out += [("We Work Remotely", "auto", lambda f=f: sources.wwr(f)) for f in src.get("wwr_feeds", [])]
+    out += [("Himalayas", "auto", lambda q=q: sources.himalayas(q)) for q in src.get("himalayas_queries", [])]
+    if src.get("jobicy_tags"):
+        out.append(("Jobicy", "auto", lambda: sources.jobicy(src["jobicy_tags"])))
     if src.get("working_nomads"):
-        out.append(("Working Nomads", sources.working_nomads))
-    if os.getenv("REED_API_KEY"):
-        out += [("Reed", lambda q=q: sources.reed(q)) for q in src.get("reed_queries", [])]
+        out.append(("Working Nomads", "auto", sources.working_nomads))
     if src.get("remote_ok"):
-        out.append(("Remote OK", sources.remote_ok))
-    # Remotive asks for only a few requests a day
-    last = meta.get("remotive_at")
+        out.append(("Remote OK", "auto", sources.remote_ok))
+    if os.getenv("REED_API_KEY"):
+        out += [("Reed", "auto", lambda q=q: sources.reed(q)) for q in src.get("reed_queries", [])]
+    last = meta.get("remotive_at")  # Remotive asks for only a few requests a day
     if src.get("remotive") and (not last or t - parse(last) >= timedelta(hours=6)):
-        out.append(("Remotive", sources.remotive))
+        out.append(("Remotive", "auto", sources.remotive))
     return out
 
 
-BOARDS = {"WordPress Jobs", "We Work Remotely", "Working Nomads", "Himalayas", "Jobicy", "Remote OK", "Remotive", "Reed"}
-
-
-def collect(cfg, agencies, meta, t):
+def collect(cfg, catalog, agencies, meta, t):
     found, report = [], {}
-    for name, task in tasks(cfg, agencies, meta, t):
-        entry = report.setdefault(name, {"name": name, "kind": "board" if name in BOARDS else "careers",
-                                         "ok": 0, "failed": 0, "listings": 0, "checked_at": t.strftime(FMT)})
+    for name, kind, task in tasks(cfg, catalog, agencies, meta, t):
+        entry = report.setdefault(name, {"name": name, "kind": kind, "ok": 0, "failed": 0, "listings": 0,
+                                         "checked_at": t.strftime(FMT)})
         try:
             got = task()
             found += got
             entry["ok"] += 1
             entry["listings"] += len(got)
+            if got and got[0].get("ats"):
+                entry["ats"] = got[0]["ats"]
             if name == "Remotive":
                 meta["remotive_at"] = t.strftime(FMT)
         except Exception as e:  # one broken source must not stop the others
             entry["failed"] += 1
             print(f"{name}: skipped ({type(e).__name__})")  # the type only, never URLs or keys
     return found, list(report.values())
+
+
+def remember_boards(found, report, agencies, meta, t):
+    """Employer job boards linked from listings get checked directly from then on."""
+    boards = meta.setdefault("boards", {})
+    watched = {a["board"] for a in agencies if a.get("board")}
+    for r in found:
+        for key in r.get("boards", []):
+            if key in watched:
+                continue
+            entry = boards.setdefault(key, {"company": r["company"], "first_found": t.strftime(FMT), "fails": 0})
+            entry["last_found"] = t.strftime(FMT)
+    failed = {s["name"] for s in report if s["kind"] == "board" and s["failed"] and not s["ok"]}
+    for key, entry in list(boards.items()):
+        if entry["company"] in failed:
+            entry["fails"] = entry.get("fails", 0) + 1
+        elif any(s["name"] == entry["company"] and s["ok"] for s in report):
+            entry["fails"] = 0
+        if entry.get("fails", 0) >= 3:
+            del boards[key]  # board gone or wrong
+    if len(boards) > 200:
+        keep = sorted(boards.items(), key=lambda kv: kv[1].get("last_found", ""), reverse=True)[:200]
+        meta["boards"] = dict(keep)
 
 
 def date_undated(found, meta, t):
@@ -109,20 +148,14 @@ def date_undated(found, meta, t):
             ids.append(rid)
             if r["source"] not in first_time:
                 r["posted"] = t.strftime(FMT)
+                r["first_seen_date"] = True
     for name in known:
         known[name] = known[name][-1000:]
 
 
-def name_key(j):
-    """Company and title, used to spot the same job on two sites (not when the company is unknown)."""
-    if j["company"] in ("Unknown", "Not stated"):
-        return ""
-    return f"{j['company']}|{j['title']}".lower()
-
-
 def merge(old_jobs, found, cfg, t):
-    """Adds new matches, keeps the earliest posting date, and drops anything
-    posted more than max_age_hours ago."""
+    """Adds new matches, merges the same job from different sites, keeps the
+    earliest date and drops anything posted more than max_age_days ago."""
     stamp = t.strftime(FMT)
     for j in old_jobs:  # older versions saved dates in another format
         if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", j.get("posted") or ""):
@@ -135,20 +168,64 @@ def merge(old_jobs, found, cfg, t):
             continue
         jid = make_id(j["url"])
         name = name_key(j)
-        jid = jid if jid in jobs else by_name.get(name, jid) if name else jid
+        if jid not in jobs and name in by_name:
+            jid = by_name[name]
         if jid in jobs:
             old = jobs[jid]
-            j["posted"] = min(x for x in (j["posted"], old.get("posted")) if x) if (j["posted"] or old.get("posted")) else ""
-            old.update(j, last_seen=stamp)
+            if old["source"] != j["source"]:  # the same job, listed on another site
+                also = old.setdefault("also_on", [])
+                if j["source"] not in also:
+                    also.append(j["source"])
+                old["last_seen"] = stamp
+                continue
+            if j["posted"] and (not old.get("posted") or j["posted"] < old["posted"]):
+                posted, dated = j["posted"], j["dated"]
+            else:  # keep the earliest date we have
+                posted, dated = old.get("posted", ""), old.get("dated", True)
+            old.update(j, posted=posted, dated=dated, last_seen=stamp)
         else:
             jobs[jid] = dict(j, id=jid, first_seen=stamp, last_seen=stamp)
             if name:
                 by_name[name] = jid
-    limit = timedelta(hours=cfg["max_age_hours"])
+    limit = timedelta(days=cfg["max_age_days"])
     keep = [j for j in jobs.values()
             if j.get("posted") and t - parse(j["posted"]) <= limit and matcher.keep_title(j, cfg)]
     keep.sort(key=lambda j: j["posted"], reverse=True)
     return keep
+
+
+# ---- Publishing ----
+
+def source_status(catalog, report, jobs, old_status, t):
+    """The catalog with what happened at each source's last check. Search-link sources are never counted."""
+    rep = {s["name"]: s for s in report}
+    prev = {s["name"]: s for s in old_status.get("sources", [])}
+    on_page = {}
+    for j in jobs:
+        for name in [j["source"]] + j.get("also_on", []):
+            on_page[name] = on_page.get(name, 0) + 1
+    rows = []
+    for c in catalog:
+        row = {k: c.get(k) for k in ("name", "website", "market", "type", "collection", "domains", "site_search", "note", "extra", "ats")}
+        if c["collection"] in ("auto", "key"):
+            s = rep.get(c["name"])
+            if s:
+                row.update(ok=bool(s["ok"]), failed=bool(s["failed"] and not s["ok"]), listings=s["listings"],
+                           checked_at=s["checked_at"])
+            elif prev.get(c["name"], {}).get("checked_at"):  # not checked this time (Remotive), keep the last result
+                p = prev[c["name"]]
+                row.update({k: p[k] for k in ("ok", "failed", "listings", "checked_at") if k in p})
+            row["vacancies"] = on_page.get(c["name"], 0)
+        elif c["collection"] == "ats":
+            mine = [s for s in report if s.get("ats") == c.get("ats")]
+            row.update(boards_read=sum(1 for s in mine if s["ok"]), listings=sum(s["listings"] for s in mine),
+                       checked_at=t.strftime(FMT), vacancies=sum(1 for j in jobs if j.get("ats") == c.get("ats")))
+        rows.append(row)
+    careers = [{k: s.get(k) for k in ("name", "ok", "failed", "listings", "checked_at", "ats")}
+               for s in report if s["kind"] in ("careers", "board")]
+    for row in careers:
+        row["vacancies"] = on_page.get(row["name"], 0)
+    return {"generated_at": t.strftime(FMT), "sources": rows, "employer_pages": careers}
 
 
 def agency_data(agencies, jobs, old, t):
@@ -168,39 +245,31 @@ def agency_data(agencies, jobs, old, t):
 
 
 def run():
-    cfg = yaml.safe_load((HERE / "config.yaml").read_text(encoding="utf-8"))
-    agencies = yaml.safe_load((HERE / "agencies.yaml").read_text(encoding="utf-8")) or []
+    cfg = load_yaml("config.yaml")
+    catalog = load_yaml("sources.yaml")
+    agencies = load_yaml("agencies.yaml")
     old = read("jobs.json", {})
     meta = dict(old.get("meta") or {})
     t = now()
 
-    found, report = collect(cfg, agencies, meta, t)
+    found, report = collect(cfg, catalog, agencies, meta, t)
     if not found:
         # keep the last good data; the failed run shows up in GitHub Actions
         sys.exit("No listings from any source. Kept the previous data.")
 
+    remember_boards(found, report, agencies, meta, t)
     date_undated(found, meta, t)
     jobs = merge(old.get("jobs", []), found, cfg, t)
 
-    # sources skipped this time (Remotive is checked every 6 hours) keep their last report
-    names = {a["name"] for a in agencies} | BOARDS
-    earlier = {s["name"]: s for s in meta.get("sources", []) if s["name"] in names}
-    earlier.update({s["name"]: s for s in report})
-    on_page = {}
-    for j in jobs:
-        on_page[j["source"]] = on_page.get(j["source"], 0) + 1
-    for s in earlier.values():
-        s["on_page"] = on_page.get(s["name"], 0)
-        s.setdefault("kind", "board" if s["name"] in BOARDS else "careers")
-
-    meta.update(generated_at=t.strftime(FMT), listings_checked=len(found), matches=len(jobs),
-                max_age_hours=cfg["max_age_hours"], sources=list(earlier.values()))
-    for gone in ("new_today",):
+    for gone in ("new_today", "sources", "max_age_hours"):
         meta.pop(gone, None)
+    meta.update(generated_at=t.strftime(FMT), listings_checked=len(found), vacancies=len(jobs),
+                duplicates_merged=sum(len(j.get("also_on", [])) for j in jobs), max_age_days=cfg["max_age_days"])
     write("jobs.json", {"meta": meta, "jobs": jobs})
+    write("sources.json", source_status(catalog, report, jobs, read("sources.json", {}), t))
     write("agencies.json", agency_data(agencies, jobs, read("agencies.json", {}), t))
     failed = [s["name"] for s in report if s["failed"] and not s["ok"]]
-    print(f"Checked {len(found)} listings: {len(jobs)} posted in the last {cfg['max_age_hours']} hours."
+    print(f"Checked {len(found)} listings: {len(jobs)} vacancies from the last {cfg['max_age_days']} days."
           + (f" Failed: {', '.join(failed)}." if failed else ""))
 
 

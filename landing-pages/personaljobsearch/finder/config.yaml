@@ -1,37 +1,52 @@
 # Settings for the job finder. Edit, commit, and the next update uses them.
 
-max_age_hours: 24     # only show jobs posted within this many hours (try 48 or 72 for more)
+max_age_days: 7       # keep jobs posted within this many days (the page shows the last 24 hours by default)
 
 # A job title must contain one of these...
-core_titles: [wordpress, woocommerce, shopify]
-# ...or one of these, as long as the ad also mentions a word from must_mention
-general_titles: [web developer, website developer, webmaster, wordpress engineer]
-must_mention: [wordpress, woocommerce, shopify, elementor, divi, cpanel]
+core_titles: [wordpress, woocommerce, shopify, elementor, divi]
+# ...or one of these, as long as the ad also mentions a word from general_must_mention
+general_titles: [web developer, website developer, webmaster, php developer, php engineer, frontend developer,
+                 front-end developer, front end developer, frontend engineer, front-end engineer, website support,
+                 web support, wordpress engineer]
+general_must_mention: [wordpress, woocommerce, shopify, elementor, divi, cpanel, php, html, css, javascript]
 
 # Skip a general title that also has any of these (too broad)
-general_exclude: [full stack, full-stack, fullstack, front-end, frontend, front end, back-end, backend, back end, software]
+general_exclude: [full stack, full-stack, fullstack, back-end, backend, back end, software]
+# Skip a general-title job built around these frameworks, unless the ad also mentions WordPress or Shopify
+frameworks: [react, reactjs, react.js, vue, vue.js, angular, next.js, nextjs, nuxt, svelte]
+platform_words: [wordpress, woocommerce, shopify, elementor, divi]
 
 # Always skip titles with any of these
 title_exclude: [react, angular, vue, next.js, nextjs, node, node.js, laravel, python, .net, "c#", java, ruby, golang,
                 ios, android, flutter, mobile, devops, qa, data, machine learning, ai, blockchain, salesforce,
                 junior, intern, internship]
 
-# The buttons on the dashboard, and the words in a job that switch each one on
-keywords:
-  WordPress: [wordpress, woocommerce, elementor, divi]
-  Shopify: [shopify, liquid]
-  Hosting & DNS: [cpanel, whm, plesk, hosting, dns, domains, server management]
-  Part-time & contract: [contract, contractor, freelance, freelancer, part-time, part time]
+# Skill filters on the dashboard. "any": found anywhere in the ad. "title": found in the job title.
+skills:
+  WordPress Developer: {any: [wordpress]}
+  Elementor: {any: [elementor]}
+  Divi: {any: [divi]}
+  WooCommerce: {any: [woocommerce]}
+  Shopify: {any: [shopify, liquid]}
+  PHP: {any: [php]}
+  Frontend: {title: [frontend, front-end, front end]}
+  Web Developer: {title: [web developer, website developer, webmaster]}
+  WordPress Maintenance: {any: [maintenance, website care, site care]}
+  Plugin Development: {any: [plugin development, plugin developer, custom plugin, custom plugins]}
+  Website Support: {any: [website support, site support, technical support, support developer, support engineer]}
+  Hosting & DNS: {any: [cpanel, whm, plesk, hosting, dns, domains, server management]}
+contract_words: [contract, contractor, freelance, freelancer, part-time, part time]
 
 sources:
-  wordpress_jobs: true      # jobs.wordpress.net
+  wordpress_jobs: true
   working_nomads: true
-  reed_queries: [wordpress developer, shopify developer]   # only runs once a REED_API_KEY secret exists
+  reed_queries: [wordpress developer, shopify developer, php developer]   # only runs once a REED_API_KEY secret exists
   remotive: true
   remote_ok: true
-  himalayas_queries: [wordpress, shopify, web developer]
-  jobicy_tags: "wordpress,shopify,web developer"
+  himalayas_queries: [wordpress, shopify, web developer, php developer, frontend developer]
+  jobicy_tags: "wordpress,shopify,web developer,php developer,frontend developer"
   wwr_feeds:
     - https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss
     - https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss
     - https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss
+  max_discovered_boards: 40   # employer job boards found through job links, checked each run

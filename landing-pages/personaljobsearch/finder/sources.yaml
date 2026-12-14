@@ -1,0 +1,96 @@
+# Every job source the dashboard knows about.
+#
+# collection:
+#   auto    - read automatically every 3 hours (feed or official API)
+#   key     - read automatically once its free key is added as a GitHub secret
+#   ats     - employer job boards: read for companies we know, search links to find more
+#   search  - no permitted feed: search links only, never counted as vacancies
+# market: US, UK, Remote (remote-first boards), Global (employer job boards)
+# domains: what Google's site: search uses. Keep www. on Indeed US so UK pages don't show up.
+# site_search (optional): the site's own search page. {q} = search words, {days} = 1 or 7,
+#   {secs} = seconds (86400 or 604800), {loc} = location for the market.
+# Search-link vacancies are never counted. Only collected listings are.
+
+- name: WordPress Jobs
+  website: https://jobs.wordpress.net
+  market: Remote
+  type: WordPress job board
+  collection: auto
+  domains: [jobs.wordpress.net]
+
+- name: WPJobs.com
+  website: https://wpjobs.com
+  market: Remote
+  type: WordPress job board
+  collection: search
+  domains: [wpjobs.com]
+
+# ---- United States ----
+- name: Indeed US
+  website: https://www.indeed.com
+  market: US
+  type: US job site
+  collection: search
+  domains: [www.indeed.com]
+  site_search: "https://www.indeed.com/jobs?q={q}&l=Remote&sort=date&fromage={days}"
+
+- name: LinkedIn Jobs
+  website: https://www.linkedin.com/jobs
+  market: Global
+  type: US job site
+  collection: search
+  domains: [linkedin.com/jobs/view]
+  site_search: "https://www.linkedin.com/jobs/search/?keywords={q}&location={loc}&f_WT=2&f_TPR=r{secs}"
+
+- {name: Glassdoor, website: "https://www.glassdoor.com", market: US, type: US job site, collection: search, domains: [www.glassdoor.com]}
+- {name: ZipRecruiter, website: "https://www.ziprecruiter.com", market: US, type: US job site, collection: search, domains: [ziprecruiter.com]}
+- {name: Dice, website: "https://www.dice.com", market: US, type: US job site, collection: search, domains: [dice.com]}
+- {name: Built In, website: "https://builtin.com", market: US, type: US job site, collection: search, domains: [builtin.com]}
+- {name: Wellfound, website: "https://wellfound.com", market: US, type: US job site, collection: search, domains: [wellfound.com]}
+- {name: FlexJobs, website: "https://www.flexjobs.com", market: US, type: US job site, collection: search, domains: [flexjobs.com]}
+- {name: Authentic Jobs, website: "https://authenticjobs.com", market: US, type: US job site, collection: search, domains: [authenticjobs.com]}
+- {name: CareerBuilder, website: "https://www.careerbuilder.com", market: US, type: US job site, collection: search, domains: [careerbuilder.com]}
+- {name: Monster, website: "https://www.monster.com", market: US, type: US job site, collection: search, domains: [monster.com]}
+- {name: SimplyHired, website: "https://www.simplyhired.com", market: US, type: US job site, collection: search, domains: [simplyhired.com]}
+- {name: TechFetch, website: "https://www.techfetch.com", market: US, type: US job site, collection: search, domains: [techfetch.com]}
+- {name: Arc, website: "https://arc.dev", market: US, type: US job site, collection: search, domains: [arc.dev]}
+
+# ---- United Kingdom ----
+- name: Indeed UK
+  website: https://uk.indeed.com
+  market: UK
+  type: UK job site
+  collection: search
+  domains: [uk.indeed.com]
+  site_search: "https://uk.indeed.com/jobs?q={q}&l=Remote&sort=date&fromage={days}"
+
+- {name: Reed, website: "https://www.reed.co.uk", market: UK, type: UK job site, collection: key, domains: [reed.co.uk]}
+- {name: Totaljobs, website: "https://www.totaljobs.com", market: UK, type: UK job site, collection: search, domains: [totaljobs.com]}
+- {name: CV-Library, website: "https://www.cv-library.co.uk", market: UK, type: UK job site, collection: search, domains: [cv-library.co.uk]}
+- {name: CWJobs, website: "https://www.cwjobs.co.uk", market: UK, type: UK job site, collection: search, domains: [cwjobs.co.uk]}
+- {name: Technojobs, website: "https://www.technojobs.co.uk", market: UK, type: UK job site, collection: search, domains: [technojobs.co.uk]}
+- {name: Jobsite, website: "https://www.jobsite.co.uk", market: UK, type: UK job site, collection: search, domains: [jobsite.co.uk]}
+- {name: Adzuna UK, website: "https://www.adzuna.co.uk", market: UK, type: UK job site, collection: search, domains: [adzuna.co.uk], note: "Its free API allows only 25 test calls, so search links only."}
+- {name: JobServe, website: "https://www.jobserve.com", market: UK, type: UK job site, collection: search, domains: [jobserve.com]}
+- {name: WorkInStartups, website: "https://workinstartups.com", market: UK, type: UK job site, collection: search, domains: [workinstartups.com]}
+- {name: Welcome to the Jungle, website: "https://www.welcometothejungle.com", market: UK, type: UK job site, collection: search, domains: [welcometothejungle.com]}
+- {name: GOV.UK Find a Job, website: "https://findajob.dwp.gov.uk", market: UK, type: UK job site, collection: search, domains: [findajob.dwp.gov.uk]}
+
+# ---- Remote-first ----
+- {name: We Work Remotely, website: "https://weworkremotely.com", market: Remote, type: Remote job board, collection: auto, domains: [weworkremotely.com]}
+- {name: Remote OK, website: "https://remoteok.com", market: Remote, type: Remote job board, collection: auto, domains: [remoteok.com]}
+- {name: Remotive, website: "https://remotive.com", market: Remote, type: Remote job board, collection: auto, domains: [remotive.com], note: "Read every 6 hours, as it asks."}
+- {name: Remote.co, website: "https://remote.co", market: Remote, type: Remote job board, collection: search, domains: [remote.co]}
+- {name: Working Nomads, website: "https://www.workingnomads.com", market: Remote, type: Remote job board, collection: auto, domains: [workingnomads.com]}
+- {name: Jobspresso, website: "https://jobspresso.co", market: Remote, type: Remote job board, collection: search, domains: [jobspresso.co]}
+- {name: Himalayas, website: "https://himalayas.app", market: Remote, type: Remote job board, collection: auto, domains: [himalayas.app], note: "Dates a listing by its last update, usually the posting date."}
+
+# ---- Employer job boards (applicant tracking systems) ----
+- {name: Greenhouse, website: "https://www.greenhouse.com", market: Global, type: Employer job board, collection: ats, ats: greenhouse, domains: [boards.greenhouse.io, job-boards.greenhouse.io]}
+- {name: Lever, website: "https://www.lever.co", market: Global, type: Employer job board, collection: ats, ats: lever, domains: [jobs.lever.co]}
+- {name: Ashby, website: "https://www.ashbyhq.com", market: Global, type: Employer job board, collection: ats, ats: ashby, domains: [jobs.ashbyhq.com]}
+- {name: Workable, website: "https://www.workable.com", market: Global, type: Employer job board, collection: ats, ats: workable, domains: [apply.workable.com]}
+- {name: SmartRecruiters, website: "https://www.smartrecruiters.com", market: Global, type: Employer job board, collection: ats, ats: smartrecruiters, domains: [jobs.smartrecruiters.com]}
+
+# ---- Extra, beyond the original 40 ----
+- {name: Jobicy, website: "https://jobicy.com", market: Remote, type: Remote job board, collection: auto, domains: [jobicy.com], extra: true}

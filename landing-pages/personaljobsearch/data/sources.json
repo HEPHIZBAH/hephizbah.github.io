@@ -1,0 +1,609 @@
+{
+ "generated_at": "2026-12-14T19:18:27Z",
+ "sources": [
+  {
+   "name": "WordPress Jobs",
+   "website": "https://jobs.wordpress.net",
+   "market": "Remote",
+   "type": "WordPress job board",
+   "collection": "auto",
+   "domains": [
+    "jobs.wordpress.net"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null,
+   "vacancies": 1
+  },
+  {
+   "name": "WPJobs.com",
+   "website": "https://wpjobs.com",
+   "market": "Remote",
+   "type": "WordPress job board",
+   "collection": "search",
+   "domains": [
+    "wpjobs.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Indeed US",
+   "website": "https://www.indeed.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "www.indeed.com"
+   ],
+   "site_search": "https://www.indeed.com/jobs?q={q}&l=Remote&sort=date&fromage={days}",
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "LinkedIn Jobs",
+   "website": "https://www.linkedin.com/jobs",
+   "market": "Global",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "linkedin.com/jobs/view"
+   ],
+   "site_search": "https://www.linkedin.com/jobs/search/?keywords={q}&location={loc}&f_WT=2&f_TPR=r{secs}",
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Glassdoor",
+   "website": "https://www.glassdoor.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "www.glassdoor.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "ZipRecruiter",
+   "website": "https://www.ziprecruiter.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "ziprecruiter.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Dice",
+   "website": "https://www.dice.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "dice.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Built In",
+   "website": "https://builtin.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "builtin.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Wellfound",
+   "website": "https://wellfound.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "wellfound.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "FlexJobs",
+   "website": "https://www.flexjobs.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "flexjobs.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Authentic Jobs",
+   "website": "https://authenticjobs.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "authenticjobs.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "CareerBuilder",
+   "website": "https://www.careerbuilder.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "careerbuilder.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Monster",
+   "website": "https://www.monster.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "monster.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "SimplyHired",
+   "website": "https://www.simplyhired.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "simplyhired.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "TechFetch",
+   "website": "https://www.techfetch.com",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "techfetch.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Arc",
+   "website": "https://arc.dev",
+   "market": "US",
+   "type": "US job site",
+   "collection": "search",
+   "domains": [
+    "arc.dev"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Indeed UK",
+   "website": "https://uk.indeed.com",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "uk.indeed.com"
+   ],
+   "site_search": "https://uk.indeed.com/jobs?q={q}&l=Remote&sort=date&fromage={days}",
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Reed",
+   "website": "https://www.reed.co.uk",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "key",
+   "domains": [
+    "reed.co.uk"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Totaljobs",
+   "website": "https://www.totaljobs.com",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "totaljobs.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "CV-Library",
+   "website": "https://www.cv-library.co.uk",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "cv-library.co.uk"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "CWJobs",
+   "website": "https://www.cwjobs.co.uk",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "cwjobs.co.uk"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Technojobs",
+   "website": "https://www.technojobs.co.uk",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "technojobs.co.uk"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Jobsite",
+   "website": "https://www.jobsite.co.uk",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "jobsite.co.uk"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Adzuna UK",
+   "website": "https://www.adzuna.co.uk",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "adzuna.co.uk"
+   ],
+   "site_search": null,
+   "note": "Its free API allows only 25 test calls, so search links only.",
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "JobServe",
+   "website": "https://www.jobserve.com",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "jobserve.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "WorkInStartups",
+   "website": "https://workinstartups.com",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "workinstartups.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Welcome to the Jungle",
+   "website": "https://www.welcometothejungle.com",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "welcometothejungle.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "GOV.UK Find a Job",
+   "website": "https://findajob.dwp.gov.uk",
+   "market": "UK",
+   "type": "UK job site",
+   "collection": "search",
+   "domains": [
+    "findajob.dwp.gov.uk"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "We Work Remotely",
+   "website": "https://weworkremotely.com",
+   "market": "Remote",
+   "type": "Remote job board",
+   "collection": "auto",
+   "domains": [
+    "weworkremotely.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Remote OK",
+   "website": "https://remoteok.com",
+   "market": "Remote",
+   "type": "Remote job board",
+   "collection": "auto",
+   "domains": [
+    "remoteok.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Remotive",
+   "website": "https://remotive.com",
+   "market": "Remote",
+   "type": "Remote job board",
+   "collection": "auto",
+   "domains": [
+    "remotive.com"
+   ],
+   "site_search": null,
+   "note": "Read every 6 hours, as it asks.",
+   "extra": null,
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Remote.co",
+   "website": "https://remote.co",
+   "market": "Remote",
+   "type": "Remote job board",
+   "collection": "search",
+   "domains": [
+    "remote.co"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Working Nomads",
+   "website": "https://www.workingnomads.com",
+   "market": "Remote",
+   "type": "Remote job board",
+   "collection": "auto",
+   "domains": [
+    "workingnomads.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Jobspresso",
+   "website": "https://jobspresso.co",
+   "market": "Remote",
+   "type": "Remote job board",
+   "collection": "search",
+   "domains": [
+    "jobspresso.co"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": null
+  },
+  {
+   "name": "Himalayas",
+   "website": "https://himalayas.app",
+   "market": "Remote",
+   "type": "Remote job board",
+   "collection": "auto",
+   "domains": [
+    "himalayas.app"
+   ],
+   "site_search": null,
+   "note": "Dates a listing by its last update, usually the posting date.",
+   "extra": null,
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Greenhouse",
+   "website": "https://www.greenhouse.com",
+   "market": "Global",
+   "type": "Employer job board",
+   "collection": "ats",
+   "domains": [
+    "boards.greenhouse.io",
+    "job-boards.greenhouse.io"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": "greenhouse",
+   "boards_read": 0,
+   "listings": 0,
+   "checked_at": "2026-12-14T19:18:27Z",
+   "vacancies": 0
+  },
+  {
+   "name": "Lever",
+   "website": "https://www.lever.co",
+   "market": "Global",
+   "type": "Employer job board",
+   "collection": "ats",
+   "domains": [
+    "jobs.lever.co"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": "lever",
+   "boards_read": 0,
+   "listings": 0,
+   "checked_at": "2026-12-14T19:18:27Z",
+   "vacancies": 0
+  },
+  {
+   "name": "Ashby",
+   "website": "https://www.ashbyhq.com",
+   "market": "Global",
+   "type": "Employer job board",
+   "collection": "ats",
+   "domains": [
+    "jobs.ashbyhq.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": "ashby",
+   "boards_read": 0,
+   "listings": 0,
+   "checked_at": "2026-12-14T19:18:27Z",
+   "vacancies": 0
+  },
+  {
+   "name": "Workable",
+   "website": "https://www.workable.com",
+   "market": "Global",
+   "type": "Employer job board",
+   "collection": "ats",
+   "domains": [
+    "apply.workable.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": "workable",
+   "boards_read": 0,
+   "listings": 0,
+   "checked_at": "2026-12-14T19:18:27Z",
+   "vacancies": 0
+  },
+  {
+   "name": "SmartRecruiters",
+   "website": "https://www.smartrecruiters.com",
+   "market": "Global",
+   "type": "Employer job board",
+   "collection": "ats",
+   "domains": [
+    "jobs.smartrecruiters.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": null,
+   "ats": "smartrecruiters",
+   "boards_read": 0,
+   "listings": 0,
+   "checked_at": "2026-12-14T19:18:27Z",
+   "vacancies": 0
+  },
+  {
+   "name": "Jobicy",
+   "website": "https://jobicy.com",
+   "market": "Remote",
+   "type": "Remote job board",
+   "collection": "auto",
+   "domains": [
+    "jobicy.com"
+   ],
+   "site_search": null,
+   "note": null,
+   "extra": true,
+   "ats": null,
+   "vacancies": 1
+  }
+ ],
+ "employer_pages": []
+}

@@ -62,10 +62,31 @@ def money(cur, low, high, period=""):
     return f"{cur or ''} {nums}{' / ' + period if period and period not in ('annual', 'yearly') else ''}".strip()
 
 
+BOARD_LINKS = {
+    "greenhouse": r"(?:boards|job-boards)\.greenhouse\.io/(?!embed\b)([\w-]+)",
+    "lever": r"jobs\.lever\.co/([\w-]+)",
+    "ashby": r"jobs\.ashbyhq\.com/([\w-]+)",
+    "workable": r"apply\.workable\.com/(?!api\b|j\b)([\w-]+)",
+    "smartrecruiters": r"jobs\.smartrecruiters\.com/(?!oneclick-ui\b)([\w-]+)",
+}
+
+
+def board_links(*texts):
+    """Employer job boards linked from a listing, as 'kind:slug'."""
+    found = []
+    for text in texts:
+        for kind, pattern in BOARD_LINKS.items():
+            for slug in re.findall(pattern, text or "", re.I):
+                key = f"{kind}:{slug.lower()}"
+                if key not in found:
+                    found.append(key)
+    return found
+
+
 def job(title, company, url, location="", text="", remote=False, pay="", type="", source="", source_url="", posted=""):
     if isinstance(type, list):
         type = ", ".join(type)
-    return {"title": clean(title), "company": clean(company) or "Unknown", "url": url or "",
+    return {"boards": board_links(url, text),"title": clean(title), "company": clean(company) or "Unknown", "url": url or "",
             "location": clean(location), "text": clean(text), "remote": remote, "pay": pay or "",
             "type": clean(type), "source": source, "source_url": source_url, "posted": posted}
 
@@ -174,8 +195,9 @@ def reed(keywords):
 
 def greenhouse(name, company, careers):
     data = get(f"https://boards-api.greenhouse.io/v1/boards/{name}/jobs", content="true").json()
-    return [job(j["title"], company, j["absolute_url"], (j.get("location") or {}).get("name"), j.get("content"),
-                source=company, source_url=careers, posted=when(j.get("first_published"))) for j in data["jobs"]]
+    return tag("greenhouse", [job(j["title"], company, j["absolute_url"], (j.get("location") or {}).get("name"),
+                                  j.get("content"), source=company, source_url=careers,
+                                  posted=when(j.get("first_published"))) for j in data["jobs"]])
 
 
 def lever(name, company, careers):
@@ -185,33 +207,55 @@ def lever(name, company, careers):
         out.append(job(j["text"], company, j["hostedUrl"], cat.get("location"), j.get("descriptionPlain"),
                        j.get("workplaceType") == "remote", money(sal.get("currency"), sal.get("min"), sal.get("max")),
                        cat.get("commitment"), company, careers, when(j.get("createdAt"))))
-    return out
+    return tag("lever", out)
 
 
 def ashby(name, company, careers):
     data = get(f"https://api.ashbyhq.com/posting-api/job-board/{name}").json()
-    return [job(j["title"], company, j["jobUrl"], j.get("location"), j.get("descriptionPlain"),
-                bool(j.get("isRemote")), type=j.get("employmentType"), source=company, source_url=careers,
-                posted=when(j.get("publishedAt")))
-            for j in data["jobs"]]
+    return tag("ashby", [job(j["title"], company, j["jobUrl"], j.get("location"), j.get("descriptionPlain"),
+                             bool(j.get("isRemote")), type=j.get("employmentType"), source=company,
+                             source_url=careers, posted=when(j.get("publishedAt"))) for j in data["jobs"]])
 
 
 def workable(name, company, careers):
     data = get(f"https://apply.workable.com/api/v1/widget/accounts/{name}", details="true").json()
-    return [job(j["title"], company, j.get("url") or j.get("shortlink"),
-                ", ".join(x for x in (j.get("city"), j.get("country")) if x), j.get("description"),
-                bool(j.get("telecommuting")), type=j.get("employment_type"), source=company, source_url=careers,
-                posted=when(j.get("created_at") or j.get("published_on")))
-            for j in data["jobs"]]
+    return tag("workable", [job(j["title"], company, j.get("url") or j.get("shortlink"),
+                                ", ".join(x for x in (j.get("city"), j.get("country")) if x), j.get("description"),
+                                bool(j.get("telecommuting")), type=j.get("employment_type"), source=company,
+                                source_url=careers, posted=when(j.get("created_at") or j.get("published_on")))
+                            for j in data["jobs"]])
 
 
-BOARDS = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "workable": workable}
-BOARD_LINKS = {
-    "greenhouse": r"(?:boards|job-boards)\.greenhouse\.io/(?!embed)([\w-]+)",
-    "lever": r"jobs\.lever\.co/([\w-]+)",
-    "ashby": r"jobs\.ashbyhq\.com/([\w-]+)",
-    "workable": r"apply\.workable\.com/(?!api)([\w-]+)",
-}
+def smartrecruiters(name, company, careers):
+    data = get(f"https://api.smartrecruiters.com/v1/companies/{name}/postings", limit=100).json()
+    out = []
+    for j in data.get("content", []):
+        loc = j.get("location") or {}
+        where = ", ".join(x for x in (loc.get("city"), loc.get("country")) if x)
+        out.append(job(j.get("name"), (j.get("company") or {}).get("name") or company,
+                       f"https://jobs.smartrecruiters.com/{name}/{j.get('id')}", where,
+                       " ".join(filter(None, [j.get("name"), where, "remote" if loc.get("remote") else ""])),
+                       bool(loc.get("remote")), type=(j.get("typeOfEmployment") or {}).get("label"),
+                       source=company, source_url=careers or f"https://jobs.smartrecruiters.com/{name}",
+                       posted=when(j.get("releasedDate"))))
+    return tag("smartrecruiters", out)
+
+
+def tag(kind, jobs):
+    for j in jobs:
+        j["ats"] = kind
+    return jobs
+
+
+BOARDS = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "workable": workable,
+          "smartrecruiters": smartrecruiters}
+
+
+def board(key, company):
+    """Reads a discovered employer board, given as 'kind:slug'."""
+    kind, slug = key.split(":", 1)
+    return BOARDS[kind](slug, company, "")
+
 
 
 def allowed(url):
@@ -237,10 +281,10 @@ def careers(agency):
     if not url or not allowed(url):
         return []
     page = get(url).text
-    for kind, pattern in BOARD_LINKS.items():
-        found = re.search(pattern, page)
-        if found:
-            return BOARDS[kind](found.group(1), name, url)
+    linked = board_links(page)
+    if linked:
+        kind, slug = linked[0].split(":", 1)
+        return BOARDS[kind](slug, name, url)
     out, done = [], set()
     for href, label in re.findall(r'(?is)<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page):
         link, title = urljoin(url, href), clean(label)
