@@ -1,1 +1,893 @@
-{"meta": {"generated_at": null}, "jobs": []}
+{
+ "meta": {
+  "generated_at": "2026-12-14T17:09:39Z",
+  "remotive_at": "2026-12-14T17:09:39Z",
+  "listings_checked": 871,
+  "matches": 36,
+  "new_today": 36,
+  "sources": [
+   {
+    "name": "Human Made",
+    "ok": 1,
+    "failed": 0,
+    "listings": 14
+   },
+   {
+    "name": "Fueled (10up)",
+    "ok": 1,
+    "failed": 0,
+    "listings": 0
+   },
+   {
+    "name": "XWP",
+    "ok": 1,
+    "failed": 0,
+    "listings": 1
+   },
+   {
+    "name": "WebDevStudios",
+    "ok": 1,
+    "failed": 0,
+    "listings": 10
+   },
+   {
+    "name": "Multidots",
+    "ok": 1,
+    "failed": 0,
+    "listings": 3
+   },
+   {
+    "name": "DevriX",
+    "ok": 1,
+    "failed": 0,
+    "listings": 7
+   },
+   {
+    "name": "Wholegrain Digital",
+    "ok": 1,
+    "failed": 0,
+    "listings": 1
+   },
+   {
+    "name": "ProfileTree",
+    "ok": 1,
+    "failed": 0,
+    "listings": 3
+   },
+   {
+    "name": "Hiebing",
+    "ok": 1,
+    "failed": 0,
+    "listings": 0
+   },
+   {
+    "name": "Shrimpton Agency",
+    "ok": 0,
+    "failed": 1,
+    "listings": 0
+   },
+   {
+    "name": "We Work Remotely",
+    "ok": 3,
+    "failed": 0,
+    "listings": 520
+   },
+   {
+    "name": "Himalayas",
+    "ok": 5,
+    "failed": 0,
+    "listings": 100
+   },
+   {
+    "name": "Jobicy",
+    "ok": 1,
+    "failed": 0,
+    "listings": 100
+   },
+   {
+    "name": "Remote OK",
+    "ok": 1,
+    "failed": 0,
+    "listings": 100
+   },
+   {
+    "name": "Remotive",
+    "ok": 1,
+    "failed": 0,
+    "listings": 12
+   }
+  ]
+ },
+ "jobs": [
+  {
+   "title": "Marketing Web Developer",
+   "company": "Clubessential",
+   "url": "https://himalayas.app/companies/clubessential/jobs/marketing-web-developer?utm_source=api",
+   "location": "United States",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "score": 18,
+   "tags": [
+    "WordPress",
+    "PHP",
+    "React",
+    "SEO",
+    "Maintenance"
+   ],
+   "summary": "Xplor Technologies powers the experiences at the heart of everyday life. Through modern vertical software, embedded payments, and AI-powered capabilities, we help businesses in fitness, recreation, golf and club, field services, laundry,…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-12",
+   "id": "3de2f5bc557e",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior React Full-stack Developer",
+   "company": "Lemon.io",
+   "url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-react-full-stack-developer-8?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "Anywhere in the World",
+   "type": "Full-Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "score": 17,
+   "tags": [
+    "WordPress",
+    "PHP",
+    "React",
+    "Shopify",
+    "Contract"
+   ],
+   "summary": "Headquarters: New York, NY URL: https://lemon.io Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "ed96f2568532",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "WordPress Developer",
+   "company": "SiteCare",
+   "url": "https://weworkremotely.com/remote-jobs/sitecare-wordpress-developer-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "USA Only",
+   "type": "Contract",
+   "pay": "USD (see listing)",
+   "label": "RESTRICTED",
+   "score": 16,
+   "tags": [
+    "WordPress",
+    "Elementor",
+    "PHP",
+    "React",
+    "WooCommerce",
+    "Contract"
+   ],
+   "summary": "Headquarters: United States URL: https://sitecare.com ROLE OVERVIEW We’re looking for an experienced WordPress Developer to support ongoing development, optimization, and troubleshooting across a portfolio of complex WordPress websites.…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "2a1a8fa457cc",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Front-End Developer",
+   "company": "Cambridge Information Group Inc",
+   "url": "https://weworkremotely.com/remote-jobs/cambridge-information-group-inc-front-end-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs",
+   "location": "Anywhere in the World",
+   "type": "Full-Time",
+   "pay": "USD (see listing)",
+   "label": "RESTRICTED",
+   "score": 16,
+   "tags": [
+    "WordPress",
+    "PHP",
+    "React",
+    "SEO"
+   ],
+   "summary": "Headquarters: New York, NY URL: https://edconic.com/ Job Title: Front-End Developer Location: Fully Remote (US) Department: Global Enrollment Marketing and Sales Reports to: Director of Web Development Classification: Regular, Full-time…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "dfa6f3bd6b67",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "View Shopify Developer Job Role",
+   "company": "ProfileTree",
+   "url": "https://profiletree.com/shopify-developer/",
+   "location": "Remote",
+   "type": "Not stated",
+   "pay": "PAY NOT LISTED",
+   "label": "CHECK",
+   "score": 14,
+   "tags": [
+    "Shopify",
+    "SEO"
+   ],
+   "summary": "Shopify Developer | ProfileTree Skip to content Website Services Web Design Agency Web Development Website Hosting DIGITAL MARKETING SERVICES Digital Marketing Strategy Social Media Marketing Digital Marketing Training CONTENT MARKETING…",
+   "source": "ProfileTree",
+   "source_url": "https://profiletree.com/digital-agency-career/",
+   "posted": "",
+   "id": "e3e38d8f9c08",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "WordPress Developer",
+   "company": "IRIUM Portugal",
+   "url": "https://himalayas.app/companies/irium-portugal/jobs/wordpress-developer-3694575877?utm_source=api",
+   "location": "Portugal",
+   "type": "Full Time",
+   "pay": "EUR 2,100–2,300 / monthly",
+   "label": "RESTRICTED",
+   "score": 13,
+   "tags": [
+    "WordPress",
+    "PHP",
+    "SEO"
+   ],
+   "summary": "Na IRIUM queremos que persigas sempre os teus sonhos! Aqui, prepara-te para conquistares as tuas metas, enquanto desfrutas do caminho. Atualmente encontramo-nos à procura de WordPress Developer para integrar um projeto focado no…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-07",
+   "id": "d8aec816319e",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Freelance Senior Web Engineer",
+   "company": "Human Made",
+   "url": "https://apply.workable.com/j/B613C43D6D",
+   "location": "United Kingdom",
+   "type": "Contract",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "score": 12,
+   "tags": [
+    "WordPress",
+    "PHP",
+    "Contract"
+   ],
+   "summary": "Freelancing at Human Made Join Human Made as a freelancer and you’ll feel like part of the team. You’ll be working on interesting and complex projects, alongside some of the industry's top talent. We’re fully remote, and have been for over…",
+   "source": "Human Made",
+   "source_url": "https://humanmade.com/careers/",
+   "posted": "",
+   "id": "6cc78b1b2bce",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior .NET Developer",
+   "company": "Lemon.io",
+   "url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-net-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "Anywhere in the World",
+   "type": "Full-Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "score": 12,
+   "tags": [
+    "WordPress",
+    "PHP",
+    "React",
+    "Shopify",
+    "Contract"
+   ],
+   "summary": "Headquarters: New York, NY URL: https://lemon.io Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "17fd61f0c9cc",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior Back-end Developer",
+   "company": "lemon.io",
+   "url": "https://himalayas.app/companies/lemon-io/jobs/senior-back-end-develope?utm_source=api",
+   "location": "Australia, Austria, Belgium, Bulgaria, Canada, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Iceland, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Mexico, Monaco, Netherlands, Norway, Poland, Portugal, Romania, Singapore, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom, United States",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "score": 12,
+   "tags": [
+    "WordPress",
+    "PHP",
+    "React",
+    "Shopify"
+   ],
+   "summary": "Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than 1,500 companies have hired engineers through us.…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-11-26",
+   "id": "18185c2178b8",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior Full Stack Web Developer - Marketing Team",
+   "company": "Readdle",
+   "url": "https://himalayas.app/companies/readdle/jobs/senior-full-stack-web-developer-marketing-team?utm_source=api",
+   "location": "Poland",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "CHECK",
+   "score": 12,
+   "tags": [
+    "PHP",
+    "Laravel",
+    "SEO"
+   ],
+   "summary": "Readdle is a pioneering force in the personal productivity space on Apple devices, having shaped the landscape since 2007. Our mission is to empower individuals and teams with innovative technology, enhancing their efficiency and…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-07",
+   "id": "d33c8f16246d",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Front-End Developer (Flex-Time) (Remote/Global)",
+   "company": "Motu Novu LLC",
+   "url": "https://himalayas.app/companies/motu-novu-llc/jobs/front-end-developer-flex-time-global?utm_source=api",
+   "location": "Worldwide",
+   "type": "Contractor",
+   "pay": "USD 35–50 / hourly",
+   "label": "OPEN",
+   "score": 11,
+   "tags": [
+    "PHP",
+    "React",
+    "Maintenance",
+    "Contract"
+   ],
+   "summary": "Basics Type: Independent Contractor Schedule: Flex-Time (15-25 hours / week) Education: Bachelor Degree in Computer Science, or a similar field, or equivalent experience Experience: 3+ Years Location: Remote Motu Novu seeks to retain the…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-10",
+   "id": "56f6122ee7dd",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "PHP Developer (Flex-Time) (Remote/Global)",
+   "company": "Motu Novu LLC",
+   "url": "https://himalayas.app/companies/motu-novu-llc/jobs/php-developer-flex-time-global?utm_source=api",
+   "location": "Worldwide",
+   "type": "Contractor",
+   "pay": "USD 35–50 / hourly",
+   "label": "OPEN",
+   "score": 11,
+   "tags": [
+    "PHP",
+    "React",
+    "Maintenance",
+    "Contract"
+   ],
+   "summary": "Basics Type: Independent Contractor Schedule: Flex-Time (15-25 hours / week) Education: Bachelor Degree in Computer Science, or a similar field, or equivalent experience Experience: 1-3 years or More Location: Remote (Global) Motu Novu…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-10",
+   "id": "3177418be352",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior PHP Developer",
+   "company": "ADDENDUM",
+   "url": "https://himalayas.app/companies/addendum/jobs/senior-php-developer?utm_source=api",
+   "location": "Poland",
+   "type": "Full Time",
+   "pay": "EUR 28–38 / hourly",
+   "label": "CHECK",
+   "score": 11,
+   "tags": [
+    "PHP",
+    "Laravel",
+    "React",
+    "Maintenance",
+    "Contract"
+   ],
+   "summary": "ABOUT THE COMPANY: Join ADDENDUM , a global software development and IT team augmentation firm focusing on fintech, banking, and telco industries. Experience tailored benefits, diverse projects with various tech stacks, and opportunities…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-08",
+   "id": "2071fed7ced9",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior Shopify Developer (Remote + Flexible)",
+   "company": "Storetasker",
+   "url": "https://weworkremotely.com/remote-jobs/storetasker-senior-shopify-developer-remote-flexible-3?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "Anywhere in the World",
+   "type": "Contract",
+   "pay": "USD (see listing)",
+   "label": "OPEN",
+   "score": 10,
+   "tags": [
+    "Shopify",
+    "SEO",
+    "Contract"
+   ],
+   "summary": "Headquarters: Brooklyn, NY URL: https://resources.storetasker.com/become-an-expert?apply=true&source=weworkremotely_best_2021 Shopify developers love to freelance with Storetasker. Endless, quality clients: from well known DTC brands to…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "dcf49a65be4d",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Partner Engineer, Certified Integrators",
+   "company": "TensorPass",
+   "url": "https://himalayas.app/companies/tensorpass/jobs/partner-engineer-certified-integrators?utm_source=api",
+   "location": "Worldwide",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "score": 10,
+   "tags": [
+    "WordPress",
+    "React",
+    "Shopify",
+    "Contract"
+   ],
+   "summary": "About TensorPass Millions of people pay for ChatGPT, Claude or Gemini. TensorPass lets every website and app answer with the AI its visitor already pays for. The visitor keeps their accounts in AI Wallet, an encrypted vault on their own…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-09",
+   "id": "a8ac05a56afa",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior PHP/Wordpress Developer",
+   "company": "Fever",
+   "url": "https://jobicy.com/jobs/161754-senior-php-wordpress-developer",
+   "location": "Spain",
+   "type": "Full-Time",
+   "pay": "35–50",
+   "label": "RESTRICTED",
+   "score": 10,
+   "tags": [
+    "WordPress",
+    "PHP"
+   ],
+   "summary": "Hey there! We’re Fever , the world’s leading tech platform for culture and live entertainment. Our mission? To democratize access to culture and entertainment. With our proprietary cutting-edge technology and data-driven approach, we’re…",
+   "source": "Jobicy",
+   "source_url": "https://jobicy.com",
+   "posted": "2026-12-14",
+   "id": "3754582e8bb6",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior Fullstack Developer (React.js / Node.js)",
+   "company": "Proxify AB",
+   "url": "https://weworkremotely.com/remote-jobs/proxify-ab-senior-fullstack-developer-react-js-node-js-6?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "Anywhere in the World",
+   "type": "Full-Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "score": 9,
+   "tags": [
+    "React"
+   ],
+   "summary": "Headquarters: Sweden URL: http://career.proxify.io The Role: We are looking for a Senior Fullstack Developer skilled in React.js and Node.js for one of our clients. You are a perfect candidate if you are growth-oriented, you love what you…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "4bf7326fdc32",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Web Developer",
+   "company": "LAC Federal",
+   "url": "https://himalayas.app/companies/lac-federal/jobs/web-developer?utm_source=api",
+   "location": "United States",
+   "type": "Full Time",
+   "pay": "USD 105,000–135,000",
+   "label": "RESTRICTED",
+   "score": 9,
+   "tags": [
+    "PHP",
+    "Maintenance",
+    "Contract"
+   ],
+   "summary": "LAC Federal is seeking an experienced Full-Stack Web Developer to support the development, maintenance, modernization and operation of a federal information center's websites, digital services and integrated information systems. The…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-11",
+   "id": "f011df9793fa",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Full Stack Developer - Java & React (f/m/d)",
+   "company": "ecosio",
+   "url": "https://jobicy.com/jobs/168632-full-stack-developer-java-react-f-m-d-4",
+   "location": "Austria, Croatia, Germany, Hungary, Italy, Portugal, Spain, UK",
+   "type": "Full-Time",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "score": 9,
+   "tags": [
+    "React",
+    "Maintenance"
+   ],
+   "summary": "Company Description ecosio is a fast-growing, innovative service company and a leading provider of B2B integration, specialising in electronic data interchange (EDI), Web EDI and e-invoicing. ecosio is part of Vertex, Inc., a leading…",
+   "source": "Jobicy",
+   "source_url": "https://jobicy.com",
+   "posted": "2026-12-12",
+   "id": "4bf5375d71fb",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Full-Stack Developer",
+   "company": "Fluence International, Inc.",
+   "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+   "location": "Worldwide",
+   "type": "contract",
+   "pay": "$3.5k–$5k/month",
+   "label": "OPEN",
+   "score": 9,
+   "tags": [
+    "React",
+    "Contract"
+   ],
+   "summary": "We’re looking for a pragmatic, security-minded Full-Stack Developer to help build and scale Fluence’s B2B products used by clinicians, researchers, and organizations in psychedelic-assisted therapy and mental health. You’ll work closely…",
+   "source": "Remotive",
+   "source_url": "https://remotive.com",
+   "posted": "2026-11-29",
+   "id": "78cbebee66c3",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Solutions Engineer",
+   "company": "TensorPass",
+   "url": "https://himalayas.app/companies/tensorpass/jobs/solutions-engineer?utm_source=api",
+   "location": "Worldwide",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "score": 8,
+   "tags": [
+    "WordPress",
+    "Shopify",
+    "Contract"
+   ],
+   "summary": "About TensorPass Millions of people pay for ChatGPT, Claude or Gemini. TensorPass lets every website and app answer with the AI its visitor already pays for. The visitor keeps their accounts in AI Wallet, an encrypted vault on their own…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-09",
+   "id": "db1ea5304f95",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "SDK Engineer",
+   "company": "TensorPass",
+   "url": "https://himalayas.app/companies/tensorpass/jobs/sdk-engineer?utm_source=api",
+   "location": "Worldwide",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "score": 8,
+   "tags": [
+    "WordPress",
+    "React",
+    "Shopify"
+   ],
+   "summary": "About TensorPass Millions of people pay for ChatGPT, Claude or Gemini. TensorPass lets every website and app answer with the AI its visitor already pays for. The visitor keeps their accounts in AI Wallet, an encrypted vault on their own…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-09",
+   "id": "54fac387e20b",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Staff Platform Engineer - UK",
+   "company": "Ashby",
+   "url": "https://jobicy.com/jobs/153062-staff-platform-engineer-uk",
+   "location": "UK",
+   "type": "Full-Time",
+   "pay": "GBP 151,000–184,000",
+   "label": "RESTRICTED",
+   "score": 8,
+   "tags": [
+    "React",
+    "Shopify"
+   ],
+   "summary": "We’re looking for a curious, rigorous, problem-hungry platform software engineer (who codes!) to carry the ball as we bring Ashby to the big leagues. Ashby builds software that lets talent teams build an efficient, delightful, respectful…",
+   "source": "Jobicy",
+   "source_url": "https://jobicy.com",
+   "posted": "2026-12-14",
+   "id": "ffeb515339f4",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Presales Engineer (French speaker)",
+   "company": "Twilio",
+   "url": "https://jobicy.com/jobs/168770-presales-engineer-french-speaker",
+   "location": "Ireland, Spain, UK",
+   "type": "Full-Time",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "score": 8,
+   "tags": [
+    "PHP",
+    "React"
+   ],
+   "summary": "Who we are At Twilio , we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized…",
+   "source": "Jobicy",
+   "source_url": "https://jobicy.com",
+   "posted": "2026-12-13",
+   "id": "fb426392051e",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Front-End Software Developer (BT-26239)",
+   "company": "Bastion Technologies",
+   "url": "https://himalayas.app/companies/bastion-technologies/jobs/front-end-software-developer-bt-26239?utm_source=api",
+   "location": "United States",
+   "type": "Temporary",
+   "pay": "USD 155,000–170,000",
+   "label": "RESTRICTED",
+   "score": 7,
+   "tags": [
+    "WordPress",
+    "React"
+   ],
+   "summary": "This is a temporary position, with benefits, and with the possibility of becoming a full-time position. The Front End Software Developer will support the space program located at the Ames Research Center located in Moffett Field,…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-13",
+   "id": "056700cdc29a",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Staff Demo Engineer",
+   "company": "1Password",
+   "url": "https://jobicy.com/jobs/168581-staff-demo-engineer",
+   "location": "Canada, USA",
+   "type": "Full-Time",
+   "pay": "USD 135,000–196,000",
+   "label": "RESTRICTED",
+   "score": 7,
+   "tags": [
+    "React",
+    "Maintenance"
+   ],
+   "summary": "1Password is growing. We’ve surpassed $500M in ARR and we’re continuing to accelerate, earning a spot on the Forbes Cloud 100 for four years in a row and teaming up with iconic partners like Oracle Red Bull Racing. About 1Password At…",
+   "source": "Jobicy",
+   "source_url": "https://jobicy.com",
+   "posted": "2026-12-12",
+   "id": "432564db9713",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior Software Engineer II, Agentic Apps",
+   "company": "Kit",
+   "url": "https://weworkremotely.com/remote-jobs/kit-senior-software-engineer-ii-agentic-apps?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "USA Only",
+   "type": "Full-Time",
+   "pay": "USD (see listing)",
+   "label": "RESTRICTED",
+   "score": 6,
+   "tags": [
+    "React",
+    "Shopify",
+    "Maintenance",
+    "Contract"
+   ],
+   "summary": "Headquarters: Remote Kit is the email marketing platform experts choose to grow their audience, deepen their relationships, and build a business around the work they love. For coaches, YouTubers, authors, podcasters, and other creatives,…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "bc89614f05f8",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Engineering Lead – Cloud & Software (Active Secret)",
+   "company": "HYERTEK INC",
+   "url": "https://weworkremotely.com/remote-jobs/hyertek-inc-engineering-lead-cloud-software-active-secret?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "USA Only",
+   "type": "Full-Time",
+   "pay": "USD (see listing)",
+   "label": "RESTRICTED",
+   "score": 6,
+   "tags": [
+    "React",
+    "Contract"
+   ],
+   "summary": "Headquarters: United States URL: https://www.hyertek.com Description HyerTek is a federal technology consulting firm delivering secure enterprise applications, data analytics, cloud infrastructure, and modernization solutions to federal…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "c31f041cb5ee",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior Software Engineer, Full Stack (80% backend)",
+   "company": "Postscript",
+   "url": "https://weworkremotely.com/remote-jobs/postscript-senior-software-engineer-full-stack-80-backend?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "Anywhere in the World",
+   "type": "Full-Time",
+   "pay": "USD (see listing)",
+   "label": "OPEN",
+   "score": 6,
+   "tags": [
+    "React",
+    "Shopify"
+   ],
+   "summary": "Headquarters: Remote Postscript is the AI-powered, all-in-one retention platform trusted by 20,000+ Shopify brands, including Brooklinen, Ruggable, True Classic, and Dr. Squatch. Our mission is to maximize the lifetime value of every…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "77fe0198394b",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior Fullstack Engineer, Customer Context",
+   "company": "Postscript",
+   "url": "https://weworkremotely.com/remote-jobs/postscript-senior-fullstack-engineer-customer-context?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "Anywhere in the World",
+   "type": "Full-Time",
+   "pay": "USD (see listing)",
+   "label": "OPEN",
+   "score": 6,
+   "tags": [
+    "React",
+    "Shopify"
+   ],
+   "summary": "Headquarters: Remote Postscript is the AI messaging platform trusted by 20,000+ Shopify brands — including Brooklinen, Ruggable, True Classic, and Dr. Squatch. With a mission to make SMS your number one revenue driving channel, we built…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "posted": "",
+   "id": "3c12f7e67752",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Business Developer",
+   "company": "TensorPass",
+   "url": "https://himalayas.app/companies/tensorpass/jobs/business-developer?utm_source=api",
+   "location": "Worldwide",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "score": 6,
+   "tags": [
+    "WordPress",
+    "Shopify"
+   ],
+   "summary": "About TensorPass Millions of people pay for ChatGPT, Claude or Gemini. TensorPass lets every website and app answer with the AI its visitor already pays for. The visitor keeps their accounts in AI Wallet, an encrypted vault on their own…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-09",
+   "id": "9a9bdf7b7d9c",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Software Engineer, ChessKid",
+   "company": "Chess.com",
+   "url": "https://himalayas.app/companies/chess-com/jobs/software-engineer-chesskid?utm_source=api",
+   "location": "Spain",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "score": 6,
+   "tags": [
+    "PHP",
+    "React"
+   ],
+   "summary": "About Us Chess.com is one of the largest gaming sites in the world and the #1 platform for playing, learning, and enjoying chess. We are a team of 600+ fully remote people in 60+ countries working hard to serve the global chess community.…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-13",
+   "id": "71fb4d436dc0",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Snr Developer",
+   "company": "eRepublic",
+   "url": "https://himalayas.app/companies/erepublic/jobs/snr-developer?utm_source=api",
+   "location": "United States",
+   "type": "Full Time",
+   "pay": "USD 110,000–140,000",
+   "label": "RESTRICTED",
+   "score": 6,
+   "tags": [
+    "PHP",
+    "Laravel",
+    "Contract"
+   ],
+   "summary": "About e.Republic e.Republic is a leading organization focused on empowering state and local government and education through data, media, and events. We are committed to providing insightful guidance, promoting innovation, and forging…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-12",
+   "id": "e90e699c6d9b",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Senior PHP Engineer",
+   "company": "Avenga",
+   "url": "https://himalayas.app/companies/avenga/jobs/senior-php-engineer?utm_source=api",
+   "location": "Ukraine",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "CHECK",
+   "score": 6,
+   "tags": [
+    "PHP",
+    "React"
+   ],
+   "summary": "Avenga is an international engineering firm helping businesses operate with AI at the core. With 6,000+ experts worldwide, we combine engineering expertise with AI-native thinking to turn ambitious ideas into real-world impact across…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "posted": "2026-12-13",
+   "id": "2b859fb578fa",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Presales Engineer",
+   "company": "Twilio",
+   "url": "https://jobicy.com/jobs/168765-presales-engineer-4",
+   "location": "Ireland, UK",
+   "type": "Full-Time",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "score": 6,
+   "tags": [
+    "PHP",
+    "React"
+   ],
+   "summary": "Who we are At Twilio , we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized…",
+   "source": "Jobicy",
+   "source_url": "https://jobicy.com",
+   "posted": "2026-12-13",
+   "id": "4ea03cc6b813",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  },
+  {
+   "title": "Engineering Manager, Rewards",
+   "company": "Consensys",
+   "url": "https://jobicy.com/jobs/168393-engineering-manager-rewards",
+   "location": "EMEA, USA",
+   "type": "Full-Time",
+   "pay": "USD 185,000–261,000",
+   "label": "RESTRICTED",
+   "score": 6,
+   "tags": [
+    "React"
+   ],
+   "summary": "Please note that we are unable to consider applications from candidates based in France, Italy, or Germany for this role. Money is moving onto the internet, and the shift has a name: Open Money. This is money that is open, portable,…",
+   "source": "Jobicy",
+   "source_url": "https://jobicy.com",
+   "posted": "2026-12-10",
+   "id": "475b02809e60",
+   "first_seen": "2026-12-14T17:09:39Z",
+   "last_seen": "2026-12-14T17:09:39Z"
+  }
+ ]
+}
