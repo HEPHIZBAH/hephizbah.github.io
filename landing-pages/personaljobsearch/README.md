@@ -44,3 +44,15 @@ After editing on GitHub, commit. The next update uses the new settings.
 ## If the page says Delayed or Not updating
 
 Open the repository's **Actions** tab and the latest **Update job finder** run. A source named after `skipped` failed this time; the others still ran. If every source fails, the run turns red and the page keeps the last good list.
+
+# Agency Finder
+
+A separate page, `agencies.html` (switch between the two with **Jobs | Agencies** at the top of either page).
+
+**Stage 1 (live):** overview, a directory of 40 starting agencies (20 US, 20 UK) with search, country, category and specialisation filters, cards or a table, details, add, edit and delete, saved agencies, backup and restore (JSON), and CSV export.
+
+- **Your data stays in this browser** (keys starting `af1:`). It isn't synced to other devices and is never saved to GitHub. Use Settings > Download backup to keep a copy or move it.
+- **The 40 starting agencies are research targets.** Their categories and specialisations are suggestions until checked. Careers pages, contacts and locations are left empty rather than guessed; each card has a Google link to find them.
+- Code: `agency/agency-data.js` (the 40 agencies and lists), `agency/agency-storage.js`, `agency/agency-search.js`, `agency/agencies.js`, `agency/agencies.css`.
+
+**Next stages:** 2. daily website and careers-page checks with vacancy collection; 3. contract, white-label and partnership opportunities; 4. outreach tracker; 5. full backups and tuning.

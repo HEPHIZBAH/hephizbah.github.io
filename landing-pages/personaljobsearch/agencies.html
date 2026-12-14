@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agency Finder</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="agency/agencies.css">
+  <script src="agency/agency-data.js" defer></script>
+  <script src="agency/agency-storage.js" defer></script>
+  <script src="agency/agency-search.js" defer></script>
+  <script src="agency/agencies.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="switch" aria-label="Finder pages">
+    <a href="./">Jobs</a>
+    <a href="agencies.html" aria-current="page">Agencies</a>
+  </nav>
+
+  <header class="top">
+    <div>
+      <h1>Agency Finder</h1>
+      <p class="sub">Marketing, web design and WordPress agencies to apply to or pitch. Your changes are kept in this browser only.</p>
+    </div>
+    <button class="btn" type="button" data-action="add">+ Add an agency</button>
+  </header>
+
+  <div id="storageAlert" class="alert" hidden>This browser isn't allowing the page to save. You can browse the agencies, but changes won't be kept. Private browsing often causes this.</div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="tab-overview" aria-controls="overview" data-tab="overview">Overview</button>
+    <button class="tab" role="tab" id="tab-directory" aria-controls="directory" data-tab="directory">Directory</button>
+    <button class="tab" role="tab" id="tab-vacancies" aria-controls="vacancies" data-tab="vacancies">Vacancies <span class="soon">Stage 2</span></button>
+    <button class="tab" role="tab" id="tab-opportunities" aria-controls="opportunities" data-tab="opportunities">Opportunities <span class="soon">Stage 3</span></button>
+    <button class="tab" role="tab" id="tab-outreach" aria-controls="outreach" data-tab="outreach">Outreach <span class="soon">Stage 4</span></button>
+    <button class="tab" role="tab" id="tab-saved" aria-controls="saved" data-tab="saved">Saved</button>
+    <button class="tab" role="tab" id="tab-settings" aria-controls="settings" data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <!-- Overview -->
+    <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="stats" id="stats"></div>
+      <div class="quick">
+        <button class="btn" type="button" data-goto="directory">Browse agencies</button>
+        <button class="btn ghost" type="button" data-goto="vacancies">Search vacancies</button>
+        <button class="btn ghost" type="button" data-goto="opportunities">Find contract opportunities</button>
+        <button class="btn ghost" type="button" data-goto="outreach">View outreach pipeline</button>
+      </div>
+      <div class="panel">
+        <h2>Where things stand</h2>
+        <p class="hint" id="checkState"></p>
+        <p class="hint">Categories and specialisations on the 40 starting agencies are suggestions until checked. Careers pages, contacts and locations are left empty rather than guessed. Each card has a Google link to find them.</p>
+      </div>
+    </section>
+
+    <!-- Directory -->
+    <section id="directory" role="tabpanel" aria-labelledby="tab-directory" hidden>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search names, specialisations and notes" aria-label="Search agencies">
+        <select id="fCountry" aria-label="Country"><option value="">All countries</option><option value="US">United States</option><option value="UK">United Kingdom</option></select>
+        <select id="fCategory" aria-label="Category"><option value="">All categories</option></select>
+        <select id="fSpec" aria-label="Specialisation"><option value="">All specialisations</option></select>
+      </div>
+      <div class="tools">
+        <label class="check"><input type="checkbox" id="fSaved"> Saved only</label>
+        <span class="seg" role="group" aria-label="View">
+          <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+          <button type="button" data-view="table" aria-pressed="false">Table</button>
+        </span>
+        <button class="linkbtn" type="button" id="resetFilters">Reset filters</button>
+      </div>
+      <p class="count" id="dirCount" aria-live="polite"></p>
+      <div id="dirList"></div>
+    </section>
+
+    <!-- Coming in later stages -->
+    <section id="vacancies" role="tabpanel" aria-labelledby="tab-vacancies" hidden>
+      <div class="panel"><h2>Vacancy monitor: coming in Stage 2</h2>
+        <p class="hint">A daily check will confirm each agency's website and careers page and collect vacancies where that's allowed. You'll also get Google search links for each agency. Until then, each agency's card has a "Find careers page" link.</p></div>
+    </section>
+    <section id="opportunities" role="tabpanel" aria-labelledby="tab-opportunities" hidden>
+      <div class="panel"><h2>Contract, white-label and partnership opportunities: coming in Stage 3</h2>
+        <p class="hint">For agencies that might outsource WordPress work, such as Elementor builds, maintenance, PHP fixes, migrations or white-label development, even without a job ad. These will be tracked separately from vacancies.</p></div>
+    </section>
+    <section id="outreach" role="tabpanel" aria-labelledby="tab-outreach" hidden>
+      <div class="panel"><h2>Outreach tracker: coming in Stage 4</h2>
+        <p class="hint">Contacts, messages, replies and follow-up dates, with copyable email templates. Nothing will ever be sent automatically. For now, you can set each agency's outreach status in its details.</p></div>
+    </section>
+
+    <!-- Saved -->
+    <section id="saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+      <p class="count" id="savedCount"></p>
+      <ul class="grid" id="savedList"></ul>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <div class="panel">
+        <h2>Backup and restore</h2>
+        <p class="hint">Everything you change is saved in this browser only. It isn't synced to other devices and isn't sent anywhere. Download a backup now and then, and use it to move your list to another device.</p>
+        <div class="quick">
+          <button class="btn" type="button" id="backup">Download backup (JSON)</button>
+          <button class="btn ghost" type="button" id="restoreBtn">Restore from backup</button>
+          <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+          <button class="btn ghost" type="button" id="csv">Export agencies (CSV)</button>
+        </div>
+        <p class="hint" id="lastBackup"></p>
+      </div>
+      <div class="panel">
+        <h2>Start over</h2>
+        <p class="hint">Replaces your list with the original 40 agencies. Your edits, saved agencies and added agencies are removed. Download a backup first.</p>
+        <button class="btn danger" type="button" id="reset">Reset to the original 40</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Being listed doesn't mean an agency is hiring. Check each agency's own website before applying or pitching.</footer>
+</div>
+
+<!-- Agency details -->
+<dialog id="details" aria-labelledby="dTitle">
+  <div class="dlg-head"><h2 id="dTitle"></h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+  <div class="dlg-body" id="dBody"></div>
+  <div class="dlg-foot">
+    <button class="btn danger" type="button" id="dDelete">Delete</button>
+    <button class="btn ghost" type="button" data-close>Close</button>
+    <button class="btn" type="button" id="dEdit">Edit</button>
+  </div>
+</dialog>
+
+<!-- Add or edit -->
+<dialog id="editor" aria-labelledby="eTitle">
+  <form id="form" novalidate>
+    <div class="dlg-head"><h2 id="eTitle">Add an agency</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <div class="dlg-body">
+      <div class="row">
+        <label class="field">Agency name *<input name="name" required maxlength="120"></label>
+        <label class="field">Official website *<input name="website" type="url" required placeholder="https://"></label>
+      </div>
+      <div class="row">
+        <label class="field">Country<select name="country"><option value="US">United States</option><option value="UK">United Kingdom</option><option value="Other">Other</option></select></label>
+        <label class="field">Headquarters or location<input name="location" maxlength="120"><small>Only once you've checked it.</small></label>
+      </div>
+      <div class="row">
+        <label class="field">Category<select name="category"><option value="">Not categorised</option></select></label>
+        <label class="field">WordPress relevance<select name="wordpressRelevance"></select></label>
+      </div>
+      <fieldset><legend>Specialisations</legend><div id="specBoxes"></div></fieldset>
+      <div class="row">
+        <label class="field">Careers page<input name="careersUrl" type="url" placeholder="https://"></label>
+        <label class="field">Contact page<input name="contactUrl" type="url" placeholder="https://"></label>
+      </div>
+      <div class="row">
+        <label class="field">Recruitment email<input name="recruitmentEmail" type="email"><small>Only if the agency publishes it.</small></label>
+        <label class="field">LinkedIn page<input name="linkedinUrl" type="url" placeholder="https://"></label>
+      </div>
+      <div class="row">
+        <label class="field">Hiring page status<select name="hiringStatus"></select></label>
+        <label class="field">Outreach status<select name="outreachStatus"></select></label>
+      </div>
+      <label class="field">Notes<textarea name="notes" maxlength="4000"></textarea></label>
+      <label class="check"><input type="checkbox" name="verified"> I've checked these details on the agency's own website</label>
+      <p class="err" id="formError" role="alert"></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
