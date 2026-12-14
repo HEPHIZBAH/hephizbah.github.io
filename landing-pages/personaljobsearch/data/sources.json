@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T19:18:27Z",
+ "generated_at": "2026-12-14T19:19:24Z",
  "sources": [
   {
    "name": "WordPress Jobs",
@@ -14,7 +14,11 @@
    "note": null,
    "extra": null,
    "ats": null,
-   "vacancies": 1
+   "ok": true,
+   "failed": false,
+   "listings": 9,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "vacancies": 2
   },
   {
    "name": "WPJobs.com",
@@ -408,6 +412,10 @@
    "note": null,
    "extra": null,
    "ats": null,
+   "ok": true,
+   "failed": false,
+   "listings": 520,
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 0
   },
   {
@@ -423,6 +431,10 @@
    "note": null,
    "extra": null,
    "ats": null,
+   "ok": true,
+   "failed": false,
+   "listings": 100,
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 0
   },
   {
@@ -467,6 +479,10 @@
    "note": null,
    "extra": null,
    "ats": null,
+   "ok": true,
+   "failed": false,
+   "listings": 23,
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 0
   },
   {
@@ -496,7 +512,11 @@
    "note": "Dates a listing by its last update, usually the posting date.",
    "extra": null,
    "ats": null,
-   "vacancies": 0
+   "ok": true,
+   "failed": false,
+   "listings": 100,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "vacancies": 3
   },
   {
    "name": "Greenhouse",
@@ -514,7 +534,7 @@
    "ats": "greenhouse",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:18:27Z",
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 0
   },
   {
@@ -532,7 +552,7 @@
    "ats": "lever",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:18:27Z",
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 0
   },
   {
@@ -550,7 +570,7 @@
    "ats": "ashby",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:18:27Z",
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 0
   },
   {
@@ -566,9 +586,9 @@
    "note": null,
    "extra": null,
    "ats": "workable",
-   "boards_read": 0,
-   "listings": 0,
-   "checked_at": "2026-12-14T19:18:27Z",
+   "boards_read": 1,
+   "listings": 14,
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 0
   },
   {
@@ -586,7 +606,7 @@
    "ats": "smartrecruiters",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:18:27Z",
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 0
   },
   {
@@ -602,8 +622,94 @@
    "note": null,
    "extra": true,
    "ats": null,
+   "ok": true,
+   "failed": false,
+   "listings": 100,
+   "checked_at": "2026-12-14T19:19:24Z",
    "vacancies": 1
   }
  ],
- "employer_pages": []
+ "employer_pages": [
+  {
+   "name": "Human Made",
+   "ok": 1,
+   "failed": 0,
+   "listings": 14,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": "workable",
+   "vacancies": 0
+  },
+  {
+   "name": "Fueled (10up)",
+   "ok": 1,
+   "failed": 0,
+   "listings": 0,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "XWP",
+   "ok": 1,
+   "failed": 0,
+   "listings": 1,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "WebDevStudios",
+   "ok": 1,
+   "failed": 0,
+   "listings": 10,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Multidots",
+   "ok": 1,
+   "failed": 0,
+   "listings": 3,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "DevriX",
+   "ok": 1,
+   "failed": 0,
+   "listings": 7,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Wholegrain Digital",
+   "ok": 1,
+   "failed": 0,
+   "listings": 1,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "ProfileTree",
+   "ok": 1,
+   "failed": 0,
+   "listings": 3,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Hiebing",
+   "ok": 1,
+   "failed": 0,
+   "listings": 0,
+   "checked_at": "2026-12-14T19:19:24Z",
+   "ats": null,
+   "vacancies": 0
+  }
+ ]
 }

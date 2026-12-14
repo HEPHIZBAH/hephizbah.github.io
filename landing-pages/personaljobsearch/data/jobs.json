@@ -1,146 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-14T17:54:34Z",
+  "generated_at": "2026-12-14T19:19:24Z",
   "remotive_at": "2026-12-14T17:09:39Z",
-  "listings_checked": 849,
+  "listings_checked": 891,
   "matches": 2,
-  "sources": [
-   {
-    "name": "Human Made",
-    "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 14,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "Fueled (10up)",
-    "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 0,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "XWP",
-    "kind": "careers",
-    "ok": 0,
-    "failed": 1,
-    "listings": 0,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "WebDevStudios",
-    "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 10,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "Multidots",
-    "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 3,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "DevriX",
-    "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 7,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "Wholegrain Digital",
-    "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 1,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "ProfileTree",
-    "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 3,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "Hiebing",
-    "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 0,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "We Work Remotely",
-    "kind": "board",
-    "ok": 3,
-    "failed": 0,
-    "listings": 520,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "Himalayas",
-    "kind": "board",
-    "ok": 3,
-    "failed": 0,
-    "listings": 60,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "Jobicy",
-    "kind": "board",
-    "ok": 1,
-    "failed": 0,
-    "listings": 100,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 1
-   },
-   {
-    "name": "Remote OK",
-    "kind": "board",
-    "ok": 1,
-    "failed": 0,
-    "listings": 100,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   },
-   {
-    "name": "WordPress Jobs",
-    "kind": "board",
-    "ok": 1,
-    "failed": 0,
-    "listings": 9,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 1
-   },
-   {
-    "name": "Working Nomads",
-    "kind": "board",
-    "ok": 1,
-    "failed": 0,
-    "listings": 22,
-    "checked_at": "2026-12-14T17:54:34Z",
-    "on_page": 0
-   }
-  ],
   "undated_seen": {
    "XWP": [
     "ec364cf3a186"
@@ -180,7 +43,23 @@
     "c68af310a732"
    ]
   },
-  "max_age_hours": 24
+  "boards": {
+   "lever:thinkahead": {
+    "company": "Think Ahead",
+    "first_found": "2026-12-14T19:19:24Z",
+    "fails": 0,
+    "last_found": "2026-12-14T19:19:24Z"
+   },
+   "ashby:1password": {
+    "company": "1Password",
+    "first_found": "2026-12-14T19:19:24Z",
+    "fails": 0,
+    "last_found": "2026-12-14T19:19:24Z"
+   }
+  },
+  "vacancies": 6,
+  "duplicates_merged": 0,
+  "max_age_days": 7
  },
  "jobs": [
   {
@@ -203,7 +82,18 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-14T17:54:34Z"
+   "last_seen": "2026-12-14T19:19:24Z",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "PHP",
+    "Hosting & DNS"
+   ],
+   "contract": true,
+   "ats": "",
+   "dated": true
   },
   {
    "title": "Senior PHP/Wordpress Developer",
@@ -223,8 +113,133 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:54:34Z",
-   "wordpress_board": false
+   "last_seen": "2026-12-14T19:19:24Z",
+   "wordpress_board": false,
+   "markets": [
+    "Europe"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "PHP"
+   ],
+   "contract": false,
+   "ats": "",
+   "dated": true
+  },
+  {
+   "title": "Marketing Web Developer",
+   "company": "Clubessential",
+   "url": "https://himalayas.app/companies/clubessential/jobs/marketing-web-developer?utm_source=api",
+   "location": "United States",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "markets": [
+    "US"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "PHP",
+    "Web Developer",
+    "WordPress Maintenance",
+    "Hosting & DNS"
+   ],
+   "contract": false,
+   "summary": "Xplor Technologies powers the experiences at the heart of everyday life. Through modern vertical software, embedded payments, and AI-powered capabilities, we help businesses in fitness, recreation, golf and club, field services, laundry,…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-12T11:28:17Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "3de2f5bc557e",
+   "first_seen": "2026-12-14T19:19:24Z",
+   "last_seen": "2026-12-14T19:19:24Z"
+  },
+  {
+   "title": "Ecommerce Manager (Shopify, US Consulting Firm with UK and US Clients)",
+   "company": "Satellite Office",
+   "url": "https://himalayas.app/companies/satellite-office/jobs/ecommerce-manager-shopify-us-consulting-firm-with-uk-and-us-clients?utm_source=api",
+   "location": "Philippines",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "CHECK",
+   "markets": [
+    "Unclear"
+   ],
+   "skills": [
+    "Shopify"
+   ],
+   "contract": false,
+   "summary": "If you have run Shopify stores for years, know what moves conversion rate and average order value, and are confident enough to ask questions and share ideas, this work from home role gives you real ownership from day one. About the…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-12T00:34:26Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "7418198e78b3",
+   "first_seen": "2026-12-14T19:19:24Z",
+   "last_seen": "2026-12-14T19:19:24Z"
+  },
+  {
+   "title": "Web Developer",
+   "company": "LAC Federal",
+   "url": "https://himalayas.app/companies/lac-federal/jobs/web-developer?utm_source=api",
+   "location": "United States",
+   "type": "Full Time",
+   "pay": "USD 105,000–135,000",
+   "label": "RESTRICTED",
+   "markets": [
+    "US"
+   ],
+   "skills": [
+    "PHP",
+    "Web Developer",
+    "WordPress Maintenance",
+    "Hosting & DNS"
+   ],
+   "contract": true,
+   "summary": "LAC Federal is seeking an experienced Full-Stack Web Developer to support the development, maintenance, modernization and operation of a federal information center's websites, digital services and integrated information systems. The…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-11T18:39:11Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "f011df9793fa",
+   "first_seen": "2026-12-14T19:19:24Z",
+   "last_seen": "2026-12-14T19:19:24Z"
+  },
+  {
+   "title": "WordPress & Elementor Developer for VPS Hosting Website",
+   "company": "Not stated",
+   "url": "https://jobs.wordpress.net/job/wordpress-elementor-developer-for-vps-hosting-website/",
+   "location": "Remote",
+   "type": "Not stated",
+   "pay": "PAY NOT LISTED",
+   "label": "CHECK",
+   "markets": [
+    "Unclear"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "Elementor",
+    "WooCommerce",
+    "PHP",
+    "Hosting & DNS"
+   ],
+   "contract": false,
+   "summary": "Project Overview We are looking for an experienced WordPress and Elementor developer to design and develop a modern, professional website for a VPS hosting business specializing in high-performance hosting solutions and infrastructure for…",
+   "source": "WordPress Jobs",
+   "source_url": "https://jobs.wordpress.net",
+   "ats": "",
+   "posted": "2026-12-08T20:19:10Z",
+   "dated": true,
+   "wordpress_board": true,
+   "id": "226e61b5c6c1",
+   "first_seen": "2026-12-14T19:19:24Z",
+   "last_seen": "2026-12-14T19:19:24Z"
   }
  ]
 }
