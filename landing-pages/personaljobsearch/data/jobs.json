@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-14T17:38:11Z",
+  "generated_at": "2026-12-14T17:54:34Z",
   "remotive_at": "2026-12-14T17:09:39Z",
-  "listings_checked": 819,
-  "matches": 1,
+  "listings_checked": 849,
+  "matches": 2,
   "sources": [
    {
     "name": "Human Made",
@@ -11,7 +11,7 @@
     "ok": 1,
     "failed": 0,
     "listings": 14,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -20,16 +20,16 @@
     "ok": 1,
     "failed": 0,
     "listings": 0,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
     "name": "XWP",
     "kind": "careers",
-    "ok": 1,
-    "failed": 0,
-    "listings": 1,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "ok": 0,
+    "failed": 1,
+    "listings": 0,
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -38,7 +38,7 @@
     "ok": 1,
     "failed": 0,
     "listings": 10,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -47,7 +47,7 @@
     "ok": 1,
     "failed": 0,
     "listings": 3,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -56,7 +56,7 @@
     "ok": 1,
     "failed": 0,
     "listings": 7,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -65,7 +65,7 @@
     "ok": 1,
     "failed": 0,
     "listings": 1,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -74,7 +74,7 @@
     "ok": 1,
     "failed": 0,
     "listings": 3,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -83,7 +83,7 @@
     "ok": 1,
     "failed": 0,
     "listings": 0,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -92,7 +92,7 @@
     "ok": 3,
     "failed": 0,
     "listings": 520,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -101,7 +101,7 @@
     "ok": 3,
     "failed": 0,
     "listings": 60,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    },
    {
@@ -110,7 +110,7 @@
     "ok": 1,
     "failed": 0,
     "listings": 100,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 1
    },
    {
@@ -119,7 +119,25 @@
     "ok": 1,
     "failed": 0,
     "listings": 100,
-    "checked_at": "2026-12-14T17:38:11Z",
+    "checked_at": "2026-12-14T17:54:34Z",
+    "on_page": 0
+   },
+   {
+    "name": "WordPress Jobs",
+    "kind": "board",
+    "ok": 1,
+    "failed": 0,
+    "listings": 9,
+    "checked_at": "2026-12-14T17:54:34Z",
+    "on_page": 1
+   },
+   {
+    "name": "Working Nomads",
+    "kind": "board",
+    "ok": 1,
+    "failed": 0,
+    "listings": 22,
+    "checked_at": "2026-12-14T17:54:34Z",
     "on_page": 0
    }
   ],
@@ -166,6 +184,28 @@
  },
  "jobs": [
   {
+   "title": "Senior WordPress Developer & UX/UI Designer (Part-time)",
+   "company": "Not stated",
+   "url": "https://jobs.wordpress.net/job/senior-wordpress-developer-ux-ui-designer-part-time/",
+   "location": "Remote",
+   "type": "Not stated",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "tags": [
+    "WordPress",
+    "Hosting & DNS",
+    "Part-time & contract"
+   ],
+   "summary": "Hi there! South is hiring a Senior WordPress Developer & UX/UI Designer (Part-time). This is a remote contractor position open to professionals based in Latin America. How to apply Submit your CV in English. Include a short video…",
+   "source": "WordPress Jobs",
+   "source_url": "https://jobs.wordpress.net",
+   "posted": "2026-12-14T06:37:47Z",
+   "wordpress_board": true,
+   "id": "d86db946385f",
+   "first_seen": "2026-12-14T17:54:34Z",
+   "last_seen": "2026-12-14T17:54:34Z"
+  },
+  {
    "title": "Senior PHP/Wordpress Developer",
    "company": "Fever",
    "url": "https://jobicy.com/jobs/161754-senior-php-wordpress-developer",
@@ -183,7 +223,8 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:38:11Z"
+   "last_seen": "2026-12-14T17:54:34Z",
+   "wordpress_board": false
   }
  ]
 }
