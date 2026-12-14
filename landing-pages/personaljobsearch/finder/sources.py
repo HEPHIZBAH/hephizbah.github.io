@@ -1,0 +1,191 @@
+"""One function per job source. Each returns a list of raw job dicts."""
+import html
+import re
+import time
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from urllib import robotparser
+from urllib.parse import urljoin, urlparse
+
+import requests
+
+UA = {"User-Agent": "JoyJobFinder/2.0 (personal job dashboard; +https://hephizbah.github.io)"}
+
+
+def get(url, **params):
+    """GET with a timeout, retrying busy or failing servers a couple of times."""
+    for attempt in range(3):
+        r = requests.get(url, params=params or None, headers=UA, timeout=25)
+        if r.status_code != 429 and r.status_code < 500:
+            break
+        wait = r.headers.get("Retry-After", "")
+        time.sleep(min(int(wait) if wait.isdigit() else 5 * (attempt + 1), 30))
+    r.raise_for_status()
+    return r
+
+
+def clean(s):
+    s = html.unescape(s or "")
+    s = re.sub(r"(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", s)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+
+
+def when(value):
+    """Turns a unix time or date string into YYYY-MM-DD, or ''."""
+    try:
+        if isinstance(value, (int, float)):
+            return datetime.fromtimestamp(value, timezone.utc).strftime("%Y-%m-%d")
+        return str(value)[:10] if re.match(r"\d{4}-\d\d-\d\d", str(value)) else ""
+    except (ValueError, OSError, OverflowError):
+        return ""
+
+
+def money(cur, low, high, period=""):
+    if not low and not high:
+        return ""
+    nums = "–".join(f"{int(n):,}" for n in (low, high) if n)
+    return f"{cur or ''} {nums}{' / ' + period if period and period not in ('annual', 'yearly') else ''}".strip()
+
+
+def job(title, company, url, location="", text="", remote=False, pay="", type="", source="", source_url="", posted=""):
+    if isinstance(type, list):
+        type = ", ".join(type)
+    return {"title": clean(title), "company": clean(company) or "Unknown", "url": url or "",
+            "location": clean(location), "text": clean(text), "remote": remote, "pay": pay or "",
+            "type": clean(type), "source": source, "source_url": source_url, "posted": posted}
+
+
+# ---- Remote job boards ----
+
+def remotive():
+    data = get("https://remotive.com/api/remote-jobs", category="software-dev").json()
+    return [job(j["title"], j["company_name"], j["url"], j.get("candidate_required_location"), j.get("description"),
+                True, j.get("salary"), j.get("job_type"), "Remotive", "https://remotive.com",
+                when(j.get("publication_date"))) for j in data["jobs"]]
+
+
+def wwr(feed):
+    out = []
+    for item in ET.fromstring(get(feed).content).iter("item"):
+        company, _, title = item.findtext("title", "").partition(": ")
+        out.append(job(title or company, company, item.findtext("link"), item.findtext("region"),
+                       item.findtext("description"), True, type=item.findtext("type"), source="We Work Remotely",
+                       source_url="https://weworkremotely.com"))
+    return out
+
+
+def himalayas(query):
+    data = get("https://himalayas.app/jobs/api/search", q=query, sort="recent").json()
+    return [job(j["title"], j.get("companyName"), j.get("applicationLink"),
+                ", ".join(j.get("locationRestrictions") or []) or "Worldwide", j.get("description") or j.get("excerpt"),
+                True, money(j.get("currency"), j.get("minSalary"), j.get("maxSalary"), j.get("salaryPeriod")),
+                j.get("employmentType"), "Himalayas", "https://himalayas.app", when(j.get("pubDate")))
+            for j in data.get("jobs", [])]
+
+
+def jobicy(tags):
+    try:
+        data = get("https://jobicy.com/api/jobs", count=100, tag=tags).json()
+    except (requests.RequestException, ValueError):
+        data = get("https://jobicy.com/api/v2/remote-jobs", count=50, tag=tags.split(",")[0]).json()
+    items = data.get("jobs", []) if isinstance(data, dict) else data
+    return [job(j["jobTitle"], j.get("companyName"), j.get("url"), j.get("jobGeo"),
+                j.get("jobDescription") or j.get("jobExcerpt"), True,
+                money(j.get("salaryCurrency"), j.get("salaryMin") or j.get("annualSalaryMin"),
+                      j.get("salaryMax") or j.get("annualSalaryMax"), j.get("salaryPeriod")),
+                j.get("jobType"), "Jobicy", "https://jobicy.com", when(j.get("pubDate"))) for j in items]
+
+
+def remote_ok():
+    out = []
+    for j in get("https://remoteok.com/api").json():
+        if not isinstance(j, dict) or not j.get("position"):
+            continue  # the first item is the site's legal notice
+        text = (j.get("description") or "") + " " + " ".join(j.get("tags") or [])
+        out.append(job(j["position"], j.get("company"), j.get("url"), j.get("location"), text, True,
+                       money("USD", j.get("salary_min"), j.get("salary_max")), source="Remote OK",
+                       source_url="https://remoteok.com", posted=when(j.get("date"))))
+    return out
+
+
+# ---- Company job boards and careers pages ----
+
+def greenhouse(name, company, careers):
+    data = get(f"https://boards-api.greenhouse.io/v1/boards/{name}/jobs", content="true").json()
+    return [job(j["title"], company, j["absolute_url"], (j.get("location") or {}).get("name"), j.get("content"),
+                source=company, source_url=careers, posted=when(j.get("updated_at"))) for j in data["jobs"]]
+
+
+def lever(name, company, careers):
+    out = []
+    for j in get(f"https://api.lever.co/v0/postings/{name}", mode="json").json():
+        cat, sal = j.get("categories") or {}, j.get("salaryRange") or {}
+        out.append(job(j["text"], company, j["hostedUrl"], cat.get("location"), j.get("descriptionPlain"),
+                       j.get("workplaceType") == "remote", money(sal.get("currency"), sal.get("min"), sal.get("max")),
+                       cat.get("commitment"), company, careers))
+    return out
+
+
+def ashby(name, company, careers):
+    data = get(f"https://api.ashbyhq.com/posting-api/job-board/{name}").json()
+    return [job(j["title"], company, j["jobUrl"], j.get("location"), j.get("descriptionPlain"),
+                bool(j.get("isRemote")), type=j.get("employmentType"), source=company, source_url=careers)
+            for j in data["jobs"]]
+
+
+def workable(name, company, careers):
+    data = get(f"https://apply.workable.com/api/v1/widget/accounts/{name}", details="true").json()
+    return [job(j["title"], company, j.get("url") or j.get("shortlink"),
+                ", ".join(x for x in (j.get("city"), j.get("country")) if x), j.get("description"),
+                bool(j.get("telecommuting")), type=j.get("employment_type"), source=company, source_url=careers)
+            for j in data["jobs"]]
+
+
+BOARDS = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "workable": workable}
+BOARD_LINKS = {
+    "greenhouse": r"(?:boards|job-boards)\.greenhouse\.io/(?!embed)([\w-]+)",
+    "lever": r"jobs\.lever\.co/([\w-]+)",
+    "ashby": r"jobs\.ashbyhq\.com/([\w-]+)",
+    "workable": r"apply\.workable\.com/(?!api)([\w-]+)",
+}
+
+
+def allowed(url):
+    """Respect the site's robots.txt."""
+    p = urlparse(url)
+    rp = robotparser.RobotFileParser()
+    try:
+        r = requests.get(f"{p.scheme}://{p.netloc}/robots.txt", headers=UA, timeout=15)
+        if r.status_code >= 500:
+            return False
+        rp.parse(r.text.splitlines() if r.ok else [])
+    except requests.RequestException:
+        return False
+    return rp.can_fetch(UA["User-Agent"], url)
+
+
+def careers(agency):
+    """The agency's job board feed if it has one, otherwise job links read off its careers page."""
+    name, url = agency["name"], agency.get("careers") or ""
+    if agency.get("board"):
+        kind, slug = agency["board"].split(":", 1)
+        return BOARDS[kind](slug, name, url)
+    if not url or not allowed(url):
+        return []
+    page = get(url).text
+    for kind, pattern in BOARD_LINKS.items():
+        found = re.search(pattern, page)
+        if found:
+            return BOARDS[kind](found.group(1), name, url)
+    out, done = [], set()
+    for href, label in re.findall(r'(?is)<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page):
+        link, title = urljoin(url, href), clean(label)
+        if link in done or not link.startswith("http") or len(title) > 100:
+            continue
+        if not re.search(r"(?i)developer|engineer|wordpress|shopify|webflow", title) or not allowed(link):
+            continue
+        done.add(link)
+        out.append(job(title, name, link, text=get(link).text[:200000], source=name, source_url=url))
+        if len(done) >= 15:
+            break
+    return out
