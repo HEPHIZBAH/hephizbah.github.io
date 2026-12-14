@@ -13,6 +13,11 @@ titles: [wordpress developer, web developer, website developer, shopify develope
 # Jobs whose title has none of these words are skipped
 title_must_contain: [developer, engineer, webmaster, wordpress, shopify, webflow, programmer]
 
+# Jobs whose title has any of these are skipped (other tech stacks)
+title_exclude: [.net, "c#", java, ruby, golang, rust, ios, android, devops, qa, salesforce, sap, embedded,
+                machine learning, data engineer, data scientist, sre, blockchain, solidity, unity, game,
+                security engineer, network engineer]
+
 # Points per skill. Each skill counts once per job.
 points:
   3: [wordpress, shopify, liquid, webflow]

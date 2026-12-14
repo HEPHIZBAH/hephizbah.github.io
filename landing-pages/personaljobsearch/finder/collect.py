@@ -106,6 +106,8 @@ def merge(old_jobs, found, cfg, t):
             added += 1
     keep = []
     for j in jobs.values():
+        if not matcher.title_ok(j["title"], cfg):
+            continue  # settings changed since it was found
         if t - parse(j["first_seen"]) > timedelta(days=cfg["keep_days"]):
             continue
         if t - parse(j["last_seen"]) > timedelta(days=3):

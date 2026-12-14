@@ -180,6 +180,7 @@ def careers(agency):
     out, done = [], set()
     for href, label in re.findall(r'(?is)<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', page):
         link, title = urljoin(url, href), clean(label)
+        title = re.sub(r"(?i)^(view|see|apply( now)?( for)?|read more( about)?)\s+|\s+(job role|role|position|job|→|›)$", "", title)
         if link in done or not link.startswith("http") or len(title) > 100:
             continue
         if not re.search(r"(?i)developer|engineer|wordpress|shopify|webflow", title) or not allowed(link):

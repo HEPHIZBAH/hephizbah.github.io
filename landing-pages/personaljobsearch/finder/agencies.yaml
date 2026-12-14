@@ -12,7 +12,7 @@
 - {name: Alley, country: US, category: WordPress agency, website: "https://alley.com", careers: ""}
 - {name: ProfileTree, country: UK, category: Marketing agency, website: "https://profiletree.com", careers: "https://profiletree.com/digital-agency-career/"}
 - {name: Hiebing, country: US, category: Marketing agency, website: "https://www.hiebing.com", careers: "https://www.hiebing.com/careers"}
-- {name: Shrimpton Agency, country: US, category: Shopify agency, website: "https://www.shrimpton.agency", careers: "https://www.shrimpton.agency/careers/junior-web-developer/"}
+- {name: Shrimpton Agency, country: US, category: Shopify agency, website: "https://www.shrimpton.agency", careers: ""}  # old job page was removed
 - {name: Bold+Beyond, country: US, category: Shopify agency, website: "", careers: ""}
 - {name: Swanky, country: UK, category: Shopify agency, website: "", careers: ""}
 - {name: Superco, country: UK, category: Shopify agency, website: "", careers: ""}

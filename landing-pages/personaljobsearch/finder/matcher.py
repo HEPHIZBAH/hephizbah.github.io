@@ -68,10 +68,15 @@ def eligibility(job):
     return "CHECK"
 
 
+def title_ok(title, cfg):
+    t = title.lower()
+    return (any(w in t for w in cfg["title_must_contain"]) and not any_of(t, cfg.get("title_exclude", []))
+            and not re.search(r"\bintern(ship)?\b", t))
+
+
 def evaluate(job, cfg):
     """The job ready for the dashboard, or None to skip it."""
-    title = job["title"].lower()
-    if not any(w in title for w in cfg["title_must_contain"]) or re.search(r"\bintern(ship)?\b", title):
+    if not title_ok(job["title"], cfg):
         return None
     if not is_remote(job) or wrong_place(job):
         return None

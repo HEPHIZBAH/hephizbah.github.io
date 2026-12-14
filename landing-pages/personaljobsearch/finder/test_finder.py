@@ -53,6 +53,11 @@ class Rules(unittest.TestCase):
         many = self.check(text="WordPress WordPress WordPress remote")["score"]
         self.assertEqual(once, many)
 
+    def test_other_stacks_skipped(self):
+        self.assertIsNone(self.check(title="Senior .NET Developer", text="React JavaScript remote"))
+        self.assertIsNone(self.check(title="Java Developer"))
+        self.assertIsNotNone(self.check(title="JavaScript Developer"))
+
     def test_keyword_buttons(self):
         tags = self.check(text="Elementor and WooCommerce, remote", type="Contract")["tags"]
         self.assertEqual(tags, ["WordPress", "Elementor", "WooCommerce", "Contract"])
