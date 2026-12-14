@@ -45,6 +45,10 @@
   <main>
     <!-- Overview -->
     <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="notice" id="backupNudge" hidden style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+        <span id="backupNudgeText"></span>
+        <button class="btn small" type="button" data-backup>Download backup</button>
+      </div>
       <div class="stats" id="stats"></div>
       <div class="quick">
         <button class="btn" type="button" data-goto="directory">Browse agencies</button>
@@ -217,8 +221,17 @@
           <input type="file" id="restoreFile" accept="application/json,.json" hidden>
           <button class="btn ghost" type="button" id="csv">Export agencies (CSV)</button>
           <button class="btn ghost" type="button" id="csvOutreach">Export outreach (CSV)</button>
+          <button class="btn ghost" type="button" id="csvOpps">Export opportunities (CSV)</button>
         </div>
         <p class="hint" id="lastBackup"></p>
+      </div>
+      <div class="panel">
+        <h2>What's saved where</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">What</th><th scope="col">Where it's kept</th><th scope="col">In this browser now</th></tr></thead>
+          <tbody id="storageRows"></tbody>
+        </table></div>
+        <p class="hint" style="margin-top:10px">"This browser only" means it isn't on your other devices and isn't published. A backup file holds all of it.</p>
       </div>
       <div class="panel">
         <h2>Start over</h2>

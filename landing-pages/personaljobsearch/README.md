@@ -71,4 +71,26 @@ The Vacancies tab keeps three kinds apart: **Collected automatically**, **Added 
 - **Email templates** (`agency/agency-templates.js`): applying for a role, a white-label or partnership pitch, maintenance and overflow support, a polite follow-up, and a short LinkedIn note. They fill in the contact's first name, the agency, the role, your name and portfolio link. Copy them, or open them as a draft in your own email app. "I've sent this" updates the contact.
 - Contacts stay in this browser, are never published, and are included in backups. Settings > Export outreach (CSV) gives a spreadsheet copy.
 
-**Next stage:** 5. full backups and tuning.
+**Stage 5 (live):** a reminder on the Overview when you have your own work here but no recent backup; restore shows what a backup holds before replacing anything; a "What's saved where" table in Settings; CSV exports for agencies, outreach and opportunities; a vacancy you added that the daily check later collects is shown and counted once; adding the same contact twice asks first; the daily check pauses between sites.
+
+## Acceptance tests (14 Dec 2026)
+
+| # | Spec test | Result |
+|---|---|---|
+| 1 | Existing Job Finder still works | Pass. Only change: the Jobs / Agencies switch |
+| 2 | Agency Finder opens through its own link | Pass |
+| 3 | All 40 seed records load | Pass (20 US, 20 UK) |
+| 4 | All agency domains checked | Pass. 36 opened; Freshy, CreativeWeb and ClarityDX refuse automatic checks; Atomic Smash blocked the check |
+| 5 | Unverified links not marked verified | Pass. Names confirmed on each site; moved sites flagged |
+| 6-8 | Country, category and keyword filters | Pass |
+| 9-10 | Google and careers links | Pass. Careers links only when the page loaded |
+| 11 | Vacancies distinct from search shortcuts | Pass |
+| 12 | Duplicate vacancies handled | Pass |
+| 13-14 | Save, add and edit agencies | Pass |
+| 15-16 | Outreach persists; follow-up dates | Pass |
+| 17 | Export and import | Pass |
+| 18 | Mobile layout | Pass at 390px |
+| 19 | No private keys exposed | Pass. The only key (Reed, optional) lives in GitHub Secrets |
+| 20 | Nothing existing broken | Pass |
+
+Checks: 131 browser checks across the five stages and 45 Python tests (`python -m unittest test_finder test_agency_monitor` in `finder/`).

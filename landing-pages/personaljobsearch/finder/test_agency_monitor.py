@@ -177,12 +177,14 @@ class Runs(unittest.TestCase):
             seed2 = seed + [{"id": "other", "name": "Other", "website": "https://other.test/", "country": "US"}]
             with mock.patch.object(m, "OUT", out), mock.patch.object(m, "JOBS", Path(d) / "none.json"), \
                  mock.patch.object(m, "load_seed", return_value=seed2), \
-                 mock.patch.object(m, "check_agency", side_effect=[(down, []), (other, [])]):
+                 mock.patch.object(m, "check_agency", side_effect=[(down, []), (other, [])]), \
+                 mock.patch.object(m.time, "sleep") as pause:
                 m.run()
             data = json.loads(out.read_text())
         self.assertEqual(data["agencies"]["bright"]["careers_url"], "https://bright.test/careers/")
         self.assertIn("showing the check from 2026-12-13", data["agencies"]["bright"]["note"])
         self.assertEqual(data["vacancies"][0]["status"], "Listed")  # not marked gone just because the site was down
+        pause.assert_called_once_with(m.PAUSE_SECONDS)  # a pause between the two agencies
 
 
 if __name__ == "__main__":

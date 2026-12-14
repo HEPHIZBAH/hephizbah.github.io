@@ -59,7 +59,11 @@
   const collected = () => (check && Array.isArray(check.vacancies) ? check.vacancies : []);
   const allVacancies = () => collected().concat(manual);
   const isMine = (v) => (v.keywords || []).length > 0;
-  const isNew = (v) => v.status !== "No longer listed" && Date.now() - new Date(v.firstSeen) <= 7 * day;
+  const normUrl = (u) => String(u || "").toLowerCase().replace(/[?#].*$/, "").replace(/\/+$/, "");
+  /* A vacancy you added that the daily check has since collected too: shown once, counted once */
+  const alsoCollected = (v) => v.collected === "manual" && collected().some((c) => normUrl(c.applicationUrl) === normUrl(v.applicationUrl) ||
+    (c.agencyId === v.agencyId && c.title.toLowerCase() === String(v.title).toLowerCase()));
+  const isNew = (v) => v.status !== "No longer listed" && !alsoCollected(v) && Date.now() - new Date(v.firstSeen) <= 7 * day;
 
   // ---- Loading the daily check ----
   async function fetchJson(base, name) {
@@ -177,7 +181,7 @@
       gone ? "No longer listed (checked " + ago(v.lastChecked) + ")" : ""].filter(Boolean).join(" · ");
     const src = v.collected === "manual" ? "" : `Source: ${ext(v.sourceUrl, v.sourceType)}${(v.alsoOn || []).length ? " · also on " + esc(v.alsoOn.join(", ")) : ""}`;
     return `<li class="card vac${gone ? " gone" : ""}">
-      <div class="tags">${kind}${gone ? '<span class="b warn">No longer listed</span>' : isNew(v) ? '<span class="b info">New</span>' : ""}</div>
+      <div class="tags">${kind}${gone ? '<span class="b warn">No longer listed</span>' : isNew(v) ? '<span class="b info">New</span>' : ""}${alsoCollected(v) ? '<span class="b ok">Also collected automatically</span>' : ""}</div>
       <a class="title" href="${safe(v.applicationUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a>
       <div class="meta">${[a ? a.name : v.company, COUNTRY[v.country] || v.country, v.jobType && v.jobType !== "Not stated" ? v.jobType : "", v.location].filter(Boolean).map(esc).join(" · ")}</div>
       ${(v.keywords || []).length ? `<div class="tags">${v.keywords.map((k) => `<span class="b">${esc(k)}</span>`).join("")}</div>` : ""}
@@ -241,9 +245,33 @@
     $("savedCount").textContent = list.length ? `${list.length} saved ${list.length === 1 ? "agency" : "agencies"}` : "";
     $("savedList").innerHTML = list.length ? list.map(card).join("") : `<li class="empty">No saved agencies yet. Tap ☆ on an agency to keep it here.</li>`;
   }
+  function yourData() {
+    return {
+      edited: agencies.filter((a) => a.verified || a.notes || a.source === "added" || (a.outreachStatus && a.outreachStatus !== "Not contacted")).length,
+      saved: agencies.filter((a) => a.saved).length, added: agencies.filter((a) => a.source === "added").length,
+      vacancies: manual.length, opportunities: S.loadOpportunities().length, contacts: outreach ? outreach.all().length : 0,
+    };
+  }
   function renderSettings() {
     const last = S.get("lastBackup", null);
     $("lastBackup").textContent = last ? "Last backup downloaded " + new Date(last).toLocaleString() + "." : "No backup downloaded from this browser yet.";
+    const y = yourData();
+    const rows = [
+      ["The 40 starting agencies", "The page itself (agency/agency-data.js)", "40, plus your edits"],
+      ["Your edits, saved and added agencies", "This browser only", `${y.edited} edited · ${y.saved} saved · ${y.added} added`],
+      ["Vacancies you added", "This browser only", y.vacancies],
+      ["Opportunities", "This browser only", y.opportunities],
+      ["Outreach contacts and messages", "This browser only, never published", y.contacts],
+      ["Template name, link and follow-up days", "This browser only", "Your settings"],
+      ["Daily check results and collected vacancies", "Published on your site (data/agency-status.json)", check ? "Last run " + ago(check.generated_at) : "Not run yet"],
+    ];
+    $("storageRows").innerHTML = rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+    const has = y.edited + y.saved + y.vacancies + y.opportunities + y.contacts > 0;
+    const stale = !last || Date.now() - new Date(last) > 14 * day;
+    $("backupNudge").hidden = !(has && stale);
+    $("backupNudgeText").textContent = last
+      ? `Your last backup was ${ago(last)}. Your work here lives only in this browser, so download a fresh copy.`
+      : "You've added your own work here, but haven't downloaded a backup yet. It lives only in this browser.";
   }
   let opps = null, outreach = null;  // Stages 3 and 4, set up at the start
   function render() {
@@ -359,7 +387,6 @@
   }
 
   // ---- Add and edit vacancies you found ----
-  const normUrl = (u) => String(u || "").toLowerCase().replace(/[?#].*$/, "").replace(/\/+$/, "");
   function openVacancy(v) {
     currentVac = v || null;
     const f = $("vForm"); f.reset(); $("vError").textContent = "";
@@ -473,9 +500,17 @@
   on("vForm", "submit", saveVacancy);
   on("vDelete", "click", deleteVacancy);
 
-  on("backup", "click", () => {
+  function backupNow() {
     download(`agency-finder-backup-${today()}.json`, JSON.stringify(S.backup(), null, 1), "application/json");
-    S.set("lastBackup", new Date().toISOString()); renderSettings();
+    S.set("lastBackup", new Date().toISOString()); renderSettings(); toast("Backup downloaded. Keep the file somewhere safe.");
+  }
+  on("backup", "click", backupNow);
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-backup]")) backupNow(); });
+  on("csvOpps", "click", () => {
+    const rows = S.loadOpportunities().map((o) => Object.assign({}, o, { agencyName: (byId(o.agencyId) || {}).name || o.agencyName,
+      technologies: (o.technologies || []).join("; ") }));
+    download(`opportunities-${today()}.csv`, S.csv(rows, ["agencyName", "category", "type", "status", "technologies", "description", "sourceUrl",
+      "dateDiscovered", "estimatedValue", "nextAction", "nextActionDate", "notes"]), "text/csv");
   });
   on("csv", "click", () => download(`agencies-${today()}.csv`, S.csv(agencies), "text/csv"));
   on("csvOutreach", "click", () => {
@@ -488,7 +523,9 @@
     if (!file) return;
     let obj;
     try { obj = JSON.parse(await file.text()); } catch (err) { toast("That file isn't a readable backup."); return; }
-    if (!confirm("Replace everything in this browser with the backup? Your current list will be overwritten.")) return;
+    const d = (obj && obj.data) || {}, n = (k) => (Array.isArray(d[k]) ? d[k].length : 0);
+    const when = obj && obj.exported_at ? " from " + new Date(obj.exported_at).toLocaleString() : "";
+    if (!confirm(`This backup${when} has ${n("agencies")} agencies, ${n("vacancies")} vacancies you added, ${n("opportunities")} opportunities and ${n("outreach")} outreach contacts.\n\nReplace everything in this browser with it?`)) return;
     const problem = S.restore(obj);
     if (problem) { toast(problem); return; }
     agencies = S.loadAgencies(); manual = S.loadVacancies(); opps.reload(); outreach.reload(); render(); toast("Backup restored.");

@@ -17,6 +17,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -32,6 +33,7 @@ JOBS = ROOT / "data" / "jobs.json"
 SEED_FILE = ROOT / "agency" / "agency-data.js"
 FMT = "%Y-%m-%dT%H:%M:%SZ"
 KEEP_GONE_DAYS = 30
+PAUSE_SECONDS = 1.5  # between agencies, to be gentle on their sites
 
 CAREERS_WORDS = r"\bcareers?\b|\bjobs?\b|join[- ]?(?:us|the[- ]team|our[- ]team)|work[- ](?:with|for)[- ]us|vacanc|we'?re[- ]hiring|open[- ]roles|opportunities"
 COMMON_PATHS = ["/careers/", "/jobs/", "/join-us/", "/work-with-us/", "/careers", "/jobs"]
@@ -345,7 +347,9 @@ def run():
         old = {}
     results, found = {}, {}
     previous = old.get("agencies", {})
-    for a in agencies:
+    for n, a in enumerate(agencies):
+        if n:
+            time.sleep(PAUSE_SECONDS)
         res, listings = check_agency(a, t)
         before = previous.get(a["id"])
         if not res["site_ok"] and before and before.get("site_ok"):

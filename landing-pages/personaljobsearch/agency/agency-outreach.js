@@ -187,6 +187,11 @@ window.AFOutreach = (() => {
         dateFirstContacted: first, followUpDate: follow, messageSent: f.elements.messageSent.value, responseDate: val("responseDate"),
         followUpCount: Math.max(0, parseInt(val("followUpCount"), 10) || 0), responseNotes: val("responseNotes"), notes: val("notes"),
         updatedAt: new Date().toISOString() };
+      if (!editing) {  // the same person at the same agency twice?
+        const same = (x, y) => x && y && x.toLowerCase() === y.toLowerCase();
+        const twin = list.find((r) => r.agencyId === a.id && (same(r.email, data.email) || same(r.contactName, data.contactName)));
+        if (twin && !confirm(`${twin.contactName || twin.email} at ${a.name} is already in your contacts. Add them again anyway?`)) return;
+      }
       if (editing) {
         if (first && !editing.lastContacted) data.lastContacted = first;
         const moved = editing.agencyId !== a.id ? editing.agencyId : null;
