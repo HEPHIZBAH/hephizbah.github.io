@@ -20,79 +20,71 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
     a { color: var(--blue); }
-    button, input, select { font: inherit; color: inherit; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    button, input { font: inherit; color: inherit; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
     @media (min-width: 700px) { .wrap { padding: 0 28px; } }
 
-    /* Header */
-    .top { padding: 28px 0 18px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; }
-    h1 { font: 700 clamp(30px, 5vw, 44px)/1.05 var(--display); letter-spacing: -.025em; margin: 0 0 8px; }
+    .top { padding: 28px 0 8px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+    h1 { font: 700 clamp(30px, 5vw, 42px)/1.05 var(--display); letter-spacing: -.025em; margin: 0 0 8px; }
     .status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-2); font-size: 15px; margin: 0; }
     .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; }
     .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
     .pill.ok { background: var(--green-soft); color: var(--green); }
     .pill.late { background: var(--amber-soft); color: var(--amber); }
     .pill.bad { background: var(--red-soft); color: var(--red); }
-    .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--blue); background: var(--blue); color: #fff; border-radius: 8px; padding: 9px 16px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--blue); background: var(--blue); color: #fff; border-radius: 8px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
     .btn:hover { background: var(--blue-dark); }
     .btn.ghost { background: transparent; color: var(--blue); }
-    .btn.ghost:hover { background: var(--blue-soft); }
     .btn[disabled] { opacity: .6; cursor: wait; }
+    .headline { font: 600 19px/1.35 var(--display); margin: 14px 0 18px; }
+    .headline b { color: var(--blue); }
 
-    /* Counters */
-    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 20px; }
-    .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
-    .stat b { display: block; font: 700 26px/1.1 var(--display); }
-    .stat span { color: var(--ink-2); font-size: 13px; }
-    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-    /* Tabs */
-    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow-x: auto; }
-    .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
     .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
-    .tab .n { font-weight: 500; color: var(--ink-2); font-size: 13px; }
-    @media (max-width: 420px) { .tab { padding: 10px 10px; } }
 
-    /* Keyword buttons and filters */
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .chip { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 6px 14px; cursor: pointer; font-weight: 500; font-size: 15px; }
-    .chip small { color: var(--ink-2); margin-left: 4px; font-size: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 7px 15px; cursor: pointer; font-weight: 500; }
+    .chip small { color: var(--ink-2); margin-left: 5px; font-size: 13px; }
     .chip:hover { border-color: var(--blue); }
     .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
     .chip[aria-pressed="true"] small { color: #C9D2E0; }
-    .tools { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 14px; }
-    .tools input[type=search], .tools select { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 12px; min-height: 40px; }
-    .tools input[type=search] { flex: 1 1 220px; min-width: 0; }
-    .tools label.check { display: inline-flex; gap: 6px; align-items: center; font-size: 15px; cursor: pointer; }
-    .linkbtn { background: none; border: 0; color: var(--blue); text-decoration: underline; cursor: pointer; padding: 4px; }
-    .count { color: var(--ink-2); font-size: 14px; margin: 0 0 10px; }
+    .check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; margin-bottom: 16px; color: var(--ink-2); }
 
-    /* Lists */
     .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .item { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 14px 10px; }
+    .item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 14px 8px; }
     .num { font: 700 16px/1.6 var(--display); color: var(--blue); text-align: right; font-variant-numeric: tabular-nums; }
     .item.viewed { background: #F8FAF9; }
     .item.viewed .num, .item.viewed .title { color: var(--ink-2); }
     .title { font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
-    .title:hover { color: var(--blue); text-decoration: underline; }
-    .meta { color: var(--ink-2); font-size: 14px; margin: 2px 0 6px; overflow-wrap: anywhere; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-    .b { font-size: 12px; font-weight: 700; letter-spacing: .02em; padding: 2px 8px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); }
-    .b.new { background: var(--blue); color: #fff; border-color: var(--blue); }
+    a.title:hover { color: var(--blue); text-decoration: underline; }
+    .meta { color: var(--ink-2); font-size: 14px; margin: 2px 0 8px; overflow-wrap: anywhere; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); }
+    .b { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
     .b.OPEN { background: var(--green-soft); color: var(--green); border-color: transparent; }
     .b.CHECK { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
     .b.RESTRICTED { background: var(--red-soft); color: var(--red); border-color: transparent; }
-    .sum { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .foot { font-size: 13px; color: var(--ink-2); }
     .save { align-self: start; border: 1px solid var(--line); background: var(--card); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink-2); }
     .save[aria-pressed="true"] { color: #C98A00; border-color: #E9C46A; background: #FFF8E6; }
-    @media (max-width: 520px) { .item { grid-template-columns: 34px minmax(0, 1fr) auto; padding-left: 8px; } .num { font-size: 14px; } }
+    @media (max-width: 520px) { .item { grid-template-columns: 30px minmax(0, 1fr) auto; } .num { font-size: 14px; } }
 
     .empty, .alert { background: var(--card); border: 1px dashed var(--line); border-radius: var(--r); padding: 24px; text-align: center; color: var(--ink-2); }
-    .alert { border-style: solid; border-color: #F3B7AF; background: var(--red-soft); color: var(--red); text-align: left; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-    h2 { font: 700 21px/1.2 var(--display); margin: 26px 0 6px; letter-spacing: -.01em; }
-    h2:first-child { margin-top: 0; }
+    .alert { border: 1px solid #F3B7AF; background: var(--red-soft); color: var(--red); text-align: left; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+
+    h2 { font: 700 20px/1.2 var(--display); margin: 28px 0 4px; }
+    h2:first-child { margin-top: 4px; }
     .hint { color: var(--ink-2); font-size: 14px; margin: 0 0 12px; }
+    .rows { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+    .rows li { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--line); }
+    .rows li:first-child { border-top: 0; }
+    .rows .name { font-weight: 600; }
+    .rows .note { color: var(--ink-2); font-size: 14px; flex-basis: 100%; }
+    .rows .stat { font-size: 14px; color: var(--ink-2); }
+    .ok-dot, .bad-dot { font-weight: 700; }
+    .ok-dot { color: var(--green); }
+    .bad-dot { color: var(--red); }
+    details { margin-top: 24px; }
+    summary { cursor: pointer; font-weight: 600; }
     footer { color: var(--ink-2); font-size: 13px; padding: 32px 0 40px; }
     [hidden] { display: none !important; }
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
@@ -108,136 +100,107 @@
     <button class="btn" id="refresh" type="button">↻ Refresh</button>
   </header>
 
+  <p class="headline" id="headline"></p>
+
   <div id="error" class="alert" hidden>
     <span>Couldn't load the latest list. Check your connection and try again.</span>
     <button class="btn ghost" type="button" id="retry">Retry</button>
   </div>
 
-  <section class="stats" aria-label="Summary">
-    <div class="stat"><b id="sNew">0</b><span>New in 24 hours</span></div>
-    <div class="stat"><b id="sJobs">0</b><span>Matching jobs</span></div>
-    <div class="stat"><b id="sOpen">0</b><span>Open worldwide</span></div>
-    <div class="stat"><b id="sAgencies">0</b><span>Agencies</span></div>
-  </section>
-
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" id="tab-jobs" aria-controls="jobs" data-tab="jobs">Jobs</button>
-    <button class="tab" role="tab" id="tab-agencies" aria-controls="agencies" data-tab="agencies">Agencies</button>
-    <button class="tab" role="tab" id="tab-google" aria-controls="google" data-tab="google">Google</button>
-    <button class="tab" role="tab" id="tab-saved" aria-controls="saved" data-tab="saved">Saved <span class="n" id="savedN"></span></button>
+    <button class="tab" role="tab" id="tab-saved" aria-controls="saved" data-tab="saved">Saved</button>
+    <button class="tab" role="tab" id="tab-sources" aria-controls="sources" data-tab="sources">Sources</button>
   </nav>
 
   <main>
     <section id="jobs" role="tabpanel" aria-labelledby="tab-jobs">
-      <div class="chips" id="chips" aria-label="Keywords"></div>
-      <div class="tools">
-        <input type="search" id="q" placeholder="Search title, company or skill" aria-label="Search jobs">
-        <select id="elig" aria-label="Who can apply">
-          <option value="">Anyone can apply: all</option>
-          <option value="OPEN">OPEN: worldwide</option>
-          <option value="CHECK">CHECK: not stated</option>
-          <option value="RESTRICTED">RESTRICTED: named countries</option>
-        </select>
-        <select id="sort" aria-label="Sort">
-          <option value="new">Newest first</option>
-          <option value="score">Best match first</option>
-        </select>
-        <label class="check"><input type="checkbox" id="hideViewed"> Hide opened</label>
-        <button class="linkbtn" type="button" id="clear">Clear filters</button>
-      </div>
-      <p class="count" id="jobCount" aria-live="polite"></p>
+      <div class="chips" id="chips" aria-label="Show"></div>
+      <label class="check"><input type="checkbox" id="anywhere"> Only jobs open to applicants anywhere</label>
       <ol class="list" id="jobList"></ol>
     </section>
 
-    <section id="agencies" role="tabpanel" aria-labelledby="tab-agencies" hidden>
-      <div class="tools"><input type="search" id="aq" placeholder="Search agencies" aria-label="Search agencies"></div>
-      <h2>Watchlist</h2>
-      <p class="hint">Agencies worth checking. Being listed doesn't mean they're hiring.</p>
-      <ol class="list" id="watchList"></ol>
-      <h2>Found in job posts</h2>
-      <p class="hint">Agencies the finder spotted while reading job ads. Added automatically.</p>
-      <ol class="list" id="foundList"></ol>
-    </section>
-
-    <section id="google" role="tabpanel" aria-labelledby="tab-google" hidden>
-      <h2>Job searches from the past week</h2>
-      <p class="hint">Each opens Google in a new tab. These results aren't saved here.</p>
-      <ol class="list" id="gJobs"></ol>
-      <h2>Find more agencies</h2>
-      <p class="hint">Look for agencies to add to your watchlist or pitch directly.</p>
-      <ol class="list" id="gAgencies"></ol>
-    </section>
-
     <section id="saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
-      <p class="hint">Saved in this browser only. Clearing your browsing data removes them.</p>
+      <p class="hint">Jobs you starred stay here, even after they're more than a day old. Saved in this browser only.</p>
       <ol class="list" id="savedList"></ol>
+    </section>
+
+    <section id="sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+      <p class="hint" id="srcIntro"></p>
+      <h2 id="boardsHead">Job boards</h2>
+      <p class="hint">Large remote job sites. No job board can rule out every fake ad: never pay to apply, and check the company's own website.</p>
+      <ul class="rows" id="boards"></ul>
+      <h2 id="careersHead">Agency careers pages</h2>
+      <p class="hint">Checked directly. A job counts as new when it first appears on the page.</p>
+      <ul class="rows" id="careers"></ul>
+      <h2 id="notYetHead">Agencies not checked yet</h2>
+      <p class="hint">No careers page confirmed for these. Each link searches Google for one.</p>
+      <ul class="rows" id="notYet"></ul>
+      <h2>Search Google yourself</h2>
+      <p class="hint">Results from the past 24 hours, in a new tab. Not saved here.</p>
+      <ul class="rows" id="google"></ul>
+      <details>
+        <summary id="foundHead">Agencies spotted in job ads</summary>
+        <ul class="rows" id="found" style="margin-top:10px"></ul>
+      </details>
     </section>
   </main>
 
-  <footer>
-    Labels are automatic guesses: check the pay and who can apply before applying.
-    Jobs come from Remotive, We Work Remotely, Himalayas, Jobicy, Remote OK and agency careers pages,
-    and each listing links to where it was found. The list updates about every 3 hours.
-  </footer>
+  <footer>Labels are automatic guesses. Check the pay and who can apply in the ad before applying.</footer>
 </div>
 
 <script>
 (() => {
   "use strict";
   const RAW = "https://raw.githubusercontent.com/HEPHIZBAH/hephizbah.github.io/HEAD/landing-pages/personaljobsearch/data/";
-  const KEYWORDS = ["WordPress", "Elementor", "Divi", "PHP", "Laravel", "React", "Shopify", "Webflow", "WooCommerce", "SEO", "Maintenance", "Contract"];
-  const ORDER = { OPEN: 0, CHECK: 1, RESTRICTED: 2 };
-  const G = "https://www.google.com/search?q=";
-  const JOB_SEARCHES = [
-    ['"WordPress developer" remote contract', "WordPress contract roles"],
-    ['"WordPress developer" remote "worldwide" OR "anywhere"', "WordPress, open worldwide"],
-    ['(Elementor OR Divi) developer remote freelance', "Elementor or Divi freelance"],
-    ['"Shopify developer" Liquid remote', "Shopify and Liquid roles"],
-    ['"Webflow developer" remote agency', "Webflow at agencies"],
-    ['"PHP" "Laravel" developer remote Europe', "PHP and Laravel in Europe"],
-    ['site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com WordPress remote', "WordPress on company job boards"],
-    ['site:apply.workable.com "web developer" remote', "Web developer roles on Workable"],
-    ['"WordPress maintenance" OR "website support" developer remote', "Maintenance and support roles"],
-  ];
-  const AGENCY_SEARCHES = [
-    ['"digital marketing agency" careers "WordPress developer" UK', "UK marketing agencies hiring WordPress"],
-    ['"marketing agency" careers "web developer" remote US', "US marketing agencies hiring developers"],
-    ['"WordPress agency" "white label" partner', "White-label WordPress agencies"],
-    ['"Shopify agency" careers remote developer', "Shopify agencies hiring"],
-    ['"web design agency" London careers developer', "London web design agencies"],
-    ['"WordPress VIP" agency partner careers', "WordPress VIP partner agencies"],
+  const CHIPS = ["WordPress", "Shopify", "Hosting & DNS", "Part-time & contract"];
+  const LABELS = { OPEN: "Open to anywhere", CHECK: "Check location", RESTRICTED: "Named countries only" };
+  const BOARDS = {
+    "We Work Remotely": ["https://weworkremotely.com", "One of the biggest remote job boards. Employers pay to post."],
+    "Remote OK": ["https://remoteok.com", "Long-running remote job board. Employers pay to post."],
+    "Himalayas": ["https://himalayas.app", "Remote job board. Its date is when a listing was last updated, which is usually the posting date."],
+    "Jobicy": ["https://jobicy.com", "Smaller remote job board."],
+    "Remotive": ["https://remotive.com", "Curated remote job board. Checked every 6 hours, as it asks."],
+  };
+  const G = "https://www.google.com/search?tbs=qdr:d&q=";
+  const SEARCHES = [
+    ['"WordPress developer" remote', "WordPress developer, remote"],
+    ['"WordPress developer" remote contract OR freelance OR part-time', "WordPress contract or part-time"],
+    ['"Shopify developer" remote', "Shopify developer, remote"],
+    ['"marketing agency" careers "WordPress developer"', "Marketing agencies hiring WordPress developers"],
   ];
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safe = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "#");
-  const pad = (n) => String(n).padStart(3, "0");
+  const ext = (u, text, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${safe(u)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  const pad = (n) => String(n).padStart(2, "0");
   const store = {
-    get(k, d) { try { const v = localStorage.getItem("jf:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem("jf:" + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+    get(k, d) { try { const v = localStorage.getItem("jf2:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("jf2:" + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
   };
 
-  let jobs = [], agencies = { watchlist: [], found: [] }, meta = {};
-  const state = { tab: store.get("tab", "jobs"), kw: store.get("kw", ""), q: "", elig: "", sort: "new", hideViewed: store.get("hideViewed", false) };
-  let viewed = new Set(store.get("viewed", []));
+  let jobs = [], meta = {}, agencies = { watchlist: [], found: [] };
+  const state = { tab: "jobs", chip: store.get("chip", ""), anywhere: store.get("anywhere", false) };
+  const viewed = new Set(store.get("viewed", []));
   let saved = store.get("saved", {});
 
   function ago(iso) {
     if (!iso) return "";
-    const mins = Math.round((Date.now() - new Date(iso)) / 60000);
+    const mins = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
     if (mins < 60) return mins <= 1 ? "just now" : mins + " min ago";
     const h = Math.round(mins / 60);
-    if (h < 48) return h + (h === 1 ? " hour ago" : " hours ago");
-    return Math.round(h / 24) + " days ago";
+    return h < 48 ? h + (h === 1 ? " hour ago" : " hours ago") : Math.round(h / 24) + " days ago";
   }
-  const isNew = (j) => Date.now() - new Date(j.first_seen) < 864e5;
+  const maxAge = () => (meta.max_age_hours || 24) * 36e5;
+  const fresh = () => jobs.filter((j) => j.posted && Date.now() - new Date(j.posted) <= maxAge());
 
   async function fetchJson(base, name) {
     const r = await fetch(base + name + "?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     return r.json();
   }
-  // GitHub's raw copy is usually fresher than the published page; use whichever is newer.
+  // GitHub's raw copy is often a few minutes fresher than the published page; use whichever is newer.
   async function freshest(name, stampOf) {
     const got = await Promise.allSettled([fetchJson("data/", name), fetchJson(RAW, name)]);
     const ok = got.filter((g) => g.status === "fulfilled").map((g) => g.value);
@@ -256,12 +219,10 @@
       jobs = Array.isArray(j.jobs) ? j.jobs : [];
       meta = j.meta || {};
       agencies = a;
-      renderStatus();
-      renderAll();
+      render();
     } catch (e) {
       $("error").hidden = false;
-      $("pill").className = "pill bad";
-      $("pill").textContent = "Not loaded";
+      $("pill").className = "pill bad"; $("pill").textContent = "Not loaded";
       $("updated").textContent = jobs.length ? "Showing the list you already had." : "No data yet.";
     } finally {
       $("refresh").disabled = false;
@@ -269,115 +230,90 @@
   }
 
   function renderStatus() {
-    const t = meta.generated_at;
-    const pill = $("pill");
+    const t = meta.generated_at, pill = $("pill");
     if (!t) {
       pill.className = "pill late"; pill.textContent = "Waiting";
-      $("updated").textContent = "The first update hasn't run yet.";
+      $("updated").textContent = "The first check hasn't run yet.";
       return;
     }
     const hours = (Date.now() - new Date(t)) / 36e5;
     pill.className = "pill " + (hours < 6 ? "ok" : hours < 24 ? "late" : "bad");
-    pill.textContent = hours < 6 ? "Current" : hours < 24 ? "Delayed" : "Not updating";
-    const when = new Date(t).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-    const failed = (meta.sources || []).filter((s) => s.failed && !s.ok).map((s) => s.name);
-    $("updated").textContent = "Updated " + ago(t) + " (" + when + ")" + (failed.length ? ". Skipped: " + failed.join(", ") : "")
-      + (hours >= 24 ? ". Check the Actions tab on GitHub." : "");
-  }
-
-  function filtered() {
-    const q = state.q.trim().toLowerCase();
-    let list = jobs.filter((j) =>
-      (!state.kw || (j.tags || []).includes(state.kw)) &&
-      (!state.elig || j.label === state.elig) &&
-      (!state.hideViewed || !viewed.has(j.id)) &&
-      (!q || [j.title, j.company, j.summary, (j.tags || []).join(" ")].join(" ").toLowerCase().includes(q)));
-    if (state.sort === "score") list = list.slice().sort((a, b) => b.score - a.score || ORDER[a.label] - ORDER[b.label]);
-    else list = list.slice().sort((a, b) => String(b.first_seen).localeCompare(String(a.first_seen)) || ORDER[a.label] - ORDER[b.label]);
-    return list;
+    pill.textContent = hours < 6 ? "Up to date" : hours < 24 ? "Delayed" : "Not updating";
+    $("updated").textContent = "Checked " + ago(t) + ". Checks again every 3 hours." + (hours >= 24 ? " See the Actions tab on GitHub." : "");
   }
 
   function jobItem(j, n) {
     const isSaved = !!saved[j.id];
-    const bits = [j.company, j.type, j.location].filter(Boolean).map(esc).join(" · ");
-    const src = j.source_url ? `<a href="${safe(j.source_url)}" target="_blank" rel="noopener noreferrer">${esc(j.source)}</a>` : esc(j.source || "");
+    const where = [j.company, j.type !== "Not stated" ? j.type : "", j.location].filter(Boolean).map(esc).join(" · ");
+    const pay = j.pay === "PAY NOT LISTED" ? "Pay not listed" : j.pay;
     return `<li class="item${viewed.has(j.id) ? " viewed" : ""}">
       <span class="num">${pad(n)}</span>
       <div>
         <a class="title" href="${safe(j.url)}" target="_blank" rel="noopener noreferrer" data-id="${esc(j.id)}">${esc(j.title)}</a>
-        <div class="meta">${bits}</div>
-        <div class="badges">${isNew(j) ? '<span class="b new">NEW</span>' : ""}<span class="b ${esc(j.label)}">${esc(j.label)}</span><span class="b">${esc(j.pay)}</span><span class="b">Score ${esc(j.score)}</span></div>
-        ${j.summary ? `<p class="sum">${esc(j.summary)}</p>` : ""}
-        <div class="foot">via ${src} · found ${esc(ago(j.first_seen))}${(j.tags || []).length ? " · " + esc(j.tags.join(", ")) : ""}</div>
+        <div class="meta">${where}</div>
+        <div class="badges"><span class="b ${esc(j.label)}">${esc(LABELS[j.label] || j.label)}</span><span class="b">${esc(pay)}</span>
+          <span>Posted ${esc(ago(j.posted))} · via ${j.source_url ? ext(j.source_url, j.source) : esc(j.source)}</span></div>
       </div>
       <button class="save" type="button" data-save="${esc(j.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Remove from saved" : "Save"}: ${esc(j.title)}">${isSaved ? "★" : "☆"}</button>
     </li>`;
   }
 
-  function renderChips() {
-    const count = (k) => jobs.filter((j) => (j.tags || []).includes(k)).length;
-    $("chips").innerHTML = [["", "All", jobs.length], ...KEYWORDS.map((k) => [k, k, count(k)])]
-      .map(([v, label, n]) => `<button class="chip" type="button" data-kw="${esc(v)}" aria-pressed="${state.kw === v}">${esc(label)}<small>${n}</small></button>`).join("");
-  }
-
   function renderJobs() {
-    renderChips();
-    const list = filtered();
-    $("jobCount").textContent = jobs.length ? `Showing ${list.length} of ${jobs.length} jobs` + (state.kw ? ` for ${state.kw}` : "") : "";
+    const all = fresh();
+    const pool = state.anywhere ? all.filter((j) => j.label === "OPEN") : all;
+    const count = (k) => pool.filter((j) => (j.tags || []).includes(k)).length;
+    $("chips").innerHTML = [["", "All", pool.length], ...CHIPS.map((k) => [k, k, count(k)])]
+      .map(([v, label, n]) => `<button class="chip" type="button" data-chip="${esc(v)}" aria-pressed="${state.chip === v}">${esc(label)}<small>${n}</small></button>`).join("");
+    const list = pool.filter((j) => !state.chip || (j.tags || []).includes(state.chip))
+      .sort((a, b) => String(b.posted).localeCompare(String(a.posted)));
+    const hours = meta.max_age_hours || 24;
+    $("headline").innerHTML = meta.generated_at
+      ? `<b>${all.length}</b> ${all.length === 1 ? "job" : "jobs"} posted in the last ${hours} hours`
+      : "";
     $("jobList").innerHTML = list.length ? list.map((j, i) => jobItem(j, i + 1)).join("")
-      : `<li class="empty">${jobs.length ? "No jobs match these filters. Try another keyword or clear the filters."
-        : "No jobs yet. The list fills in after the first update runs (about every 3 hours)."}</li>`;
-  }
-
-  function renderAgencies() {
-    const q = $("aq").value.trim().toLowerCase();
-    const hit = (a) => !q || Object.values(a).join(" ").toLowerCase().includes(q);
-    const search = (s) => G + encodeURIComponent(s);
-    const watch = (agencies.watchlist || []).filter(hit);
-    $("watchList").innerHTML = watch.length ? watch.map((a, i) => {
-      const site = a.website ? `<a href="${safe(a.website)}" target="_blank" rel="noopener noreferrer">Website</a>`
-        : `<a href="${search('"' + a.name + '" ' + (a.category || "agency"))}" target="_blank" rel="noopener noreferrer">Find website</a>`;
-      const jobsLink = a.careers ? `<a href="${safe(a.careers)}" target="_blank" rel="noopener noreferrer">Careers page</a>`
-        : `<a href="${search('"' + a.name + '" careers')}" target="_blank" rel="noopener noreferrer">Search for careers page</a>`;
-      return `<li class="item"><span class="num">${pad(i + 1)}</span><div>
-        <span class="title">${esc(a.name)}</span>
-        <div class="meta">${[a.category, a.country].filter(Boolean).map(esc).join(" · ")}</div>
-        <div class="foot">${site} · ${jobsLink}</div></div><span></span></li>`;
-    }).join("") : `<li class="empty">No agencies match.</li>`;
-    const found = (agencies.found || []).filter(hit);
-    $("foundList").innerHTML = found.length ? found.map((a, i) => `<li class="item"><span class="num">${pad(i + 1)}</span><div>
-        <span class="title">${esc(a.name)}</span>
-        <div class="meta">Spotted ${esc(ago(a.first_seen))} in: <a href="${safe(a.job_url)}" target="_blank" rel="noopener noreferrer">${esc(a.job_title)}</a></div>
-        <div class="foot"><a href="${search('"' + a.name + '" agency')}" target="_blank" rel="noopener noreferrer">Find their website</a></div></div><span></span></li>`).join("")
-      : `<li class="empty">${q ? "No agencies match." : "None yet. Agencies appear here as the finder reads job ads."}</li>`;
-  }
-
-  function renderGoogle() {
-    const row = ([q, label], i, week) => `<li class="item"><span class="num">${pad(i + 1)}</span><div>
-      <a class="title" href="${G + encodeURIComponent(q) + (week ? "&tbs=qdr:w" : "")}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>
-      <div class="meta">${esc(q)}</div></div><span></span></li>`;
-    $("gJobs").innerHTML = JOB_SEARCHES.map((s, i) => row(s, i, true)).join("");
-    $("gAgencies").innerHTML = AGENCY_SEARCHES.map((s, i) => row(s, i, false)).join("");
+      : `<li class="empty">${!meta.generated_at ? "The list fills in after the first check." :
+        all.length ? "Nothing here with these filters. Try All." :
+        `No matching jobs posted in the last ${hours} hours. New ones are checked every 3 hours.`}</li>`;
   }
 
   function renderSaved() {
     const list = Object.values(saved).sort((a, b) => String(b.saved_at).localeCompare(String(a.saved_at)));
-    $("savedN").textContent = list.length ? "(" + list.length + ")" : "";
+    $("tab-saved").textContent = "Saved" + (list.length ? " (" + list.length + ")" : "");
     $("savedList").innerHTML = list.length ? list.map((j, i) => jobItem(j, i + 1)).join("")
       : `<li class="empty">Nothing saved yet. Tap ☆ on a job to keep it here.</li>`;
   }
 
-  function renderAll() {
-    $("sNew").textContent = jobs.filter(isNew).length;
-    $("sJobs").textContent = jobs.length;
-    $("sOpen").textContent = jobs.filter((j) => j.label === "OPEN").length;
-    $("sAgencies").textContent = (agencies.watchlist || []).length + (agencies.found || []).length;
-    renderJobs(); renderAgencies(); renderSaved();
+  function renderSources() {
+    const src = meta.sources || [];
+    const by = Object.fromEntries(src.map((s) => [s.name, s]));
+    const status = (s) => !s ? `<span class="stat">Not checked yet</span>`
+      : !s.ok ? `<span class="stat"><span class="bad-dot">✕</span> Couldn't reach it last time</span>`
+      : `<span class="stat"><span class="ok-dot">✓</span> ${Number(s.listings).toLocaleString()} listings checked · ${s.on_page || 0} on your list</span>`;
+    const boards = Object.keys(BOARDS);
+    $("boardsHead").textContent = `Job boards (${boards.length})`;
+    $("boards").innerHTML = boards.map((n) => `<li><span class="name">${ext(BOARDS[n][0], n)}</span>${status(by[n])}<span class="note">${esc(BOARDS[n][1])}</span></li>`).join("");
+
+    const watch = agencies.watchlist || [];
+    const checked = watch.filter((a) => a.careers);
+    const notYet = watch.filter((a) => !a.careers);
+    const marketing = checked.filter((a) => /marketing/i.test(a.category || "")).length;
+    $("careersHead").textContent = `Agency careers pages (${checked.length})`;
+    $("careers").innerHTML = checked.map((a) => `<li><span class="name">${ext(a.careers, a.name)}</span>${status(by[a.name])}<span class="note">${esc([a.category, a.country].filter(Boolean).join(" · "))}</span></li>`).join("");
+    $("notYetHead").textContent = `Agencies not checked yet (${notYet.length})`;
+    $("notYet").innerHTML = notYet.map((a) => `<li><span class="name">${esc(a.name)}</span><span class="stat">${ext(G.replace("tbs=qdr:d&", "") + encodeURIComponent('"' + a.name + '" careers'), "Find careers page")}</span><span class="note">${esc([a.category, a.country].filter(Boolean).join(" · "))}</span></li>`).join("");
+    $("srcIntro").textContent = `The finder checks ${boards.length} job boards and ${checked.length} agency careers pages (${marketing} of them marketing agencies) about every 3 hours. A job shows only if it was posted in the last ${meta.max_age_hours || 24} hours.`;
+
+    $("google").innerHTML = SEARCHES.map(([q, label]) => `<li><span class="name">${ext(G + encodeURIComponent(q), label)}</span></li>`).join("");
+    const found = agencies.found || [];
+    $("foundHead").textContent = `Agencies spotted in job ads (${found.length})`;
+    $("found").innerHTML = found.length ? found.map((a) => `<li><span class="name">${esc(a.name)}</span><span class="stat">${ext(a.job_url, a.job_title)}</span></li>`).join("")
+      : `<li><span class="note">None yet.</span></li>`;
   }
 
+  function render() { renderStatus(); renderJobs(); renderSaved(); renderSources(); }
+
   function showTab(tab) {
-    if (!["jobs", "agencies", "google", "saved"].includes(tab)) tab = "jobs";
-    state.tab = tab; store.set("tab", tab);
+    state.tab = tab;
     document.querySelectorAll(".tab").forEach((b) => {
       const on = b.dataset.tab === tab;
       b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
@@ -385,7 +321,6 @@
     });
   }
 
-  // Events
   document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) showTab(b.dataset.tab); });
   document.querySelector(".tabs").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -395,18 +330,9 @@
   });
   $("chips").addEventListener("click", (e) => {
     const b = e.target.closest(".chip"); if (!b) return;
-    state.kw = b.dataset.kw; store.set("kw", state.kw); renderJobs();
+    state.chip = b.dataset.chip; store.set("chip", state.chip); renderJobs();
   });
-  $("q").addEventListener("input", (e) => { state.q = e.target.value; renderJobs(); });
-  $("elig").addEventListener("change", (e) => { state.elig = e.target.value; renderJobs(); });
-  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; renderJobs(); });
-  $("hideViewed").addEventListener("change", (e) => { state.hideViewed = e.target.checked; store.set("hideViewed", state.hideViewed); renderJobs(); });
-  $("clear").addEventListener("click", () => {
-    Object.assign(state, { kw: "", q: "", elig: "", sort: "new", hideViewed: false });
-    $("q").value = ""; $("elig").value = ""; $("sort").value = "new"; $("hideViewed").checked = false;
-    store.set("kw", ""); store.set("hideViewed", false); renderJobs();
-  });
-  $("aq").addEventListener("input", renderAgencies);
+  $("anywhere").addEventListener("change", (e) => { state.anywhere = e.target.checked; store.set("anywhere", state.anywhere); renderJobs(); });
   $("refresh").addEventListener("click", load);
   $("retry").addEventListener("click", load);
   document.addEventListener("click", (e) => {
@@ -424,10 +350,10 @@
     }
   });
 
-  $("hideViewed").checked = state.hideViewed;
-  renderGoogle();
-  showTab(state.tab);
-  renderAll();
+  if (!CHIPS.includes(state.chip)) state.chip = "";
+  $("anywhere").checked = state.anywhere;
+  showTab("jobs");
+  render();
   load();
 })();
 </script>

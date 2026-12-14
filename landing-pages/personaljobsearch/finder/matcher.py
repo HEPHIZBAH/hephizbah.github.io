@@ -10,15 +10,6 @@ def any_of(text, terms):
     return any(has(text, t) for t in terms)
 
 
-def score(job, cfg):
-    title = job["title"].lower()
-    text = title + " " + job["text"].lower()
-    total = 5 if any_of(title, cfg["titles"]) else 0
-    for pts, words in cfg["points"].items():
-        total += sum(int(pts) for w in words if has(text, w))
-    return total
-
-
 def is_remote(job):
     head = (job["title"] + " " + job["location"]).lower()
     body = job["text"].lower()
@@ -69,27 +60,32 @@ def eligibility(job):
 
 
 def title_ok(title, cfg):
+    """WordPress, Shopify or plain web developer titles only."""
     t = title.lower()
-    return (any(w in t for w in cfg["title_must_contain"]) and not any_of(t, cfg.get("title_exclude", []))
-            and not re.search(r"\bintern(ship)?\b", t))
+    if any_of(t, cfg["title_exclude"]):
+        return False
+    if any_of(t, cfg["core_titles"]):
+        return True
+    return any_of(t, cfg["general_titles"]) and not any_of(t, cfg["general_exclude"])
 
 
 def evaluate(job, cfg):
     """The job ready for the dashboard, or None to skip it."""
     if not title_ok(job["title"], cfg):
         return None
+    every = " ".join((job["title"], job["text"], job.get("type") or "")).lower()
+    if not any_of(every, cfg["must_mention"]):
+        return None
     if not is_remote(job) or wrong_place(job):
         return None
     cur = currency(job)
-    pts = score(job, cfg)
-    if cur == "OTHER" or pts < cfg["min_score"]:
+    if cur == "OTHER":
         return None
-    every = " ".join((job["title"], job["text"], job.get("type") or "")).lower()
     return {
         "title": job["title"], "company": job["company"], "url": job["url"],
         "location": job["location"] or "Remote", "type": job.get("type") or "Not stated",
         "pay": job.get("pay") or (f"{cur} (see listing)" if cur else "PAY NOT LISTED"),
-        "label": eligibility(job), "score": pts,
+        "label": eligibility(job),
         "tags": [k for k, words in cfg["keywords"].items() if any_of(every, words)],
         "summary": job["text"] if len(job["text"]) <= 240 else job["text"][:240].rsplit(" ", 1)[0] + "…",
         "source": job.get("source") or job["company"], "source_url": job.get("source_url") or "",

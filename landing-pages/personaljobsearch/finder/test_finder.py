@@ -12,58 +12,100 @@ import matcher
 import sources
 
 CFG = yaml.safe_load((Path(__file__).parent / "config.yaml").read_text(encoding="utf-8"))
+NOW = collect.now()
 
 
-def raw(title="WordPress Developer", loc="Worldwide", text="WordPress PHP remote", pay="", url="https://x.test/1",
-        company="Acme", type=""):
-    return sources.job(title, company, url, loc, text, False, pay, type, "Test", "https://x.test")
+def ago(hours):
+    return (NOW - timedelta(hours=hours)).strftime(collect.FMT)
+
+
+def raw(title="WordPress Developer", loc="Worldwide", text="WordPress and cPanel, remote", pay="",
+        url="https://x.test/1", company="Acme", type="", posted=None, source="Test"):
+    return sources.job(title, company, url, loc, text, False, pay, type, source, "https://x.test",
+                       ago(2) if posted is None else posted)
+
+
+class Titles(unittest.TestCase):
+    def check(self, **kw):
+        return matcher.evaluate(raw(**kw), CFG)
+
+    def test_wanted_titles(self):
+        for title in ["WordPress Developer", "Senior WordPress Engineer", "Shopify Developer", "Web Developer",
+                      "Senior Website Developer", "Full Stack WordPress Developer"]:
+            self.assertIsNotNone(self.check(title=title), title)
+
+    def test_unwanted_titles(self):
+        for title in ["React Developer", "WordPress / React Developer", "Full Stack Web Developer",
+                      "Front-End Web Developer", "Laravel Developer", "Senior .NET Developer", "Java Developer",
+                      "Junior WordPress Developer", "Marketing Manager", "Software Engineer"]:
+            self.assertIsNone(self.check(title=title), title)
+
+    def test_plain_web_developer_needs_wordpress_or_shopify(self):
+        self.assertIsNone(self.check(title="Web Developer", text="Remote, building internal tools"))
+        self.assertIsNotNone(self.check(title="Web Developer", text="Remote. We build sites on WordPress"))
 
 
 class Rules(unittest.TestCase):
     def check(self, **kw):
         return matcher.evaluate(raw(**kw), CFG)
 
-    def test_worldwide_is_open(self):
+    def test_labels(self):
         self.assertEqual(self.check()["label"], "OPEN")
-
-    def test_us_only_is_restricted(self):
         self.assertEqual(self.check(loc="US only")["label"], "RESTRICTED")
-
-    def test_unclear_is_check(self):
         self.assertEqual(self.check(loc="")["label"], "CHECK")
 
     def test_nigeria_and_other_regions_skipped(self):
         self.assertIsNone(self.check(loc="Lagos, Nigeria"))
         self.assertIsNone(self.check(loc="India"))
 
-    def test_other_currencies_skipped(self):
+    def test_currencies(self):
         self.assertIsNone(self.check(pay="₦500,000"))
         self.assertIsNone(self.check(pay="AUD 90,000"))
         self.assertEqual(self.check(pay="USD 60,000")["pay"], "USD 60,000")
-
-    def test_no_pay_is_labelled(self):
         self.assertEqual(self.check()["pay"], "PAY NOT LISTED")
 
-    def test_hybrid_and_unrelated_skipped(self):
-        self.assertIsNone(self.check(text="WordPress PHP. This is a hybrid role, some remote days"))
-        self.assertIsNone(self.check(title="Marketing Manager"))
-
-    def test_skill_counts_once(self):
-        once = self.check(text="WordPress remote")["score"]
-        many = self.check(text="WordPress WordPress WordPress remote")["score"]
-        self.assertEqual(once, many)
-
-    def test_other_stacks_skipped(self):
-        self.assertIsNone(self.check(title="Senior .NET Developer", text="React JavaScript remote"))
-        self.assertIsNone(self.check(title="Java Developer"))
-        self.assertIsNotNone(self.check(title="JavaScript Developer"))
+    def test_hybrid_skipped(self):
+        self.assertIsNone(self.check(text="WordPress. This is a hybrid role, some remote days"))
 
     def test_keyword_buttons(self):
-        tags = self.check(text="Elementor and WooCommerce, remote", type="Contract")["tags"]
-        self.assertEqual(tags, ["WordPress", "Elementor", "WooCommerce", "Contract"])
+        tags = self.check(text="WooCommerce sites, DNS and hosting, remote", type="Part-time")["tags"]
+        self.assertEqual(tags, ["WordPress", "Hosting & DNS", "Part-time & contract"])
 
 
-class Updates(unittest.TestCase):
+class Dates(unittest.TestCase):
+    def test_date_formats(self):
+        self.assertEqual(sources.when("Mon, 14 Dec 2026 10:00:00 +0000"), "2026-12-14T10:00:00Z")
+        self.assertEqual(sources.when("2026-12-14T11:00:00+01:00"), "2026-12-14T10:00:00Z")
+        self.assertEqual(sources.when("2026-12-14 10:00:00"), "2026-12-14T10:00:00Z")
+        self.assertEqual(sources.when(1797242400), "2026-12-14T10:00:00Z")
+        self.assertEqual(sources.when(1797242400000), "2026-12-14T10:00:00Z")
+        self.assertEqual(sources.when("not a date"), "")
+
+    def test_only_last_24_hours(self):
+        jobs = collect.merge([], [raw(url="https://x.test/new", posted=ago(5)),
+                                  raw(url="https://x.test/old", title="Shopify Developer", posted=ago(30)),
+                                  raw(url="https://x.test/undated", title="Web Developer", posted="")], CFG, NOW)
+        self.assertEqual([j["url"] for j in jobs], ["https://x.test/new"])
+
+    def test_keeps_earliest_date_and_no_repeats(self):
+        first = collect.merge([], [raw(posted=ago(5))], CFG, NOW)
+        again = collect.merge(first, [raw(posted=ago(1)), raw(url="https://other.test/9", posted=ago(1))], CFG, NOW)
+        self.assertEqual(len(again), 1)
+        self.assertEqual(again[0]["posted"], ago(5))
+
+    def test_careers_pages_without_dates(self):
+        meta = {}
+        old = [raw(url="https://a.test/1", posted="", source="Agency")]
+        collect.date_undated(old, meta, NOW)
+        self.assertEqual(old[0]["posted"], "")  # first check: treated as old
+        later = NOW + timedelta(hours=3)
+        again = [raw(url="https://a.test/1", posted="", source="Agency"),
+                 raw(url="https://a.test/2", posted="", source="Agency")]
+        collect.date_undated(again, meta, later)
+        self.assertEqual([r["posted"] for r in again], ["", later.strftime(collect.FMT)])
+
+
+class Runs(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         self.patch = mock.patch.object(collect, "DATA", Path(self.dir.name))
@@ -73,36 +115,21 @@ class Updates(unittest.TestCase):
         self.patch.stop()
         self.dir.cleanup()
 
-    def test_no_repeats_and_dates_kept(self):
-        t = collect.now()
-        jobs = [raw(url="https://x.test/1?utm_source=a"), raw(url="https://x.test/1")]
-        first, added = collect.merge([], jobs, CFG, t)
-        self.assertEqual((len(first), added), (1, 1))
-        later = t + timedelta(hours=3)
-        second, added = collect.merge(first, [raw(url="https://other.test/9")], CFG, later)
-        self.assertEqual((len(second), added), (1, 0))  # same company and title from another site
-        self.assertEqual(second[0]["first_seen"], first[0]["first_seen"])
-
-    def test_old_and_vanished_jobs_dropped(self):
-        t = collect.now()
-        first, _ = collect.merge([], [raw()], CFG, t)
-        kept, _ = collect.merge(first, [], CFG, t + timedelta(days=2))
-        gone, _ = collect.merge(first, [], CFG, t + timedelta(days=4))
-        self.assertEqual((len(kept), len(gone)), (1, 0))
-
     def test_failed_sources_keep_old_data(self):
         with mock.patch.object(collect, "collect", return_value=([], [])):
             with self.assertRaises(SystemExit):
                 collect.run()
         self.assertFalse((Path(self.dir.name) / "jobs.json").exists())
 
-    def test_full_run_writes_files(self):
-        found = [raw(url=f"https://x.test/{i}", title=f"Shopify Developer {i}",
-                     company="Bright Digital Agency" if i == 0 else "Acme") for i in range(5)]
-        with mock.patch.object(collect, "collect", return_value=(found, [{"name": "Test", "ok": 1, "failed": 0}])):
+    def test_full_run(self):
+        found = [raw(url=f"https://x.test/{i}", title=f"Shopify Developer {i}", source="Himalayas",
+                     company="Bright Digital Agency" if i == 0 else "Acme") for i in range(3)]
+        report = [{"name": "Himalayas", "kind": "board", "ok": 1, "failed": 0, "listings": 3}]
+        with mock.patch.object(collect, "collect", return_value=(found, report)):
             collect.run()
         data = collect.read("jobs.json", {})
-        self.assertEqual(len(data["jobs"]), 5)
+        self.assertEqual(len(data["jobs"]), 3)
+        self.assertEqual(data["meta"]["sources"][0]["on_page"], 3)
         self.assertEqual(collect.read("agencies.json", {})["found"][0]["name"], "Bright Digital Agency")
 
 
@@ -117,24 +144,25 @@ class Feeds(unittest.TestCase):
     def test_himalayas(self):
         with self.fake({"jobs": [{"title": "Web Developer", "companyName": "A", "applicationLink": "https://h.test/1",
                                   "locationRestrictions": [], "minSalary": 50000, "maxSalary": 70000,
-                                  "currency": "USD", "pubDate": 1765000000}]}):
+                                  "currency": "USD", "pubDate": 1797242400}]}):
             j = sources.himalayas("wordpress")[0]
-        self.assertEqual((j["location"], j["pay"]), ("Worldwide", "USD 50,000–70,000"))
+        self.assertEqual((j["location"], j["pay"], j["posted"]), ("Worldwide", "USD 50,000–70,000", "2026-12-14T10:00:00Z"))
 
     def test_remote_ok_skips_notice(self):
         with self.fake([{"legal": "notice"}, {"position": "WordPress Developer", "company": "B",
-                                              "url": "https://r.test/1", "tags": ["php"]}]):
-            self.assertEqual(len(sources.remote_ok()), 1)
+                                              "url": "https://r.test/1", "date": "2026-12-14T10:00:00+00:00"}]):
+            self.assertEqual(sources.remote_ok()[0]["posted"], "2026-12-14T10:00:00Z")
 
     def test_jobicy(self):
         with self.fake({"jobs": [{"jobTitle": "Shopify Developer", "companyName": "C", "url": "https://j.test/1",
-                                  "jobGeo": "USA", "jobType": ["Full-Time"]}]}):
+                                  "jobGeo": "USA", "jobType": ["Full-Time"], "pubDate": "2026-12-14 10:00:00"}]}):
             self.assertEqual(sources.jobicy("shopify")[0]["type"], "Full-Time")
 
     def test_wwr(self):
-        rss = b"<rss><channel><item><title>Acme: Web Developer</title><link>https://w.test/1</link></item></channel></rss>"
+        rss = (b"<rss><channel><item><title>Acme: Web Developer</title><link>https://w.test/1</link>"
+               b"<pubDate>Mon, 14 Dec 2026 10:00:00 +0000</pubDate></item></channel></rss>")
         with self.fake(content=rss):
-            self.assertEqual(sources.wwr("feed")[0]["company"], "Acme")
+            self.assertEqual(sources.wwr("feed")[0]["posted"], "2026-12-14T10:00:00Z")
 
 
 if __name__ == "__main__":

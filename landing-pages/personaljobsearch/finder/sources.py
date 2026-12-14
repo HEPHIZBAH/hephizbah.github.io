@@ -1,4 +1,5 @@
 """One function per job source. Each returns a list of raw job dicts."""
+import email.utils
 import html
 import re
 import time
@@ -31,12 +32,23 @@ def clean(s):
 
 
 def when(value):
-    """Turns a unix time or date string into YYYY-MM-DD, or ''."""
+    """Any date format the feeds use, as a UTC timestamp, or '' if unknown."""
+    if value in (None, ""):
+        return ""
     try:
-        if isinstance(value, (int, float)):
-            return datetime.fromtimestamp(value, timezone.utc).strftime("%Y-%m-%d")
-        return str(value)[:10] if re.match(r"\d{4}-\d\d-\d\d", str(value)) else ""
-    except (ValueError, OSError, OverflowError):
+        if isinstance(value, (int, float)) or str(value).isdigit():
+            v = float(value)
+            d = datetime.fromtimestamp(v / 1000 if v > 1e12 else v, timezone.utc)
+        else:
+            s = str(value).strip()
+            try:
+                d = datetime.fromisoformat(s.replace("Z", "+00:00").replace(" ", "T", 1))
+            except ValueError:
+                d = email.utils.parsedate_to_datetime(s)
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=timezone.utc)
+        return d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (ValueError, TypeError, OverflowError, OSError):
         return ""
 
 
@@ -70,7 +82,7 @@ def wwr(feed):
         company, _, title = item.findtext("title", "").partition(": ")
         out.append(job(title or company, company, item.findtext("link"), item.findtext("region"),
                        item.findtext("description"), True, type=item.findtext("type"), source="We Work Remotely",
-                       source_url="https://weworkremotely.com"))
+                       source_url="https://weworkremotely.com", posted=when(item.findtext("pubDate"))))
     return out
 
 
@@ -113,7 +125,7 @@ def remote_ok():
 def greenhouse(name, company, careers):
     data = get(f"https://boards-api.greenhouse.io/v1/boards/{name}/jobs", content="true").json()
     return [job(j["title"], company, j["absolute_url"], (j.get("location") or {}).get("name"), j.get("content"),
-                source=company, source_url=careers, posted=when(j.get("updated_at"))) for j in data["jobs"]]
+                source=company, source_url=careers, posted=when(j.get("first_published"))) for j in data["jobs"]]
 
 
 def lever(name, company, careers):
@@ -122,14 +134,15 @@ def lever(name, company, careers):
         cat, sal = j.get("categories") or {}, j.get("salaryRange") or {}
         out.append(job(j["text"], company, j["hostedUrl"], cat.get("location"), j.get("descriptionPlain"),
                        j.get("workplaceType") == "remote", money(sal.get("currency"), sal.get("min"), sal.get("max")),
-                       cat.get("commitment"), company, careers))
+                       cat.get("commitment"), company, careers, when(j.get("createdAt"))))
     return out
 
 
 def ashby(name, company, careers):
     data = get(f"https://api.ashbyhq.com/posting-api/job-board/{name}").json()
     return [job(j["title"], company, j["jobUrl"], j.get("location"), j.get("descriptionPlain"),
-                bool(j.get("isRemote")), type=j.get("employmentType"), source=company, source_url=careers)
+                bool(j.get("isRemote")), type=j.get("employmentType"), source=company, source_url=careers,
+                posted=when(j.get("publishedAt")))
             for j in data["jobs"]]
 
 
@@ -137,7 +150,8 @@ def workable(name, company, careers):
     data = get(f"https://apply.workable.com/api/v1/widget/accounts/{name}", details="true").json()
     return [job(j["title"], company, j.get("url") or j.get("shortlink"),
                 ", ".join(x for x in (j.get("city"), j.get("country")) if x), j.get("description"),
-                bool(j.get("telecommuting")), type=j.get("employment_type"), source=company, source_url=careers)
+                bool(j.get("telecommuting")), type=j.get("employment_type"), source=company, source_url=careers,
+                posted=when(j.get("created_at") or j.get("published_on")))
             for j in data["jobs"]]
 
 

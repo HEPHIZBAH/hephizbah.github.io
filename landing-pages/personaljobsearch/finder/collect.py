@@ -67,10 +67,14 @@ def tasks(cfg, agencies, meta, t):
     return out
 
 
+BOARDS = {"We Work Remotely", "Himalayas", "Jobicy", "Remote OK", "Remotive"}
+
+
 def collect(cfg, agencies, meta, t):
     found, report = [], {}
     for name, task in tasks(cfg, agencies, meta, t):
-        entry = report.setdefault(name, {"name": name, "ok": 0, "failed": 0, "listings": 0})
+        entry = report.setdefault(name, {"name": name, "kind": "board" if name in BOARDS else "careers",
+                                         "ok": 0, "failed": 0, "listings": 0, "checked_at": t.strftime(FMT)})
         try:
             got = task()
             found += got
@@ -84,12 +88,33 @@ def collect(cfg, agencies, meta, t):
     return found, list(report.values())
 
 
+def date_undated(found, meta, t):
+    """Careers pages give no dates. A listing that appears on a page we already
+    know counts as posted now; everything on a page's first check counts as old."""
+    known = meta.setdefault("undated_seen", {})
+    first_time = {r["source"] for r in found if not r["posted"] and r["source"] not in known}
+    for r in found:
+        if r["posted"]:
+            continue
+        ids = known.setdefault(r["source"], [])
+        rid = make_id(r["url"]) if r["url"] else ""
+        if rid and rid not in ids:
+            ids.append(rid)
+            if r["source"] not in first_time:
+                r["posted"] = t.strftime(FMT)
+    for name in known:
+        known[name] = known[name][-1000:]
+
+
 def merge(old_jobs, found, cfg, t):
-    """Keeps first-seen dates, adds new matches, and drops old or vanished jobs."""
+    """Adds new matches, keeps the earliest posting date, and drops anything
+    posted more than max_age_hours ago."""
     stamp = t.strftime(FMT)
+    for j in old_jobs:  # older versions saved dates in another format
+        if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", j.get("posted") or ""):
+            j["posted"] = ""
     jobs = {j["id"]: j for j in old_jobs}
     by_name = {f"{j['company']}|{j['title']}".lower(): j["id"] for j in old_jobs}
-    added = 0
     for raw in found:
         j = matcher.evaluate(raw, cfg)
         if not j or not j["url"].startswith("http"):
@@ -98,23 +123,17 @@ def merge(old_jobs, found, cfg, t):
         name = f"{j['company']}|{j['title']}".lower()
         jid = jid if jid in jobs else by_name.get(name, jid)
         if jid in jobs:
-            first = jobs[jid]["first_seen"]
-            jobs[jid].update(j, first_seen=first, last_seen=stamp)
+            old = jobs[jid]
+            j["posted"] = min(x for x in (j["posted"], old.get("posted")) if x) if (j["posted"] or old.get("posted")) else ""
+            old.update(j, last_seen=stamp)
         else:
             jobs[jid] = dict(j, id=jid, first_seen=stamp, last_seen=stamp)
             by_name[name] = jid
-            added += 1
-    keep = []
-    for j in jobs.values():
-        if not matcher.title_ok(j["title"], cfg):
-            continue  # settings changed since it was found
-        if t - parse(j["first_seen"]) > timedelta(days=cfg["keep_days"]):
-            continue
-        if t - parse(j["last_seen"]) > timedelta(days=3):
-            continue  # no longer listed by its source
-        keep.append(j)
-    keep.sort(key=lambda j: (j["first_seen"], j["score"]), reverse=True)
-    return keep[: cfg["max_jobs"]], added
+    limit = timedelta(hours=cfg["max_age_hours"])
+    keep = [j for j in jobs.values()
+            if j.get("posted") and t - parse(j["posted"]) <= limit and matcher.title_ok(j["title"], cfg)]
+    keep.sort(key=lambda j: j["posted"], reverse=True)
+    return keep
 
 
 def agency_data(agencies, jobs, old, t):
@@ -145,15 +164,29 @@ def run():
         # keep the last good data; the failed run shows up in GitHub Actions
         sys.exit("No listings from any source. Kept the previous data.")
 
-    jobs, added = merge(old.get("jobs", []), found, cfg, t)
-    day_ago = t - timedelta(hours=24)
+    date_undated(found, meta, t)
+    jobs = merge(old.get("jobs", []), found, cfg, t)
+
+    # sources skipped this time (Remotive is checked every 6 hours) keep their last report
+    names = {a["name"] for a in agencies} | BOARDS
+    earlier = {s["name"]: s for s in meta.get("sources", []) if s["name"] in names}
+    earlier.update({s["name"]: s for s in report})
+    on_page = {}
+    for j in jobs:
+        on_page[j["source"]] = on_page.get(j["source"], 0) + 1
+    for s in earlier.values():
+        s["on_page"] = on_page.get(s["name"], 0)
+        s.setdefault("kind", "board" if s["name"] in BOARDS else "careers")
+
     meta.update(generated_at=t.strftime(FMT), listings_checked=len(found), matches=len(jobs),
-                new_today=sum(parse(j["first_seen"]) >= day_ago for j in jobs), sources=report)
+                max_age_hours=cfg["max_age_hours"], sources=list(earlier.values()))
+    for gone in ("new_today",):
+        meta.pop(gone, None)
     write("jobs.json", {"meta": meta, "jobs": jobs})
     write("agencies.json", agency_data(agencies, jobs, read("agencies.json", {}), t))
-    failed = [s["name"] for s in report if s["failed"]]
-    print(f"Checked {len(found)} listings: {len(jobs)} matches, {added} new."
-          + (f" Skipped: {', '.join(failed)}." if failed else ""))
+    failed = [s["name"] for s in report if s["failed"] and not s["ok"]]
+    print(f"Checked {len(found)} listings: {len(jobs)} posted in the last {cfg['max_age_hours']} hours."
+          + (f" Failed: {', '.join(failed)}." if failed else ""))
 
 
 if __name__ == "__main__":

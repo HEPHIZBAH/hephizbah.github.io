@@ -1,49 +1,33 @@
 # Settings for the job finder. Edit, commit, and the next update uses them.
 
-min_score: 6          # lower it to see more jobs, raise it to see fewer
-keep_days: 30         # forget a job this many days after it was first found
-max_jobs: 400
+max_age_hours: 24     # only show jobs posted within this many hours (try 48 or 72 for more)
 
-# A job gets +5 if its title contains one of these
-titles: [wordpress developer, web developer, website developer, shopify developer, webflow developer,
-         php developer, laravel developer, full-stack developer, full stack developer, fullstack developer,
-         react developer, front-end developer, frontend developer, wordpress engineer, web engineer,
-         elementor developer, divi developer, wordpress support, wordpress maintenance, migration developer]
+# A job title must contain one of these...
+core_titles: [wordpress, woocommerce, shopify]
+# ...or one of these, as long as the ad also mentions a word from must_mention
+general_titles: [web developer, website developer, webmaster, wordpress engineer]
+must_mention: [wordpress, woocommerce, shopify, elementor, divi, cpanel]
 
-# Jobs whose title has none of these words are skipped
-title_must_contain: [developer, engineer, webmaster, wordpress, shopify, webflow, programmer]
+# Skip a general title that also has any of these (too broad)
+general_exclude: [full stack, full-stack, fullstack, front-end, frontend, front end, back-end, backend, back end, software]
 
-# Jobs whose title has any of these are skipped (other tech stacks)
-title_exclude: [.net, "c#", java, ruby, golang, rust, ios, android, devops, qa, salesforce, sap, embedded,
-                machine learning, data engineer, data scientist, sre, blockchain, solidity, unity, game,
-                security engineer, network engineer]
+# Always skip titles with any of these
+title_exclude: [react, angular, vue, next.js, nextjs, node, node.js, laravel, python, .net, "c#", java, ruby, golang,
+                ios, android, flutter, mobile, devops, qa, data, machine learning, ai, blockchain, salesforce,
+                junior, intern, internship]
 
-# Points per skill. Each skill counts once per job.
-points:
-  3: [wordpress, shopify, liquid, webflow]
-  2: [php, laravel, javascript, react, node]
-  1: [seo, speed, migration, woocommerce, elementor, divi, ga4, google tag manager]
-
-# The keyword buttons on the dashboard, and the words that switch each one on
+# The buttons on the dashboard, and the words in a job that switch each one on
 keywords:
-  WordPress: [wordpress]
-  Elementor: [elementor]
-  Divi: [divi]
-  PHP: [php]
-  Laravel: [laravel]
-  React: [react, reactjs, react.js]
+  WordPress: [wordpress, woocommerce, elementor, divi]
   Shopify: [shopify, liquid]
-  Webflow: [webflow]
-  WooCommerce: [woocommerce]
-  SEO: [seo]
-  Maintenance: [maintenance, website support, site support]
-  Contract: [contract, contractor, freelance, freelancer, part-time, part time]
+  Hosting & DNS: [cpanel, whm, plesk, hosting, dns, domains, server management]
+  Part-time & contract: [contract, contractor, freelance, freelancer, part-time, part time]
 
 sources:
   remotive: true
   remote_ok: true
-  himalayas_queries: [wordpress, shopify, webflow, web developer, php developer]
-  jobicy_tags: "wordpress,shopify,webflow,php,web developer"
+  himalayas_queries: [wordpress, shopify, web developer]
+  jobicy_tags: "wordpress,shopify,web developer"
   wwr_feeds:
     - https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss
     - https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss
