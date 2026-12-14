@@ -138,5 +138,29 @@ class Vacancies(unittest.TestCase):
         self.assertEqual([j["title"] for j in got["bright"]], ["Shopify Developer"])
 
 
+class Runs(unittest.TestCase):
+    def test_site_down_today_keeps_last_good_result(self):
+        seed = [{"id": "bright", "name": "Bright", "website": "https://bright.test/", "country": "UK"}]
+        good = {"checked_at": "2026-12-13T05:41:00Z", "site_ok": True, "name_confirmed": True, "careers_url": "https://bright.test/careers/",
+                "careers_found": "linked from the homepage", "hiring_status": "Hiring a WordPress or web role", "listings": 1, "note": ""}
+        old_vac = m.merge_vacancies([], seed, {"bright": good}, {"bright": [{"title": "WordPress Developer", "applicationUrl": "https://bright.test/careers/wp/",
+                                     "sourceType": "Careers page", "jobType": "", "location": "", "datePosted": None}]}, NOW - timedelta(days=1))
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "agency-status.json"
+            out.write_text(json.dumps({"agencies": {"bright": good}, "vacancies": old_vac}))
+            down = dict(good, site_ok=False, careers_url="", hiring_status="Couldn't check", checked_at=m.stamp(NOW))
+            other = {"checked_at": m.stamp(NOW), "site_ok": True, "name_confirmed": True, "careers_url": "", "careers_found": "",
+                     "hiring_status": "No careers page found", "listings": 0, "note": ""}
+            seed2 = seed + [{"id": "other", "name": "Other", "website": "https://other.test/", "country": "US"}]
+            with mock.patch.object(m, "OUT", out), mock.patch.object(m, "JOBS", Path(d) / "none.json"), \
+                 mock.patch.object(m, "load_seed", return_value=seed2), \
+                 mock.patch.object(m, "check_agency", side_effect=[(down, []), (other, [])]):
+                m.run()
+            data = json.loads(out.read_text())
+        self.assertEqual(data["agencies"]["bright"]["careers_url"], "https://bright.test/careers/")
+        self.assertIn("showing the check from 2026-12-13", data["agencies"]["bright"]["note"])
+        self.assertEqual(data["vacancies"][0]["status"], "Listed")  # not marked gone just because the site was down
+
+
 if __name__ == "__main__":
     unittest.main()

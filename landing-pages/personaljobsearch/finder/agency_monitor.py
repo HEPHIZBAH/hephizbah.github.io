@@ -301,7 +301,7 @@ def merge_vacancies(old, agencies, results, found_by_agency, t):
         if i in out:
             continue
         res = results.get(p["agencyId"], {})
-        checked_ok = bool(res.get("careers_url")) and res.get("site_ok")
+        checked_ok = bool(res.get("careers_url")) and res.get("site_ok") and res.get("checked_at") == stamp(t)
         if checked_ok:  # its page was read and the job wasn't there
             p = dict(p, status="No longer listed", lastChecked=stamp(t))
         if t - parse(p["lastSeen"]) <= timedelta(days=KEEP_GONE_DAYS):
@@ -318,8 +318,13 @@ def run():
     except (OSError, ValueError):
         old = {}
     results, found = {}, {}
+    previous = old.get("agencies", {})
     for a in agencies:
         res, listings = check_agency(a, t)
+        before = previous.get(a["id"])
+        if not res["site_ok"] and before and before.get("site_ok"):
+            # a site that didn't respond today keeps its last good result, clearly dated
+            res = dict(before, note=f"Couldn't open the website today; showing the check from {before['checked_at'][:10]}.")
         results[a["id"]] = res
         found[a["id"]] = listings
         print(f"{a['name']}: {res['hiring_status']}" + (f" ({res['listings']} listings)" if res["listings"] else "")
