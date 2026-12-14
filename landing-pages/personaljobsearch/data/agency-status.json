@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-14T20:18:32Z",
+ "generated_at": "2026-12-14T20:39:51Z",
  "summary": {
   "agencies_checked": 36,
   "names_confirmed": 36,
-  "careers_pages": 20,
+  "careers_pages": 22,
   "vacancies_listed": 21
  },
  "agencies": {
   "rtcamp": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -18,10 +18,21 @@
    "note": "",
    "final_url": "https://rtcamp.com/",
    "title": "Enterprise WordPress Development Agency | rtCamp",
-   "description": "WordPress VIP Gold Partner building multi-brand platforms. Migration, modernization, staff augmentation, and open-source infrastructure."
+   "description": "WordPress VIP Gold Partner building multi-brand platforms. Migration, modernization, staff augmentation, and open-source infrastructure.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce",
+     "JavaScript"
+    ],
+    "services": [
+     "Website migrations"
+    ]
+   }
   },
   "10up": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://10up.com/careers/",
@@ -32,10 +43,20 @@
    "final_url": "https://10up.com/",
    "title": "10up | finely crafted websites and tools",
    "description": "We make finely crafted websites and tools for content creators, helping clients like Microsoft, Time, ESPN, and Adobe create a better web.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce"
+    ],
+    "services": [
+     "Website migrations"
+    ]
+   },
    "read_with": "careers page"
   },
   "freshy": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -45,7 +66,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "orbit-media-studios": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.orbitmedia.com/about/careers/",
@@ -56,10 +77,22 @@
    "final_url": "https://www.orbitmedia.com/",
    "title": "Chicago Web Design and Digital Marketing Agency | Orbit Media",
    "description": "Award-winning, Chicago based, digital marketing, web design and development company. We design and optimize custom websites with a focus on SEO and CRO.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "Elementor",
+     "Shopify"
+    ],
+    "services": [
+     "Outsourcing",
+     "Website migrations"
+    ]
+   },
    "read_with": "careers page"
   },
   "webdevstudios": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://webdevstudios.com/careers/",
@@ -70,10 +103,20 @@
    "final_url": "https://webdevstudios.com/",
    "title": "WordPress Website Design and Development Agency",
    "description": "WebDevStudios is a WordPress website design and development agency creating quality-driven digital experiences. Your success is our mission.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress"
+    ],
+    "services": [
+     "Maintenance or care plans",
+     "Website migrations"
+    ]
+   },
    "read_with": "careers page"
   },
   "kanopi-studios": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://kanopi.com/careers/",
@@ -84,10 +127,17 @@
    "final_url": "https://kanopi.com/",
    "title": "Kanopi Studios | Web Design, Development & Support Agency",
    "description": "A web agency focused on data-informed & human-centric solutions. We design, build, and support websites for clients that want to make a positive impact.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress"
+    ],
+    "services": []
+   },
    "read_with": "workable"
   },
   "seahawk-media": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -97,23 +147,47 @@
    "note": "",
    "final_url": "https://seahawkmedia.com/",
    "title": "Your Source for Expert WordPress Services, Media & Products",
-   "description": "Discover expert WordPress services all in one place. From site maintenance to premium tools, we help businesses grow with trusted WP solutions."
+   "description": "Discover expert WordPress services all in one place. From site maintenance to premium tools, we help businesses grow with trusted WP solutions.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "Elementor",
+     "WooCommerce",
+     "PHP"
+    ],
+    "services": [
+     "White-label work",
+     "Maintenance or care plans",
+     "Partners with agencies",
+     "Outsourcing",
+     "Website migrations"
+    ]
+   }
   },
   "huemor": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
-   "careers_url": "",
-   "careers_found": "",
-   "hiring_status": "No careers page found",
+   "careers_url": "https://huemor.rocks/about/careers/",
+   "careers_found": "linked from the homepage",
+   "hiring_status": "Careers page found, no roles detected",
    "listings": 0,
    "note": "",
    "final_url": "https://huemor.rocks/",
-   "title": "One moment, please...",
-   "description": ""
+   "title": "Huemor | US Based Web Design Agency | 3X Your Leads",
+   "description": "Huemor is a web design agency that helps brands like yours earn more customers, outshine competitors, and recruit top talent.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [],
+    "services": [
+     "Website migrations"
+    ]
+   },
+   "read_with": "careers page"
   },
   "big-sea": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://apply.workable.com/big-sea/",
@@ -124,10 +198,17 @@
    "final_url": "https://bigsea.co/",
    "title": "Big Sea | Nonprofit & Healthcare Marketing & Web Design Agency",
    "description": "Our nonprofit and healthcare marketing experts provide fractional CMO, SEO, digital marketing, and web design for top brands nationwide.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress"
+    ],
+    "services": []
+   },
    "read_with": "workable"
   },
   "ignite-visibility": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://ignitevisibility.com/careers/",
@@ -138,10 +219,15 @@
    "final_url": "https://ignitevisibility.com/",
    "title": "Ignite Visibility® Digital Marketing Agency Services",
    "description": "Ignite Visibility is a digital marketing agency maximizing ROI and revenue through custom SEO, PPC, paid social, and CRO. Get a free proposal today!",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "social-driver": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.socialdriver.com/careers",
@@ -152,10 +238,15 @@
    "final_url": "https://www.socialdriver.com/",
    "title": "Strategic Digital & Communications Agency | Social Driver",
    "description": "",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "llt-group": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://llt-group.com/careers/",
@@ -166,10 +257,22 @@
    "final_url": "https://llt-group.com/",
    "title": "Web Design Agency | UI UX Consulting | Chicago",
    "description": "Partner with a Digital Agency that understands how to integrate UX and UI design into websites, software, and mobile app builds. View our online portfolio.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce",
+     "Shopify"
+    ],
+    "services": [
+     "Maintenance or care plans",
+     "Website migrations"
+    ]
+   },
    "read_with": "careers page"
   },
   "wakefly": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.wakefly.com/careers/",
@@ -180,23 +283,44 @@
    "final_url": "https://www.wakefly.com/",
    "title": "Wakefly Home - Wakefly",
    "description": "Wakefly is a Boston-based digital marketing agency that provides web design and development, paid media, PPC, SEO, hosting, and going support.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "PHP"
+    ],
+    "services": [
+     "Website migrations"
+    ]
+   },
    "read_with": "careers page"
   },
   "upqode": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
-   "careers_url": "",
-   "careers_found": "",
-   "hiring_status": "No careers page found",
+   "careers_url": "https://upqode.com/careers/",
+   "careers_found": "linked from the homepage",
+   "hiring_status": "Careers page found, no roles detected",
    "listings": 0,
    "note": "",
    "final_url": "https://upqode.com/",
-   "title": "One moment, please...",
-   "description": ""
+   "title": "Web Design Agency - UPQODE",
+   "description": "Award-Winning Web Design & Website Development Company. Full-stack Web Agency With Highly Experienced WordPress Developers, Coders, SEO experts & Designers.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "PHP",
+     "Shopify"
+    ],
+    "services": [
+     "Website migrations"
+    ]
+   },
+   "read_with": "careers page"
   },
   "storm-brain": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://stormbrain.com/careers/",
@@ -207,10 +331,19 @@
    "final_url": "https://stormbrain.com/",
    "title": "San Diego Web Design & Digital Marketing Agency | Storm Brain",
    "description": "Storm Brain is a San Diego agency for branding, websites and performance marketing, run as one team and a Clutch Global winner since 2021. See our work.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce",
+     "Shopify"
+    ],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "exemplifi": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.exemplifi.io:443/careers",
@@ -221,10 +354,19 @@
    "final_url": "https://www.exemplifi.io:443/",
    "title": "Exemplifi - End-to-End Government Website Design & Development",
    "description": "We specialize in government web development, creating secure, user-friendly, and compliant websites that enhance public services and citizen engagement.",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [
+     "WordPress"
+    ],
+    "services": [
+     "Website migrations"
+    ]
+   },
    "read_with": "careers page"
   },
   "operation-technology": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -234,10 +376,17 @@
    "note": "",
    "final_url": "https://www.operationtechnology.com/",
    "title": "Chicago SEO & Web Design Agency | Operation Technology",
-   "description": "Operation Technology combines web design, WordPress development, SEO, AI visibility, and ongoing support to help businesses build a stronger digital presence."
+   "description": "Operation Technology combines web design, WordPress development, SEO, AI visibility, and ongoing support to help businesses build a stronger digital presence.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress"
+    ],
+    "services": []
+   }
   },
   "trajectory-web-design": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -247,10 +396,15 @@
    "note": "",
    "final_url": "https://www.trajectorywebdesign.com/",
    "title": "Atlanta Web Design & Development | Trajectory",
-   "description": "Strategy-driven websites for B2B companies and nonprofits. 20 years of Atlanta web design, 200+ projects, never a missed deadline. We help established organizations launch websites that actually work."
+   "description": "Strategy-driven websites for B2B companies and nonprofits. 20 years of Atlanta web design, 200+ projects, never a missed deadline. We help established organizations launch websites that actually work.",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [],
+    "services": []
+   }
   },
   "baunfire": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://baunfire.com/about#careers",
@@ -261,10 +415,15 @@
    "final_url": "https://baunfire.com/",
    "title": "Award-Winning Web Design Agency in Silicon Valley | Baunfire",
    "description": "",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "brightscout": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.brightscout.com/careers",
@@ -275,10 +434,15 @@
    "final_url": "https://www.brightscout.com/",
    "title": "B2B Tech Branding & Product Agency",
    "description": "",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "human-made": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://humanmade.com/careers/",
@@ -289,10 +453,20 @@
    "final_url": "https://humanmade.com/",
    "title": "Enterprise WordPress Agency | Human Made",
    "description": "The leading enterprise WordPress agency, building complex and powerful web experiences for global brands at scale.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "PHP"
+    ],
+    "services": [
+     "Website migrations"
+    ]
+   },
    "read_with": "workable"
   },
   "soap-media": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.soapmedia.co.uk/careers/",
@@ -303,10 +477,15 @@
    "final_url": "https://www.soapmedia.co.uk/",
    "title": "Digital Marketing Agency Manchester / Preston | Soap Media",
    "description": "A strategic &amp; creative digital marketing agency based in Manchester &amp; Preston. Soap Media helps ambitious businesses transform their digital presence.",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "dcp-web-designers": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -316,10 +495,21 @@
    "note": "",
    "final_url": "https://dcpweb.co.uk/",
    "title": "Web Designers London | Web Agency UK | WordPress | DCP",
-   "description": "Experienced web designers in London creating WordPress websites for businesses across the UK. 400+ five-star Google reviews."
+   "description": "Experienced web designers in London creating WordPress websites for businesses across the UK. 400+ five-star Google reviews.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "Elementor",
+     "WooCommerce"
+    ],
+    "services": [
+     "Works with freelancers"
+    ]
+   }
   },
   "creativeweb": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -329,7 +519,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "visions-design": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.visionsdesign.co.uk/careers",
@@ -340,10 +530,17 @@
    "final_url": "https://www.visionsdesign.co.uk/",
    "title": "Visions Design | Global Award-Winning Marketing Agency",
    "description": "",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [
+     "HTML/CSS"
+    ],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "opace": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -353,10 +550,23 @@
    "note": "The website now goes to opace.agency.",
    "final_url": "https://opace.agency/",
    "title": "Digital Marketing Agency Birmingham & Nationwide | Opace",
-   "description": "Nationwide digital marketing agency with offices in Birmingham and Herts. Trading since 2008, we provide web design, SEO, PPC, eCommerce and AI services."
+   "description": "Nationwide digital marketing agency with offices in Birmingham and Herts. Trading since 2008, we provide web design, SEO, PPC, eCommerce and AI services.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce",
+     "React",
+     "HTML/CSS"
+    ],
+    "services": [
+     "Maintenance or care plans",
+     "Website migrations"
+    ]
+   }
   },
   "seo-impact": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -366,10 +576,22 @@
    "note": "",
    "final_url": "https://seoimpact.co.uk/",
    "title": "SEO Agency Northern Ireland | SEO Impact",
-   "description": "SEO Impact is an SEO and GEO agency based in Newry, Northern Ireland, helping businesses be found."
+   "description": "SEO Impact is an SEO and GEO agency based in Newry, Northern Ireland, helping businesses be found.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce",
+     "Shopify"
+    ],
+    "services": [
+     "Outsourcing",
+     "Website migrations"
+    ]
+   }
   },
   "kota": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -379,10 +601,17 @@
    "note": "",
    "final_url": "https://kota.co.uk/",
    "title": "Branding Agency London | KOTA",
-   "description": "Brand strategy, identity design and website builds under one roof. Discover KOTA, a global branding agency based in London."
+   "description": "Brand strategy, identity design and website builds under one roof. Discover KOTA, a global branding agency based in London.",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [
+     "WordPress"
+    ],
+    "services": []
+   }
   },
   "wholegrain-digital": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.wholegraindigital.com/jobs/",
@@ -393,10 +622,17 @@
    "final_url": "https://www.wholegraindigital.com/",
    "title": "London’s WordPress Agency | Wholegrain Digital",
    "description": "We combine design and technical talent with a passion for efficiency pushing boundaries in user experience & web performance to create websites. Let's talk!",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress"
+    ],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "illustrate-digital": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -406,10 +642,15 @@
    "note": "",
    "final_url": "https://illustratedigital.com/",
    "title": "",
-   "description": ""
+   "description": "",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [],
+    "services": []
+   }
   },
   "atomic-smash": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -419,7 +660,7 @@
    "note": "Couldn't open the website (HTTPError)."
   },
   "moove-agency": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -429,10 +670,19 @@
    "note": "",
    "final_url": "https://www.mooveagency.com/",
    "title": "WordPress Agency London • WordPress Support • Web Development",
-   "description": "We are a London WordPress Agency & web development company specialising in development, design, support & maintenance of WordPress websites"
+   "description": "We are a London WordPress Agency & web development company specialising in development, design, support & maintenance of WordPress websites",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress"
+    ],
+    "services": [
+     "Maintenance or care plans"
+    ]
+   }
   },
   "claritydx": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -442,7 +692,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "fhoke": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.fhoke.com/careers/",
@@ -453,10 +703,22 @@
    "final_url": "https://www.fhoke.com/",
    "title": "Web Design Agency London & Salisbury | Fhoke",
    "description": "Fhoke is an award-winning web design agency in London and Salisbury, creating bespoke WordPress, Shopify and ecommerce websites for ambitious brands.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce",
+     "Shopify",
+     "HTML/CSS"
+    ],
+    "services": [
+     "Website migrations"
+    ]
+   },
    "read_with": "careers page"
   },
   "cude-design": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -466,10 +728,22 @@
    "note": "The website now goes to cudedesign.co.uk.",
    "final_url": "https://cudedesign.co.uk/",
    "title": "Web Design Agency Surrey | WordPress Agency | Cude Design",
-   "description": "Surrey web design agency based in Leatherhead. Bespoke WordPress websites, WooCommerce, hosting and ongoing support, trusted by 100+ UK businesses."
+   "description": "Surrey web design agency based in Leatherhead. Bespoke WordPress websites, WooCommerce, hosting and ongoing support, trusted by 100+ UK businesses.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "Elementor",
+     "WooCommerce",
+     "JavaScript"
+    ],
+    "services": [
+     "Maintenance or care plans"
+    ]
+   }
   },
   "high-rise-digital": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -479,10 +753,17 @@
    "note": "",
    "final_url": "https://highrise.digital/",
    "title": "UK WordPress development agency - Highrise Digital",
-   "description": "We’re two seasoned WordPress developers who love to build robust WordPress websites and products, and share what we’ve learned."
+   "description": "We’re two seasoned WordPress developers who love to build robust WordPress websites and products, and share what we’ve learned.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress"
+    ],
+    "services": []
+   }
   },
   "10-degrees": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -492,10 +773,19 @@
    "note": "",
    "final_url": "https://www.10degrees.uk/",
    "title": "WordPress stewardship for higher education | 10 Degrees",
-   "description": "Long-term WordPress stewardship and bespoke systems for higher education. We help academic teams run accessible, governable platforms that last."
+   "description": "Long-term WordPress stewardship and bespoke systems for higher education. We help academic teams run accessible, governable platforms that last.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress"
+    ],
+    "services": [
+     "Website migrations"
+    ]
+   }
   },
   "blue-frontier": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.bluefrontier.co.uk/careers",
@@ -506,10 +796,18 @@
    "final_url": "https://www.bluefrontier.co.uk/",
    "title": "Web Design, Development & Digital Marketing | UK Agency",
    "description": "Blue Frontier is a leading UK digital agency providing professional web design, development, mobile app, digital marketing and IT services.",
+   "signals": {
+    "wordpress_site": false,
+    "tech": [
+     "WordPress",
+     "React"
+    ],
+    "services": []
+   },
    "read_with": "careers page"
   },
   "elementary-digital": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -519,10 +817,22 @@
    "note": "",
    "final_url": "https://elementarydigital.co.uk/",
    "title": "WordPress Digital Agency - Elementary Digital",
-   "description": "WordPress agency · Leeds & London The WordPress agency that thinks further. We design, engineer and support WordPress for organisations that need the complicated part done properly. St Pegs Mill, Brighouse Designers and engineers in one room, working on your platform. We’re a digital agency speciali"
+   "description": "WordPress agency · Leeds & London The WordPress agency that thinks further. We design, engineer and support WordPress for organisations that need the complicated part done properly. St Pegs Mill, Brighouse Designers and engineers in one room, working on your platform. We’re a digital agency speciali",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce",
+     "React"
+    ],
+    "services": [
+     "Maintenance or care plans",
+     "Website migrations"
+    ]
+   }
   },
   "adigi": {
-   "checked_at": "2026-12-14T20:18:32Z",
+   "checked_at": "2026-12-14T20:39:51Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.adigi.co.uk/careers/",
@@ -533,6 +843,15 @@
    "final_url": "https://www.adigi.co.uk/",
    "title": "Adigi | Design-led brand and website agency",
    "description": "A design-led brand and website agency for hospitality, interiors, food and drink, B2B and charities.",
+   "signals": {
+    "wordpress_site": true,
+    "tech": [
+     "WordPress",
+     "WooCommerce",
+     "Shopify"
+    ],
+    "services": []
+   },
    "read_with": "careers page"
   }
  },
@@ -550,8 +869,8 @@
    "applicationUrl": "https://apply.workable.com/j/BB4268D989",
    "datePosted": "2023-03-03T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [
     "WordPress",
     "Web Developer"
@@ -572,8 +891,8 @@
    "applicationUrl": "https://socialdriver.bamboohr.com/careers/196",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -591,8 +910,8 @@
    "applicationUrl": "https://socialdriver.bamboohr.com/careers/197",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -610,8 +929,8 @@
    "applicationUrl": "https://baunfire.com/careers/senior-project-manager",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -629,8 +948,8 @@
    "applicationUrl": "https://baunfire.com/careers/junior-visual-designer",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -648,8 +967,8 @@
    "applicationUrl": "https://baunfire.com/careers/freelance-senior-project-manager",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -667,8 +986,8 @@
    "applicationUrl": "https://baunfire.com/careers/freelance-designer",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -686,8 +1005,8 @@
    "applicationUrl": "https://apply.workable.com/j/B8AC49A63F",
    "datePosted": "2026-09-11T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -705,8 +1024,8 @@
    "applicationUrl": "https://apply.workable.com/j/8122248828",
    "datePosted": "2022-09-08T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -724,8 +1043,8 @@
    "applicationUrl": "https://apply.workable.com/j/C0993D6E77",
    "datePosted": "2026-04-27T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -743,8 +1062,8 @@
    "applicationUrl": "https://apply.workable.com/j/99F85C87EE",
    "datePosted": "2026-09-14T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -762,8 +1081,8 @@
    "applicationUrl": "https://apply.workable.com/j/B613C43D6D",
    "datePosted": "2022-10-07T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [
     "Web Developer"
    ],
@@ -783,8 +1102,8 @@
    "applicationUrl": "https://www.soapmedia.co.uk/careers/mid-level-wordpress-developer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [
     "WordPress"
    ],
@@ -804,8 +1123,8 @@
    "applicationUrl": "https://www.soapmedia.co.uk/careers/front-end-developer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [
     "WordPress",
     "Frontend"
@@ -826,8 +1145,8 @@
    "applicationUrl": "https://www.soapmedia.co.uk/careers/junior-marketing-executive/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -845,8 +1164,8 @@
    "applicationUrl": "https://www.soapmedia.co.uk/careers/graphic-designer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -864,8 +1183,8 @@
    "applicationUrl": "https://www.soapmedia.co.uk/careers/paid-social-media-manager/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -883,8 +1202,8 @@
    "applicationUrl": "https://www.soapmedia.co.uk/careers/conversion-rate-optimisation-specialist/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -902,8 +1221,8 @@
    "applicationUrl": "https://www.visionsdesign.co.uk/jobs/web-developer-ai-led",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [
     "Web Developer"
    ],
@@ -923,8 +1242,8 @@
    "applicationUrl": "https://www.fhoke.com/careers/digital-designer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -942,8 +1261,8 @@
    "applicationUrl": "https://www.fhoke.com/careers/wordpress-developer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-14T20:18:32Z",
-   "lastChecked": "2026-12-14T20:18:32Z",
+   "lastSeen": "2026-12-14T20:39:51Z",
+   "lastChecked": "2026-12-14T20:39:51Z",
    "keywords": [
     "WordPress"
    ],
