@@ -43,6 +43,13 @@ window.AFStore = (() => {
   function loadOpportunities() { const v = get("opportunities", []); return Array.isArray(v) ? v : []; }
   function saveOpportunities(list) { return set("opportunities", list); }
 
+  /* Outreach contacts (Stage 4). Only ever in this browser: never published, never sent anywhere. */
+  function loadOutreach() { const v = get("outreach", []); return Array.isArray(v) ? v : []; }
+  function saveOutreach(list) { return set("outreach", list); }
+  function settings() {
+    return Object.assign({ yourName: "Joy Udoh", portfolio: "https://hephizbah.github.io/", followUpDays: 7 }, get("settings", {}));
+  }
+
   function remember(id) {  // a deleted starting agency stays deleted when the seed list grows
     const deleted = get("deleted", []);
     if (!deleted.includes(id)) { deleted.push(id); set("deleted", deleted); }
@@ -51,7 +58,7 @@ window.AFStore = (() => {
   function backup() {
     return {
       app: "Agency Finder", format: 1, exported_at: new Date().toISOString(),
-      data: { agencies: get("agencies", []), vacancies: loadVacancies(), opportunities: loadOpportunities(), deleted: get("deleted", []),
+      data: { agencies: get("agencies", []), vacancies: loadVacancies(), opportunities: loadOpportunities(), outreach: loadOutreach(), deleted: get("deleted", []),
         seedVersion: get("seedVersion", D.SEED_VERSION), settings: get("settings", {}) },
     };
   }
@@ -64,6 +71,7 @@ window.AFStore = (() => {
     set("agencies", obj.data.agencies);
     set("vacancies", Array.isArray(obj.data.vacancies) ? obj.data.vacancies : []);
     set("opportunities", Array.isArray(obj.data.opportunities) ? obj.data.opportunities : []);
+    set("outreach", Array.isArray(obj.data.outreach) ? obj.data.outreach : []);
     set("deleted", Array.isArray(obj.data.deleted) ? obj.data.deleted : []);
     set("seedVersion", obj.data.seedVersion || D.SEED_VERSION);
     set("settings", obj.data.settings || {});
@@ -75,9 +83,12 @@ window.AFStore = (() => {
     return loadAgencies();
   }
 
-  function csv(list) {
-    const cols = ["name", "website", "country", "location", "category", "specialisations", "wordpressRelevance", "careersUrl",
-      "contactUrl", "recruitmentEmail", "linkedinUrl", "hiringStatus", "lastChecked", "verified", "outreachStatus", "saved", "notes"];
+  const AGENCY_COLS = ["name", "website", "country", "location", "category", "specialisations", "wordpressRelevance", "careersUrl",
+    "contactUrl", "recruitmentEmail", "linkedinUrl", "hiringStatus", "lastChecked", "verified", "outreachStatus", "saved", "notes"];
+  const OUTREACH_COLS = ["agencyName", "contactName", "contactTitle", "email", "linkedinUrl", "contactUrl", "dateFirstContacted",
+    "lastContacted", "method", "messageSent", "responseDate", "responseNotes", "followUpDate", "followUpCount", "status", "notes"];
+  function csv(list, cols) {
+    cols = cols || AGENCY_COLS;
     const cell = (v) => {
       const s = Array.isArray(v) ? v.join("; ") : v === null || v === undefined ? "" : String(v);
       return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -85,5 +96,5 @@ window.AFStore = (() => {
     return [cols.join(",")].concat(list.map((a) => cols.map((c) => cell(a[c])).join(","))).join("\n");
   }
 
-  return { get, set, available, loadAgencies, saveAgencies, loadVacancies, saveVacancies, loadOpportunities, saveOpportunities, remember, backup, restore, reset, csv };
+  return { get, set, available, loadAgencies, saveAgencies, loadVacancies, saveVacancies, loadOpportunities, saveOpportunities, loadOutreach, saveOutreach, settings, OUTREACH_COLS, remember, backup, restore, reset, csv };
 })();

@@ -84,7 +84,7 @@
       [n((a) => careersOf(a)), "Careers pages available"],
       [check || manual.length ? allVacancies().filter(isNew).length : "—", "New vacancies discovered", check ? "First seen in the last 7 days" : "Waiting for the first daily check"],
       [n((a) => a.outreachStatus === "Ready to contact"), "Agencies to contact"],
-      ["—", "Follow-ups due", "Tracked from Stage 4"],
+      [outreach ? outreach.dueCount() : 0, "Follow-ups due", "From your outreach contacts"],
       [n((a) => POSITIVE.includes(a.outreachStatus)), "Positive responses"],
     ];
     $("stats").innerHTML = cards.map(([v, l, s]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span>${s ? `<small>${esc(s)}</small>` : ""}</div>`).join("");
@@ -245,8 +245,13 @@
     const last = S.get("lastBackup", null);
     $("lastBackup").textContent = last ? "Last backup downloaded " + new Date(last).toLocaleString() + "." : "No backup downloaded from this browser yet.";
   }
-  let opps = null;  // Stage 3, set up at the start
-  function render() { renderOverview(); renderDirectory(); renderVacancies(); if (opps) opps.render(); renderSaved(); renderSettings(); }
+  let opps = null, outreach = null;  // Stages 3 and 4, set up at the start
+  function render() {
+    renderOverview(); renderDirectory(); renderVacancies();
+    if (opps) opps.render();
+    if (outreach) outreach.render();
+    renderSaved(); renderSettings();
+  }
 
   // ---- Details ----
   function openDetails(id) {
@@ -285,6 +290,9 @@
       </dl>
       <h3 class="name" style="font-size:16px;margin-top:14px">Vacancies</h3>
       ${vacs.length ? `<ul class="mini">${vacs.map((v) => `<li>${ext(v.applicationUrl, v.title)} <span class="meta">· ${v.collected === "manual" ? "added by you" : "collected automatically"}${v.status === "No longer listed" ? " · no longer listed" : ""}</span></li>`).join("")}</ul>` : `<p class="meta">None found yet.</p>`}
+      <h3 class="name" style="font-size:16px;margin-top:14px">Outreach</h3>
+      ${outreach && outreach.forAgency(a.id).length ? `<ul class="mini">${outreach.forAgency(a.id).map((r) => `<li>${esc(r.contactName || "Contact")}${r.contactTitle ? ", " + esc(r.contactTitle) : ""} · ${esc(r.status)}${r.followUpDate ? `<span class="meta"> · follow up ${esc(r.followUpDate)}</span>` : ""}</li>`).join("")}</ul>` : `<p class="meta">No contacts yet.</p>`}
+      <button class="btn small ghost" type="button" data-addcontact="${esc(a.id)}">+ Add a contact</button>
       <h3 class="name" style="font-size:16px;margin-top:14px">Opportunities</h3>
       ${opps && opps.forAgency(a.id).length ? `<ul class="mini">${opps.forAgency(a.id).map((o) => `<li>${esc(o.type)} · ${esc(o.status)}<span class="meta"> · ${esc(o.category)}</span></li>`).join("")}</ul>` : `<p class="meta">None in your pipeline.</p>`}
       ${r && r.signals && (r.signals.wordpress_site || r.signals.services.length) ? `<p class="meta">Homepage signals: ${esc([r.signals.wordpress_site ? "site runs on WordPress" : ""].concat(r.signals.services.map((s) => s.toLowerCase())).filter(Boolean).join(", "))}.</p>` : ""}
@@ -470,6 +478,10 @@
     S.set("lastBackup", new Date().toISOString()); renderSettings();
   });
   on("csv", "click", () => download(`agencies-${today()}.csv`, S.csv(agencies), "text/csv"));
+  on("csvOutreach", "click", () => {
+    const rows = outreach.all().map((r) => Object.assign({}, r, { agencyName: (byId(r.agencyId) || {}).name || r.agencyName }));
+    download(`outreach-${today()}.csv`, S.csv(rows, S.OUTREACH_COLS), "text/csv");
+  });
   on("restoreBtn", "click", () => $("restoreFile").click());
   on("restoreFile", "change", async (e) => {
     const file = e.target.files[0]; e.target.value = "";
@@ -479,11 +491,11 @@
     if (!confirm("Replace everything in this browser with the backup? Your current list will be overwritten.")) return;
     const problem = S.restore(obj);
     if (problem) { toast(problem); return; }
-    agencies = S.loadAgencies(); manual = S.loadVacancies(); opps.reload(); render(); toast("Backup restored.");
+    agencies = S.loadAgencies(); manual = S.loadVacancies(); opps.reload(); outreach.reload(); render(); toast("Backup restored.");
   });
   on("reset", "click", () => {
-    if (!confirm("Reset to the original 40 agencies? Your edits, saved and added agencies will be removed. Vacancies and opportunities you added stay.")) return;
-    agencies = S.reset(); render(); toast("Reset to the original 40 agencies.");
+    if (!confirm("Reset to the original 40 agencies? Your edits, saved and added agencies will be removed. Vacancies, opportunities and outreach contacts stay.")) return;
+    agencies = S.reset(); outreach.resync(); render(); toast("Reset to the original 40 agencies.");
   });
 
   // ---- Start ----
@@ -500,6 +512,8 @@
   $("storageAlert").hidden = canSave;
   opps = window.AFOpps.init({ D, S, F, esc, ext, safe, isUrl, toast, byId, auto, collected,
     agencies: () => agencies, rerender: () => render() });
+  outreach = window.AFOutreach.init({ D, S, F, esc, ext, isUrl, toast, byId,
+    agencies: () => agencies, persistAgencies: persist, rerender: () => render() });
   showTab(state.tab);
   render();
   loadCheck();

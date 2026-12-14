@@ -119,7 +119,7 @@ window.AFOpps = (() => {
     function open(o, agencyId) {
       editing = o || null;
       const f = $("oForm"); f.reset(); $("oError").textContent = "";
-      f.elements.agencyId.innerHTML = c.agencies().slice().sort((a, b) => a.name.localeCompare(b.name))
+      f.elements.agencyId.innerHTML = '<option value="">Choose an agency…</option>' + c.agencies().slice().sort((a, b) => a.name.localeCompare(b.name))
         .map((a) => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
       $("oTitle").textContent = o ? "Edit opportunity" : "Add an opportunity";
       $("oDelete").hidden = !o;

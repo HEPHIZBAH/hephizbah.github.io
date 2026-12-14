@@ -65,4 +65,10 @@ The Vacancies tab keeps three kinds apart: **Collected automatically**, **Added 
 - **Potential agency clients:** every agency, sorted by evidence the daily check read from its own homepage: whether the site runs on WordPress, which tools it mentions, and services such as white-label work, care plans, freelancers, agency partnerships, outsourcing or migrations. These signals never mark an agency as hiring. Each has Google searches of its own site for the same signals.
 - **Find more:** Google searches for agencies that outsource WordPress work, for anywhere, the US or the UK.
 
-**Next stages:** 4. outreach tracker; 5. full backups and tuning.
+**Stage 4 (live):** the Outreach tab. Nothing is ever sent from the page.
+
+- **Contacts:** agency, person, job title, email, LinkedIn, contact page, method, date first contacted, message sent, reply date and notes, follow-up date and count, and status (13 statuses, from Not contacted to Partnership established). Filters: contacted this week, awaiting response, follow-up due, interested, and no response after 14 days. "Log a follow-up sent" and "Mark as replied" update the dates for you. Each agency's outreach status follows its latest contact, and the Overview counts follow-ups due and positive responses from these records.
+- **Email templates** (`agency/agency-templates.js`): applying for a role, a white-label or partnership pitch, maintenance and overflow support, a polite follow-up, and a short LinkedIn note. They fill in the contact's first name, the agency, the role, your name and portfolio link. Copy them, or open them as a draft in your own email app. "I've sent this" updates the contact.
+- Contacts stay in this browser, are never published, and are included in backups. Settings > Export outreach (CSV) gives a spreadsheet copy.
+
+**Next stage:** 5. full backups and tuning.

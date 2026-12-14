@@ -138,3 +138,10 @@ footer { color: var(--ink-2); font-size: 13px; padding: 32px 0 40px; }
 .b.status-Lost, .b.status-Not { background: var(--red-soft); color: var(--red); border-color: transparent; }
 .due { color: var(--amber); font-weight: 700; }
 .signal-note { font-size: 13px; color: var(--ink-2); }
+
+/* Stage 4: outreach */
+.tpl pre { white-space: pre-wrap; font: 14px/1.5 var(--body); background: var(--paper); border-radius: 8px; padding: 10px 12px; margin: 6px 0; max-height: 260px; overflow: auto; }
+.tpl .subject { font-size: 14px; }
+.b.r-positive { background: var(--green-soft); color: var(--green); border-color: transparent; }
+.b.r-sent { background: var(--blue-soft); color: var(--blue-dark); border-color: transparent; }
+.b.r-closed { background: var(--red-soft); color: var(--red); border-color: transparent; }

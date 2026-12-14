@@ -23,6 +23,12 @@ window.AF_DATA = {
   OPP_STATUSES: ["New prospect", "Researching", "Ready to contact", "Contacted", "Interested", "Negotiating", "Won", "Lost", "Not suitable"],
   OPP_CLOSED: ["Won", "Lost", "Not suitable"],
   TECHNOLOGIES: ["WordPress", "Elementor", "Divi", "WooCommerce", "PHP", "JavaScript", "React", "Shopify", "HTML/CSS"],
+  /* Stage 4: outreach */
+  CONTACT_METHODS: ["Email", "LinkedIn", "Contact form", "Phone", "Other"],
+  OUTREACH_SENT: ["Email sent", "LinkedIn contacted", "Awaiting response", "Follow-up due"],
+  OUTREACH_INTERESTED: ["Interested", "Opportunity discussed"],
+  OUTREACH_POSITIVE: ["Responded", "Interested", "Opportunity discussed", "Partnership established"],
+  OUTREACH_CLOSED: ["Partnership established", "Rejected", "Archived"],
   OUTREACH_STATUSES: ["Not contacted", "Researching contact", "Ready to contact", "Email sent", "LinkedIn contacted", "Awaiting response", "Follow-up due", "Responded", "Interested", "Opportunity discussed", "Partnership established", "Rejected", "Archived"],
   SEED: [
    {

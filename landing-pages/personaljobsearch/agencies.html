@@ -11,6 +11,8 @@
   <script src="agency/agency-storage.js" defer></script>
   <script src="agency/agency-search.js" defer></script>
   <script src="agency/agency-opportunities.js" defer></script>
+  <script src="agency/agency-templates.js" defer></script>
+  <script src="agency/agency-outreach.js" defer></script>
   <script src="agency/agencies.js" defer></script>
 </head>
 <body>
@@ -35,7 +37,7 @@
     <button class="tab" role="tab" id="tab-directory" aria-controls="directory" data-tab="directory">Directory</button>
     <button class="tab" role="tab" id="tab-vacancies" aria-controls="vacancies" data-tab="vacancies">Vacancies</button>
     <button class="tab" role="tab" id="tab-opportunities" aria-controls="opportunities" data-tab="opportunities">Opportunities</button>
-    <button class="tab" role="tab" id="tab-outreach" aria-controls="outreach" data-tab="outreach">Outreach <span class="soon">Stage 4</span></button>
+    <button class="tab" role="tab" id="tab-outreach" aria-controls="outreach" data-tab="outreach">Outreach</button>
     <button class="tab" role="tab" id="tab-saved" aria-controls="saved" data-tab="saved">Saved</button>
     <button class="tab" role="tab" id="tab-settings" aria-controls="settings" data-tab="settings">Settings</button>
   </nav>
@@ -160,8 +162,42 @@
       </div>
     </section>
     <section id="outreach" role="tabpanel" aria-labelledby="tab-outreach" hidden>
-      <div class="panel"><h2>Outreach tracker: coming in Stage 4</h2>
-        <p class="hint">Contacts, messages, replies and follow-up dates, with copyable email templates. Nothing will ever be sent automatically. For now, you can set each agency's outreach status in its details.</p></div>
+      <div class="tools">
+        <span class="seg" role="group" aria-label="View">
+          <button type="button" data-rview="contacts" aria-pressed="true">Contacts</button>
+          <button type="button" data-rview="templates" aria-pressed="false">Email templates</button>
+        </span>
+      </div>
+      <p class="kind-note">Nothing here is ever sent for you. Copy a template, or open it in your own email app and send it yourself. Contacts are kept in this browser only and are never published.</p>
+
+      <div id="rContacts">
+        <div class="chips" id="rFilters" aria-label="Show"></div>
+        <div class="tools">
+          <input type="search" id="rQ" placeholder="Search agencies, people and notes" aria-label="Search contacts">
+          <select id="rCountry" aria-label="Country"><option value="">All countries</option><option value="US">United States</option><option value="UK">United Kingdom</option></select>
+          <select id="rStatus" aria-label="Status"><option value="">Any status</option></select>
+          <button class="btn small" type="button" id="addContact">+ Add a contact</button>
+        </div>
+        <p class="count" id="rCount" aria-live="polite"></p>
+        <ul class="grid" id="rList"></ul>
+      </div>
+
+      <div id="rTemplates" hidden>
+        <div class="tools">
+          <label class="field" style="margin:0;flex:1 1 260px">Fill in for<select id="tFor"></select></label>
+          <label class="field" style="margin:0;flex:1 1 200px">Role (for applications)<input id="tRole" value="WordPress Developer"></label>
+        </div>
+        <ul class="grid" id="tList"></ul>
+        <div class="panel" style="margin-top:18px">
+          <h2>Your details for the templates</h2>
+          <div class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+            <label class="field">Your name<input id="setName"></label>
+            <label class="field">Portfolio link<input id="setPortfolio" type="url"></label>
+            <label class="field">Days until a follow-up<input id="setDays" type="number" min="1" max="60"></label>
+          </div>
+          <p class="hint">Saved in this browser. To change a template's wording, edit <code>agency/agency-templates.js</code>.</p>
+        </div>
+      </div>
     </section>
 
     <!-- Saved -->
@@ -180,6 +216,7 @@
           <button class="btn ghost" type="button" id="restoreBtn">Restore from backup</button>
           <input type="file" id="restoreFile" accept="application/json,.json" hidden>
           <button class="btn ghost" type="button" id="csv">Export agencies (CSV)</button>
+          <button class="btn ghost" type="button" id="csvOutreach">Export outreach (CSV)</button>
         </div>
         <p class="hint" id="lastBackup"></p>
       </div>
@@ -203,6 +240,51 @@
     <button class="btn ghost" type="button" data-close>Close</button>
     <button class="btn" type="button" id="dEdit">Edit</button>
   </div>
+</dialog>
+
+<!-- Add or edit an outreach contact -->
+<dialog id="rEditor" aria-labelledby="rTitle">
+  <form id="rForm" novalidate>
+    <div class="dlg-head"><h2 id="rTitle">Add a contact</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <div class="dlg-body">
+      <p class="hint">Only record business details the person or agency has published. This stays in your browser.</p>
+      <div class="row">
+        <label class="field">Agency *<select name="agencyId" required></select></label>
+        <label class="field">Current status<select name="status"></select></label>
+      </div>
+      <div class="row">
+        <label class="field">Contact person<input name="contactName" maxlength="120"></label>
+        <label class="field">Their job title<input name="contactTitle" maxlength="120"></label>
+      </div>
+      <div class="row">
+        <label class="field">Email address<input name="email" type="email"></label>
+        <label class="field">LinkedIn profile<input name="linkedinUrl" type="url" placeholder="https://"></label>
+      </div>
+      <div class="row">
+        <label class="field">Contact page<input name="contactUrl" type="url" placeholder="https://"></label>
+        <label class="field">Contact method<select name="method"></select></label>
+      </div>
+      <div class="row">
+        <label class="field">Date first contacted<input name="dateFirstContacted" type="date"></label>
+        <label class="field">Follow-up date<input name="followUpDate" type="date"><small id="rFollowHint"></small></label>
+      </div>
+      <label class="field">Message sent
+        <span style="display:flex;gap:8px;flex-wrap:wrap;font-weight:400"><select id="rInsert" aria-label="Insert a template"><option value="">Insert a template…</option></select></span>
+        <textarea name="messageSent" maxlength="6000" style="min-height:120px"></textarea></label>
+      <div class="row">
+        <label class="field">Response date<input name="responseDate" type="date"></label>
+        <label class="field">Follow-ups sent<input name="followUpCount" type="number" min="0" max="50" value="0"></label>
+      </div>
+      <label class="field">Response notes<textarea name="responseNotes" maxlength="4000"></textarea></label>
+      <label class="field">Notes<textarea name="notes" maxlength="4000"></textarea></label>
+      <p class="err" id="rError" role="alert"></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger" type="button" id="rDelete" hidden>Delete</button>
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
 </dialog>
 
 <!-- Add or edit an opportunity -->
