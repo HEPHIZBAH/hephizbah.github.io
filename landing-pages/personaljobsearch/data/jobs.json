@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-14T19:19:24Z",
+  "generated_at": "2026-12-14T19:20:20Z",
   "remotive_at": "2026-12-14T17:09:39Z",
-  "listings_checked": 891,
+  "listings_checked": 1068,
   "matches": 2,
   "undated_seen": {
    "XWP": [
@@ -48,16 +48,16 @@
     "company": "Think Ahead",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-14T19:19:24Z"
+    "last_found": "2026-12-14T19:20:20Z"
    },
    "ashby:1password": {
     "company": "1Password",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-14T19:19:24Z"
+    "last_found": "2026-12-14T19:20:20Z"
    }
   },
-  "vacancies": 6,
+  "vacancies": 5,
   "duplicates_merged": 0,
   "max_age_days": 7
  },
@@ -82,7 +82,7 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-14T19:19:24Z",
+   "last_seen": "2026-12-14T19:20:20Z",
    "markets": [
     "Worldwide"
    ],
@@ -113,7 +113,7 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T19:19:24Z",
+   "last_seen": "2026-12-14T19:20:20Z",
    "wordpress_board": false,
    "markets": [
     "Europe"
@@ -154,33 +154,7 @@
    "wordpress_board": false,
    "id": "3de2f5bc557e",
    "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-14T19:19:24Z"
-  },
-  {
-   "title": "Ecommerce Manager (Shopify, US Consulting Firm with UK and US Clients)",
-   "company": "Satellite Office",
-   "url": "https://himalayas.app/companies/satellite-office/jobs/ecommerce-manager-shopify-us-consulting-firm-with-uk-and-us-clients?utm_source=api",
-   "location": "Philippines",
-   "type": "Full Time",
-   "pay": "PAY NOT LISTED",
-   "label": "CHECK",
-   "markets": [
-    "Unclear"
-   ],
-   "skills": [
-    "Shopify"
-   ],
-   "contract": false,
-   "summary": "If you have run Shopify stores for years, know what moves conversion rate and average order value, and are confident enough to ask questions and share ideas, this work from home role gives you real ownership from day one. About the…",
-   "source": "Himalayas",
-   "source_url": "https://himalayas.app",
-   "ats": "",
-   "posted": "2026-12-12T00:34:26Z",
-   "dated": true,
-   "wordpress_board": false,
-   "id": "7418198e78b3",
-   "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-14T19:19:24Z"
+   "last_seen": "2026-12-14T19:20:20Z"
   },
   {
    "title": "Web Developer",
@@ -209,7 +183,7 @@
    "wordpress_board": false,
    "id": "f011df9793fa",
    "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-14T19:19:24Z"
+   "last_seen": "2026-12-14T19:20:20Z"
   },
   {
    "title": "WordPress & Elementor Developer for VPS Hosting Website",
@@ -239,7 +213,7 @@
    "wordpress_board": true,
    "id": "226e61b5c6c1",
    "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-14T19:19:24Z"
+   "last_seen": "2026-12-14T19:20:20Z"
   }
  ]
 }

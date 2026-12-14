@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T19:19:24Z",
+ "generated_at": "2026-12-14T19:20:20Z",
  "sources": [
   {
    "name": "WordPress Jobs",
@@ -17,7 +17,7 @@
    "ok": true,
    "failed": false,
    "listings": 9,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 2
   },
   {
@@ -415,7 +415,7 @@
    "ok": true,
    "failed": false,
    "listings": 520,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 0
   },
   {
@@ -434,7 +434,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 0
   },
   {
@@ -482,7 +482,7 @@
    "ok": true,
    "failed": false,
    "listings": 23,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 0
   },
   {
@@ -515,8 +515,8 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-14T19:19:24Z",
-   "vacancies": 3
+   "checked_at": "2026-12-14T19:20:20Z",
+   "vacancies": 2
   },
   {
    "name": "Greenhouse",
@@ -534,7 +534,7 @@
    "ats": "greenhouse",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 0
   },
   {
@@ -550,9 +550,9 @@
    "note": null,
    "extra": null,
    "ats": "lever",
-   "boards_read": 0,
-   "listings": 0,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "boards_read": 1,
+   "listings": 115,
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 0
   },
   {
@@ -568,9 +568,9 @@
    "note": null,
    "extra": null,
    "ats": "ashby",
-   "boards_read": 0,
-   "listings": 0,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "boards_read": 1,
+   "listings": 62,
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 0
   },
   {
@@ -588,7 +588,7 @@
    "ats": "workable",
    "boards_read": 1,
    "listings": 14,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 0
   },
   {
@@ -606,7 +606,7 @@
    "ats": "smartrecruiters",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 0
   },
   {
@@ -625,7 +625,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "vacancies": 1
   }
  ],
@@ -635,7 +635,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 14,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": "workable",
    "vacancies": 0
   },
@@ -644,7 +644,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": null,
    "vacancies": 0
   },
@@ -653,7 +653,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": null,
    "vacancies": 0
   },
@@ -662,7 +662,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 10,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": null,
    "vacancies": 0
   },
@@ -671,7 +671,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": null,
    "vacancies": 0
   },
@@ -680,7 +680,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 7,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": null,
    "vacancies": 0
   },
@@ -689,7 +689,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": null,
    "vacancies": 0
   },
@@ -698,7 +698,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": null,
    "vacancies": 0
   },
@@ -707,8 +707,26 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:19:24Z",
+   "checked_at": "2026-12-14T19:20:20Z",
    "ats": null,
+   "vacancies": 0
+  },
+  {
+   "name": "Think Ahead",
+   "ok": 1,
+   "failed": 0,
+   "listings": 115,
+   "checked_at": "2026-12-14T19:20:20Z",
+   "ats": "lever",
+   "vacancies": 0
+  },
+  {
+   "name": "1Password",
+   "ok": 1,
+   "failed": 0,
+   "listings": 62,
+   "checked_at": "2026-12-14T19:20:20Z",
+   "ats": "ashby",
    "vacancies": 0
   }
  ]
