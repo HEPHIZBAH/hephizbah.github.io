@@ -4,6 +4,9 @@ max_age_days: 7       # keep jobs posted within this many days (the page shows t
 
 # A job title must contain one of these...
 core_titles: [wordpress, woocommerce, shopify, elementor, divi]
+# A title must also say what the role is (so "Shopify Ecommerce Manager" is skipped)
+role_words: [developer, engineer, expert, specialist, webmaster, programmer, designer, technician, support,
+             maintenance, migration, freelancer, consultant, builder]
 # ...or one of these, as long as the ad also mentions a word from general_must_mention
 general_titles: [web developer, website developer, webmaster, php developer, php engineer, frontend developer,
                  front-end developer, front end developer, frontend engineer, front-end engineer, website support,

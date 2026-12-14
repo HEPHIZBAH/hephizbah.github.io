@@ -38,7 +38,8 @@ class Titles(unittest.TestCase):
     def test_unwanted_titles(self):
         for title in ["React Developer", "WordPress / React Developer", "Full Stack Web Developer",
                       "Laravel Developer", "Senior .NET Developer", "Java Developer",
-                      "Junior WordPress Developer", "Marketing Manager", "Software Engineer"]:
+                      "Junior WordPress Developer", "Marketing Manager", "Software Engineer",
+                      "Ecommerce Manager (Shopify, US Consulting Firm)"]:
             self.assertIsNone(self.check(title=title), title)
 
     def test_plain_web_developer_needs_web_skills(self):

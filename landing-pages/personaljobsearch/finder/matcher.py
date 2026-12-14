@@ -18,7 +18,7 @@ def title_ok(title, cfg):
     if any_of(t, cfg["title_exclude"]):
         return False
     if any_of(t, cfg["core_titles"]):
-        return True
+        return any_of(t, cfg["role_words"])
     return any_of(t, cfg["general_titles"]) and not any_of(t, cfg["general_exclude"])
 
 
