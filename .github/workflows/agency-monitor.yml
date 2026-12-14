@@ -2,7 +2,7 @@ name: Check agencies
 
 on:
   schedule:
-    - cron: "41 5 * * *"   # once a day, about 06:41 in Lagos (05:41 UTC)
+    - cron: "47 5 * * *"   # once a day, about 06:41 in Lagos (05:41 UTC)
   workflow_dispatch:        # adds a "Run workflow" button under Actions
 
 permissions:
