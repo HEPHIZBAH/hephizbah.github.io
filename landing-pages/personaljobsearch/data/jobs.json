@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at": "2026-12-14T17:09:39Z",
+  "generated_at": "2026-12-14T17:11:19Z",
   "remotive_at": "2026-12-14T17:09:39Z",
-  "listings_checked": 871,
-  "matches": 36,
-  "new_today": 36,
+  "listings_checked": 859,
+  "matches": 34,
+  "new_today": 34,
   "sources": [
    {
     "name": "Human Made",
@@ -61,12 +61,6 @@
     "listings": 0
    },
    {
-    "name": "Shrimpton Agency",
-    "ok": 0,
-    "failed": 1,
-    "listings": 0
-   },
-   {
     "name": "We Work Remotely",
     "ok": 3,
     "failed": 0,
@@ -89,12 +83,6 @@
     "ok": 1,
     "failed": 0,
     "listings": 100
-   },
-   {
-    "name": "Remotive",
-    "ok": 1,
-    "failed": 0,
-    "listings": 12
    }
   ]
  },
@@ -121,7 +109,7 @@
    "posted": "2026-12-12",
    "id": "3de2f5bc557e",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior React Full-stack Developer",
@@ -145,7 +133,7 @@
    "posted": "",
    "id": "ed96f2568532",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "WordPress Developer",
@@ -170,7 +158,7 @@
    "posted": "",
    "id": "2a1a8fa457cc",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Front-End Developer",
@@ -193,10 +181,10 @@
    "posted": "",
    "id": "dfa6f3bd6b67",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
-   "title": "View Shopify Developer Job Role",
+   "title": "Shopify Developer",
    "company": "ProfileTree",
    "url": "https://profiletree.com/shopify-developer/",
    "location": "Remote",
@@ -214,7 +202,7 @@
    "posted": "",
    "id": "e3e38d8f9c08",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "WordPress Developer",
@@ -236,7 +224,7 @@
    "posted": "2026-12-07",
    "id": "d8aec816319e",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Freelance Senior Web Engineer",
@@ -258,31 +246,7 @@
    "posted": "",
    "id": "6cc78b1b2bce",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
-  },
-  {
-   "title": "Senior .NET Developer",
-   "company": "Lemon.io",
-   "url": "https://weworkremotely.com/remote-jobs/lemon-io-senior-net-developer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
-   "location": "Anywhere in the World",
-   "type": "Full-Time",
-   "pay": "PAY NOT LISTED",
-   "label": "OPEN",
-   "score": 12,
-   "tags": [
-    "WordPress",
-    "PHP",
-    "React",
-    "Shopify",
-    "Contract"
-   ],
-   "summary": "Headquarters: New York, NY URL: https://lemon.io Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than…",
-   "source": "We Work Remotely",
-   "source_url": "https://weworkremotely.com",
-   "posted": "",
-   "id": "17fd61f0c9cc",
-   "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior Back-end Developer",
@@ -305,7 +269,7 @@
    "posted": "2026-11-26",
    "id": "18185c2178b8",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior Full Stack Web Developer - Marketing Team",
@@ -327,7 +291,7 @@
    "posted": "2026-12-07",
    "id": "d33c8f16246d",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Front-End Developer (Flex-Time) (Remote/Global)",
@@ -350,7 +314,7 @@
    "posted": "2026-12-10",
    "id": "56f6122ee7dd",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "PHP Developer (Flex-Time) (Remote/Global)",
@@ -373,7 +337,7 @@
    "posted": "2026-12-10",
    "id": "3177418be352",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior PHP Developer",
@@ -397,7 +361,7 @@
    "posted": "2026-12-08",
    "id": "2071fed7ced9",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior Shopify Developer (Remote + Flexible)",
@@ -419,7 +383,7 @@
    "posted": "",
    "id": "dcf49a65be4d",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Partner Engineer, Certified Integrators",
@@ -442,7 +406,7 @@
    "posted": "2026-12-09",
    "id": "a8ac05a56afa",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior PHP/Wordpress Developer",
@@ -463,7 +427,7 @@
    "posted": "2026-12-14",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior Fullstack Developer (React.js / Node.js)",
@@ -483,7 +447,7 @@
    "posted": "",
    "id": "4bf7326fdc32",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Web Developer",
@@ -505,28 +469,7 @@
    "posted": "2026-12-11",
    "id": "f011df9793fa",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
-  },
-  {
-   "title": "Full Stack Developer - Java & React (f/m/d)",
-   "company": "ecosio",
-   "url": "https://jobicy.com/jobs/168632-full-stack-developer-java-react-f-m-d-4",
-   "location": "Austria, Croatia, Germany, Hungary, Italy, Portugal, Spain, UK",
-   "type": "Full-Time",
-   "pay": "PAY NOT LISTED",
-   "label": "RESTRICTED",
-   "score": 9,
-   "tags": [
-    "React",
-    "Maintenance"
-   ],
-   "summary": "Company Description ecosio is a fast-growing, innovative service company and a leading provider of B2B integration, specialising in electronic data interchange (EDI), Web EDI and e-invoicing. ecosio is part of Vertex, Inc., a leading…",
-   "source": "Jobicy",
-   "source_url": "https://jobicy.com",
-   "posted": "2026-12-12",
-   "id": "4bf5375d71fb",
-   "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Full-Stack Developer",
@@ -569,7 +512,7 @@
    "posted": "2026-12-09",
    "id": "db1ea5304f95",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "SDK Engineer",
@@ -591,7 +534,7 @@
    "posted": "2026-12-09",
    "id": "54fac387e20b",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Staff Platform Engineer - UK",
@@ -612,7 +555,7 @@
    "posted": "2026-12-14",
    "id": "ffeb515339f4",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Presales Engineer (French speaker)",
@@ -633,7 +576,7 @@
    "posted": "2026-12-13",
    "id": "fb426392051e",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Front-End Software Developer (BT-26239)",
@@ -654,7 +597,7 @@
    "posted": "2026-12-13",
    "id": "056700cdc29a",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Staff Demo Engineer",
@@ -675,7 +618,7 @@
    "posted": "2026-12-12",
    "id": "432564db9713",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior Software Engineer II, Agentic Apps",
@@ -698,7 +641,7 @@
    "posted": "",
    "id": "bc89614f05f8",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Engineering Lead – Cloud & Software (Active Secret)",
@@ -719,7 +662,7 @@
    "posted": "",
    "id": "c31f041cb5ee",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior Software Engineer, Full Stack (80% backend)",
@@ -740,7 +683,7 @@
    "posted": "",
    "id": "77fe0198394b",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior Fullstack Engineer, Customer Context",
@@ -761,7 +704,7 @@
    "posted": "",
    "id": "3c12f7e67752",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Business Developer",
@@ -782,7 +725,7 @@
    "posted": "2026-12-09",
    "id": "9a9bdf7b7d9c",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Software Engineer, ChessKid",
@@ -803,7 +746,7 @@
    "posted": "2026-12-13",
    "id": "71fb4d436dc0",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Snr Developer",
@@ -825,7 +768,7 @@
    "posted": "2026-12-12",
    "id": "e90e699c6d9b",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Senior PHP Engineer",
@@ -846,7 +789,7 @@
    "posted": "2026-12-13",
    "id": "2b859fb578fa",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Presales Engineer",
@@ -867,7 +810,7 @@
    "posted": "2026-12-13",
    "id": "4ea03cc6b813",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   },
   {
    "title": "Engineering Manager, Rewards",
@@ -887,7 +830,7 @@
    "posted": "2026-12-10",
    "id": "475b02809e60",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-14T17:09:39Z"
+   "last_seen": "2026-12-14T17:11:19Z"
   }
  ]
 }
