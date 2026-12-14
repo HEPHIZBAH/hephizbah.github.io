@@ -55,4 +55,8 @@ A separate page, `agencies.html` (switch between the two with **Jobs | Agencies*
 - **The 40 starting agencies are research targets.** Their categories and specialisations are suggestions until checked. Careers pages, contacts and locations are left empty rather than guessed; each card has a Google link to find them.
 - Code: `agency/agency-data.js` (the 40 agencies and lists), `agency/agency-storage.js`, `agency/agency-search.js`, `agency/agencies.js`, `agency/agencies.css`.
 
-**Next stages:** 2. daily website and careers-page checks with vacancy collection; 3. contract, white-label and partnership opportunities; 4. outreach tracker; 5. full backups and tuning.
+**Stage 2 (live):** a daily check (`finder/agency_monitor.py`, schedule `.github/workflows/agency-monitor.yml`) opens each agency's website if robots.txt allows, confirms the agency's name appears there, looks for a careers page (linked from the homepage, or at a common address such as /careers, kept only if it loads and talks about jobs), and reads it: through an employer job board's public feed where there is one, otherwise the job links on the page. It also matches jobs the Job Finder collected from these agencies. Results go to `data/agency-status.json`.
+
+The Vacancies tab keeps three kinds apart: **Collected automatically**, **Added by you** (saved in your browser and included in backups), and **Search shortcuts** (seven Google `site:` searches per agency plus any of 15 role titles, never counted as vacancies). A job that disappears from a careers page is marked "No longer listed" and dropped after 30 days. Agencies you add in the browser aren't part of the daily check.
+
+**Next stages:** 3. contract, white-label and partnership opportunities; 4. outreach tracker; 5. full backups and tuning.

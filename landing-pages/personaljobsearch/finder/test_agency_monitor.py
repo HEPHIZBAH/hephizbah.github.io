@@ -1,0 +1,125 @@
+"""Checks the agency checker with made-up pages. Run: python -m unittest -v test_agency_monitor"""
+import json
+import tempfile
+import unittest
+from datetime import timedelta
+from pathlib import Path
+from unittest import mock
+
+import agency_monitor as m
+import sources
+
+NOW = m.now()
+HOME = """<html><head><title>Bright Agency | WordPress websites</title>
+<meta name="description" content="A Bristol WordPress agency."></head><body>
+<a href="/services/web-design/">Web Design</a><a href="/blog/we-are-hiring-tips/">Blog</a>
+<a href="/careers/">Careers</a></body></html>"""
+CAREERS = """<html><body><h1>Join us</h1><a href="/services/seo/">SEO</a>
+<a href="/careers/senior-wordpress-developer/">Senior WordPress Developer</a>
+<a href="/careers/account-manager/">Account Manager</a>
+<a href="/careers/">Careers</a></body></html>"""
+
+
+def resp(text, url):
+    return mock.Mock(text=text, url=url, status_code=200)
+
+
+class Names(unittest.TestCase):
+    def test_name_checks(self):
+        self.assertTrue(m.name_matches("Human Made", "Human Made: Enterprise WordPress"))
+        self.assertTrue(m.name_matches("HUEMOR", "Huemor | Web Design Agency"))
+        self.assertTrue(m.name_matches("10 Degrees", "10 Degrees - WordPress Agency Newcastle"))
+        self.assertTrue(m.name_matches("Atomic Smash", "", "", "", "https://atomicsmash.co.uk/"))
+        self.assertFalse(m.name_matches("10up", "Fueled | Digital Product Agency", "", "", "https://fueled.com/"))
+
+    def test_seed_is_read_from_the_page_data(self):
+        seed = m.load_seed()
+        self.assertEqual(len(seed), 40)
+        self.assertEqual(seed[0]["name"], "rtCamp")
+
+
+class Careers(unittest.TestCase):
+    def test_finds_linked_careers_page_and_reads_roles(self):
+        with mock.patch.object(sources, "allowed", return_value=True), \
+             mock.patch.object(m, "try_page", return_value=(True, "https://bright.test/careers/")), \
+             mock.patch.object(sources, "get", side_effect=[resp(HOME, "https://bright.test/"),
+                                                             resp(CAREERS, "https://bright.test/careers/")]):
+            res, found = m.check_agency({"name": "Bright Agency", "website": "https://bright.test/"}, NOW)
+        self.assertTrue(res["site_ok"] and res["name_confirmed"])
+        self.assertEqual((res["careers_url"], res["careers_found"]), ("https://bright.test/careers/", "linked from the homepage"))
+        self.assertEqual([f["title"] for f in found], ["Senior WordPress Developer", "Account Manager"])  # menu links ignored
+        self.assertEqual(res["hiring_status"], "Hiring a WordPress or web role")
+        self.assertEqual(m.keywords("Senior WordPress Developer"), ["WordPress"])
+
+    def test_no_careers_page_leaves_it_empty(self):
+        home = "<html><title>Quiet Agency</title><a href='/about/'>About</a></html>"
+        with mock.patch.object(sources, "allowed", return_value=True), \
+             mock.patch.object(m, "try_page", return_value=(False, "")), \
+             mock.patch.object(sources, "get", return_value=resp(home, "https://quiet.test/")):
+            res, found = m.check_agency({"name": "Quiet Agency", "website": "https://quiet.test/"}, NOW)
+        self.assertEqual((res["careers_url"], res["hiring_status"], found), ("", "No careers page found", []))
+
+    def test_robots_refusal_is_respected(self):
+        with mock.patch.object(sources, "allowed", return_value=False), mock.patch.object(sources, "get") as get:
+            res, _ = m.check_agency({"name": "Private", "website": "https://private.test/"}, NOW)
+        get.assert_not_called()
+        self.assertIn("robots.txt", res["note"])
+
+    def test_employer_job_board_is_read_through_its_feed(self):
+        page = "<a href='https://jobs.lever.co/bright/123'>WordPress Developer</a>"
+        board = [sources.job("WordPress Developer", "Bright", "https://jobs.lever.co/bright/123", posted="2026-12-14T10:00:00Z")]
+        with mock.patch.object(sources, "allowed", return_value=True), \
+             mock.patch.object(sources, "get", return_value=resp(page, "https://bright.test/careers/")), \
+             mock.patch.dict(sources.BOARDS, {"lever": lambda slug, name, url: board}):
+            found, how = m.read_careers({"name": "Bright"}, "https://bright.test/careers/")
+        self.assertEqual((how, found[0]["sourceType"], found[0]["datePosted"]), ("lever", "Lever", "2026-12-14T10:00:00Z"))
+
+    def test_website_that_moved_is_reported(self):
+        with mock.patch.object(sources, "allowed", return_value=True), \
+             mock.patch.object(m, "try_page", return_value=(False, "")), \
+             mock.patch.object(sources, "get", return_value=resp("<title>Fueled</title>", "https://fueled.com/")):
+            res, _ = m.check_agency({"name": "10up", "website": "https://10up.com/"}, NOW)
+        self.assertFalse(res["name_confirmed"])
+        self.assertIn("fueled.com", res["note"])
+
+
+class Vacancies(unittest.TestCase):
+    A = [{"id": "bright", "name": "Bright Agency", "country": "UK"}]
+    RES = {"bright": {"site_ok": True, "careers_url": "https://bright.test/careers/"}}
+
+    def job(self, title="WordPress Developer", url="https://bright.test/careers/wp/", src="Careers page"):
+        return {"title": title, "applicationUrl": url, "sourceType": src, "jobType": "", "location": "", "datePosted": None}
+
+    def test_first_seen_kept_and_gone_jobs_marked(self):
+        first = m.merge_vacancies([], self.A, self.RES, {"bright": [self.job()]}, NOW)
+        self.assertEqual((len(first), first[0]["status"], first[0]["keywords"]), (1, "Listed", ["WordPress"]))
+        later = NOW + timedelta(days=1)
+        again = m.merge_vacancies(first, self.A, self.RES, {"bright": [self.job()]}, later)
+        self.assertEqual(again[0]["firstSeen"], first[0]["firstSeen"])
+        gone = m.merge_vacancies(first, self.A, self.RES, {"bright": []}, later)
+        self.assertEqual(gone[0]["status"], "No longer listed")
+        dropped = m.merge_vacancies(first, self.A, self.RES, {"bright": []}, NOW + timedelta(days=31))
+        self.assertEqual(dropped, [])
+
+    def test_failed_check_keeps_jobs_as_they_were(self):
+        first = m.merge_vacancies([], self.A, self.RES, {"bright": [self.job()]}, NOW)
+        kept = m.merge_vacancies(first, self.A, {"bright": {"site_ok": False}}, {"bright": []}, NOW + timedelta(days=1))
+        self.assertEqual(kept[0]["status"], "Listed")
+
+    def test_same_job_from_two_places_shown_once(self):
+        both = [self.job(), self.job(url="https://weworkremotely.com/x", src="Job board (We Work Remotely)")]
+        out = m.merge_vacancies([], self.A, self.RES, {"bright": both}, NOW)
+        self.assertEqual((len(out), out[0]["alsoOn"]), (1, ["Job board (We Work Remotely)"]))
+
+    def test_job_finder_jobs_matched_to_agencies(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "jobs.json"
+            f.write_text(json.dumps({"jobs": [{"title": "Shopify Developer", "company": "Bright Agency Ltd", "url": "https://w.test/1", "source": "Himalayas"},
+                                              {"title": "PHP Developer", "company": "Other Co", "url": "https://w.test/2", "source": "Jobicy"}]}))
+            with mock.patch.object(m, "JOBS", f):
+                got = m.from_job_finder(self.A)
+        self.assertEqual([j["title"] for j in got["bright"]], ["Shopify Developer"])
+
+
+if __name__ == "__main__":
+    unittest.main()

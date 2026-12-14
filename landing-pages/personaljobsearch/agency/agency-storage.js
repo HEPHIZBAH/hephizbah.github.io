@@ -35,6 +35,10 @@ window.AFStore = (() => {
 
   function saveAgencies(list) { return set("agencies", list); }
 
+  /* Vacancies you add yourself (collected ones come from data/agency-status.json and aren't stored here) */
+  function loadVacancies() { const v = get("vacancies", []); return Array.isArray(v) ? v : []; }
+  function saveVacancies(list) { return set("vacancies", list); }
+
   function remember(id) {  // a deleted starting agency stays deleted when the seed list grows
     const deleted = get("deleted", []);
     if (!deleted.includes(id)) { deleted.push(id); set("deleted", deleted); }
@@ -43,7 +47,8 @@ window.AFStore = (() => {
   function backup() {
     return {
       app: "Agency Finder", format: 1, exported_at: new Date().toISOString(),
-      data: { agencies: get("agencies", []), deleted: get("deleted", []), seedVersion: get("seedVersion", D.SEED_VERSION), settings: get("settings", {}) },
+      data: { agencies: get("agencies", []), vacancies: loadVacancies(), deleted: get("deleted", []),
+        seedVersion: get("seedVersion", D.SEED_VERSION), settings: get("settings", {}) },
     };
   }
 
@@ -53,6 +58,7 @@ window.AFStore = (() => {
     const bad = obj.data.agencies.find((a) => !a || typeof a.id !== "string" || typeof a.name !== "string");
     if (bad) return "The backup file is damaged: an agency is missing its name.";
     set("agencies", obj.data.agencies);
+    set("vacancies", Array.isArray(obj.data.vacancies) ? obj.data.vacancies : []);
     set("deleted", Array.isArray(obj.data.deleted) ? obj.data.deleted : []);
     set("seedVersion", obj.data.seedVersion || D.SEED_VERSION);
     set("settings", obj.data.settings || {});
@@ -74,5 +80,5 @@ window.AFStore = (() => {
     return [cols.join(",")].concat(list.map((a) => cols.map((c) => cell(a[c])).join(","))).join("\n");
   }
 
-  return { get, set, available, loadAgencies, saveAgencies, remember, backup, restore, reset, csv };
+  return { get, set, available, loadAgencies, saveAgencies, loadVacancies, saveVacancies, remember, backup, restore, reset, csv };
 })();

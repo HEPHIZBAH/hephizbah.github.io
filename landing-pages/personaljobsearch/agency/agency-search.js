@@ -21,5 +21,18 @@ window.AFSearch = (() => {
 
   function findWebsite(name) { return G + encodeURIComponent(`"${name}" agency`); }
 
-  return { host, siteSearch, findCareers, findWebsite };
+  /* The seven standard searches for every agency */
+  const STANDARD = [["WordPress", "WordPress"], ["Developer", "developer"], ["Careers", "careers"], ["Jobs", "jobs"],
+    ["Vacancy", "vacancy OR vacancies"], ["Elementor", "Elementor"], ["PHP", "PHP"]];
+
+  /* The roles to look for */
+  const ROLES = ["WordPress Developer", "Senior WordPress Developer", "Junior WordPress Developer", "Elementor Developer",
+    "Divi Developer", "WooCommerce Developer", "PHP Developer", "Frontend Developer", "Website Developer",
+    "Website Maintenance Specialist", "WordPress Support Specialist", "WordPress Plugin Developer", "Website Designer",
+    "Web Developer", "Technical SEO Specialist"];
+
+  function standard(agency) { return STANDARD.map(([label, words]) => [label, siteSearch(agency, words)]); }
+  function role(agency, title) { return siteSearch(agency, `"${title}"`); }
+
+  return { host, siteSearch, findCareers, findWebsite, standard, role, ROLES };
 })();

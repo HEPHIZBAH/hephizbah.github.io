@@ -32,7 +32,7 @@
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" id="tab-overview" aria-controls="overview" data-tab="overview">Overview</button>
     <button class="tab" role="tab" id="tab-directory" aria-controls="directory" data-tab="directory">Directory</button>
-    <button class="tab" role="tab" id="tab-vacancies" aria-controls="vacancies" data-tab="vacancies">Vacancies <span class="soon">Stage 2</span></button>
+    <button class="tab" role="tab" id="tab-vacancies" aria-controls="vacancies" data-tab="vacancies">Vacancies</button>
     <button class="tab" role="tab" id="tab-opportunities" aria-controls="opportunities" data-tab="opportunities">Opportunities <span class="soon">Stage 3</span></button>
     <button class="tab" role="tab" id="tab-outreach" aria-controls="outreach" data-tab="outreach">Outreach <span class="soon">Stage 4</span></button>
     <button class="tab" role="tab" id="tab-saved" aria-controls="saved" data-tab="saved">Saved</button>
@@ -52,7 +52,7 @@
       <div class="panel">
         <h2>Where things stand</h2>
         <p class="hint" id="checkState"></p>
-        <p class="hint">Categories and specialisations on the 40 starting agencies are suggestions until checked. Careers pages, contacts and locations are left empty rather than guessed. Each card has a Google link to find them.</p>
+        <p class="hint">Categories and specialisations on the 40 starting agencies are suggestions until you check them. Careers pages found by the daily check are marked "found automatically". Contacts and locations are never guessed.</p>
       </div>
     </section>
 
@@ -63,6 +63,14 @@
         <select id="fCountry" aria-label="Country"><option value="">All countries</option><option value="US">United States</option><option value="UK">United Kingdom</option></select>
         <select id="fCategory" aria-label="Category"><option value="">All categories</option></select>
         <select id="fSpec" aria-label="Specialisation"><option value="">All specialisations</option></select>
+        <select id="fHiring" aria-label="Hiring status">
+          <option value="">Any hiring status</option>
+          <option value="wp">Hiring a WordPress or web role</option>
+          <option value="any">Hiring (any role)</option>
+          <option value="careers">Has a careers page</option>
+          <option value="none">No careers page found</option>
+          <option value="unchecked">Not checked yet</option>
+        </select>
       </div>
       <div class="tools">
         <label class="check"><input type="checkbox" id="fSaved"> Saved only</label>
@@ -78,8 +86,29 @@
 
     <!-- Coming in later stages -->
     <section id="vacancies" role="tabpanel" aria-labelledby="tab-vacancies" hidden>
-      <div class="panel"><h2>Vacancy monitor: coming in Stage 2</h2>
-        <p class="hint">A daily check will confirm each agency's website and careers page and collect vacancies where that's allowed. You'll also get Google search links for each agency. Until then, each agency's card has a "Find careers page" link.</p></div>
+      <p class="hint" id="vacState"></p>
+      <div class="tools">
+        <span class="seg" role="group" aria-label="Kind">
+          <button type="button" data-kind="collected" aria-pressed="true">Collected automatically</button>
+          <button type="button" data-kind="manual" aria-pressed="false">Added by you</button>
+          <button type="button" data-kind="search" aria-pressed="false">Search shortcuts</button>
+        </span>
+      </div>
+      <p class="kind-note" id="kindNote"></p>
+      <div class="tools" id="vacTools">
+        <select id="vCountry" aria-label="Country"><option value="">All countries</option><option value="US">United States</option><option value="UK">United Kingdom</option></select>
+        <select id="vRole" aria-label="Role"><option value="">All roles</option></select>
+        <label class="check" id="vMineWrap"><input type="checkbox" id="vMine" checked> Only roles matching my skills</label>
+        <label class="check" id="vGoneWrap"><input type="checkbox" id="vGone"> Include jobs no longer listed</label>
+        <button class="btn small" type="button" id="addVacancy" hidden>+ Add a vacancy</button>
+      </div>
+      <div class="tools" id="searchTools" hidden>
+        <select id="sCountry" aria-label="Country"><option value="">All countries</option><option value="US">United States</option><option value="UK">United Kingdom</option></select>
+        <select id="sRole" aria-label="Extra role search"><option value="">No extra role</option></select>
+        <input type="search" id="sQ" placeholder="Filter agencies" aria-label="Filter agencies">
+      </div>
+      <p class="count" id="vacCount" aria-live="polite"></p>
+      <div id="vacList"></div>
     </section>
     <section id="opportunities" role="tabpanel" aria-labelledby="tab-opportunities" hidden>
       <div class="panel"><h2>Contract, white-label and partnership opportunities: coming in Stage 3</h2>
@@ -129,6 +158,30 @@
     <button class="btn ghost" type="button" data-close>Close</button>
     <button class="btn" type="button" id="dEdit">Edit</button>
   </div>
+</dialog>
+
+<!-- Add or edit a vacancy you found yourself -->
+<dialog id="vEditor" aria-labelledby="vTitle">
+  <form id="vForm" novalidate>
+    <div class="dlg-head"><h2 id="vTitle">Add a vacancy</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
+    <div class="dlg-body">
+      <p class="hint">For a real job ad you found yourself. It's saved in this browser and marked "Added by you".</p>
+      <label class="field">Agency *<select name="agencyId" required></select></label>
+      <label class="field">Job title *<input name="title" required maxlength="160"></label>
+      <label class="field">Link to the job ad or application *<input name="applicationUrl" type="url" required placeholder="https://"></label>
+      <div class="row">
+        <label class="field">Job type<select name="jobType"><option>Not stated</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Freelance</option></select></label>
+        <label class="field">Date posted<input name="datePosted" type="date"><small>Only if the ad shows it.</small></label>
+      </div>
+      <label class="field">Notes<textarea name="notes" maxlength="2000"></textarea></label>
+      <p class="err" id="vError" role="alert"></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger" type="button" id="vDelete" hidden>Delete</button>
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
 </dialog>
 
 <!-- Add or edit -->

@@ -1,0 +1,42 @@
+name: Check agencies
+
+on:
+  schedule:
+    - cron: "41 5 * * *"   # once a day, about 06:41 in Lagos (05:41 UTC)
+  workflow_dispatch:        # adds a "Run workflow" button under Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: job-finder         # shared with the Job Finder, so the two never save at the same time
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: landing-pages/personaljobsearch/finder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Test the checker
+        run: python -m unittest -v test_agency_monitor
+      - name: Check agency websites and careers pages
+        run: python agency_monitor.py
+      - name: Publish the results
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add landing-pages/personaljobsearch/data/agency-status.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update agency checks"
+          git pull --rebase
+          git push

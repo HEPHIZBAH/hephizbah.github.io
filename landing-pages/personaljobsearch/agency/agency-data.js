@@ -10,7 +10,7 @@ window.AF_DATA = {
   CATEGORIES: ["WordPress Development", "Digital Marketing", "SEO Agency", "Web Design Agency", "Creative Agency", "Ecommerce Agency", "Full-service Marketing Agency", "Website Maintenance Agency", "B2B Marketing Agency"],
   SPECIALISATIONS: ["WordPress", "SEO", "Web Design", "Digital Marketing", "Ecommerce", "Creative", "Full-service"],
   RELEVANCE: ["High", "Medium", "Low", "Unknown"],
-  HIRING_STATUSES: ["Not checked yet", "No careers page found", "Careers page, no open roles", "Hiring", "Hiring a WordPress role"],
+  HIRING_STATUSES: ["Not checked yet", "No careers page found", "Careers page found, no roles detected", "Hiring (other roles)", "Hiring a WordPress or web role"],
   OUTREACH_STATUSES: ["Not contacted", "Researching contact", "Ready to contact", "Email sent", "LinkedIn contacted", "Awaiting response", "Follow-up due", "Responded", "Interested", "Opportunity discussed", "Partnership established", "Rejected", "Archived"],
   SEED: [
    {
