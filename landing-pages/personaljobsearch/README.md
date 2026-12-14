@@ -22,6 +22,14 @@ The page is public to anyone with the link, but it isn't linked from the portfol
 Careers pages don't show dates, so a job there counts as posted when it first appears on the page.
 Himalayas dates a listing by its last update, which is usually, but not always, the posting date.
 
+## Sources
+
+Read automatically: WordPress Jobs (jobs.wordpress.net), We Work Remotely, Working Nomads, Himalayas, Jobicy, Remote OK, Remotive, the agency careers pages in `finder/agencies.yaml`, and Reed once a key is added.
+
+**Turning on Reed:** sign up for a free key at https://www.reed.co.uk/developers/jobseeker, then add it on GitHub under Settings > Secrets and variables > Actions as `REED_API_KEY`.
+
+LinkedIn, Indeed, Glassdoor and similar sites don't allow automatic collection. The Sources tab has Google links for them instead.
+
 ## Not included
 
 - Applying for jobs, or contacting agencies

@@ -24,6 +24,9 @@ keywords:
   Part-time & contract: [contract, contractor, freelance, freelancer, part-time, part time]
 
 sources:
+  wordpress_jobs: true      # jobs.wordpress.net
+  working_nomads: true
+  reed_queries: [wordpress developer, shopify developer]   # only runs once a REED_API_KEY secret exists
   remotive: true
   remote_ok: true
   himalayas_queries: [wordpress, shopify, web developer]

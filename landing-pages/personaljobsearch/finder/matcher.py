@@ -69,9 +69,15 @@ def title_ok(title, cfg):
     return any_of(t, cfg["general_titles"]) and not any_of(t, cfg["general_exclude"])
 
 
+def keep_title(job, cfg):
+    if job.get("wordpress_board"):
+        return not any_of(job["title"].lower(), cfg["title_exclude"])
+    return title_ok(job["title"], cfg)
+
+
 def evaluate(job, cfg):
     """The job ready for the dashboard, or None to skip it."""
-    if not title_ok(job["title"], cfg):
+    if not keep_title(job, cfg):
         return None
     every = " ".join((job["title"], job["text"], job.get("type") or "")).lower()
     if not any_of(every, cfg["must_mention"]):
@@ -90,4 +96,5 @@ def evaluate(job, cfg):
         "summary": job["text"] if len(job["text"]) <= 240 else job["text"][:240].rsplit(" ", 1)[0] + "…",
         "source": job.get("source") or job["company"], "source_url": job.get("source_url") or "",
         "posted": job.get("posted") or "",
+        "wordpress_board": bool(job.get("wordpress_board")),
     }

@@ -165,5 +165,53 @@ class Feeds(unittest.TestCase):
             self.assertEqual(sources.wwr("feed")[0]["posted"], "2026-12-14T10:00:00Z")
 
 
+class NewSources(unittest.TestCase):
+    def fake(self, payload=None, content=b""):
+        r = mock.Mock(content=content)
+        r.json.return_value = payload
+        return mock.patch.object(sources, "get", return_value=r)
+
+    def test_wordpress_jobs_board(self):
+        rss = ("<rss xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>"
+               "<item><title>Need help moving my site to new hosting</title><link>https://wp.test/1</link>"
+               "<category>Migration</category><pubDate>Mon, 14 Dec 2026 10:00:00 +0000</pubDate>"
+               "<content:encoded>Move a WooCommerce site and DNS. Work from anywhere.</content:encoded></item>"
+               "<item><title>Blog writer</title><link>https://wp.test/2</link><category>Writing</category></item>"
+               "<item><title>React developer for headless site</title><link>https://wp.test/3</link>"
+               "<category>Development</category><content:encoded>Remote</content:encoded></item>"
+               "</channel></rss>").encode()
+        with self.fake(content=rss):
+            got = sources.wordpress_jobs()
+        self.assertEqual(len(got), 2)  # the writing job is skipped
+        kept = [matcher.evaluate(g, CFG) for g in got]
+        self.assertIsNotNone(kept[0])   # any WordPress job title is fine here...
+        self.assertEqual(kept[0]["label"], "OPEN")
+        self.assertIsNone(kept[1])      # ...except unwanted ones like React
+
+    def test_unknown_company_not_merged(self):
+        a = dict(raw(url="https://wp.test/1", company="Not stated"))
+        b = dict(raw(url="https://wp.test/2", company="Not stated"))
+        self.assertEqual(len(collect.merge([], [a, b], CFG, NOW)), 2)
+
+    def test_working_nomads(self):
+        with self.fake([{"title": "WordPress Developer", "company_name": "D", "url": "https://n.test/1",
+                         "category_name": "Development", "tags": "wordpress,php", "location": "Anywhere",
+                         "pub_date": "2026-12-14T05:00:00-05:00"},
+                        {"title": "Sales Lead", "category_name": "Sales", "url": "https://n.test/2"}]):
+            got = sources.working_nomads()
+        self.assertEqual([g["posted"] for g in got], ["2026-12-14T10:00:00Z"])
+
+    def test_reed(self):
+        self.assertEqual(sources.when("14/12/2026"), "2026-12-14T00:00:00Z")
+        r = mock.Mock()
+        r.json.return_value = {"results": [{"jobTitle": "WordPress Developer", "employerName": "E", "locationName": "Leeds",
+                                            "jobUrl": "https://reed.test/1", "date": "14/12/2026", "minimumSalary": 40000,
+                                            "jobDescription": "WordPress, fully remote"}]}
+        with mock.patch.dict("os.environ", {"REED_API_KEY": "k"}), mock.patch.object(sources.requests, "get", return_value=r):
+            j = sources.reed("wordpress developer")[0]
+        self.assertEqual((j["location"], j["pay"]), ("Leeds, UK", "GBP 40,000"))
+        self.assertEqual(matcher.evaluate(j, CFG)["label"], "RESTRICTED")
+
+
 if __name__ == "__main__":
     unittest.main()

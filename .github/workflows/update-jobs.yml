@@ -29,6 +29,8 @@ jobs:
       - name: Test the matching rules
         run: python -m unittest -v test_finder
       - name: Collect jobs
+        env:
+          REED_API_KEY: ${{ secrets.REED_API_KEY }}
         run: python collect.py
       - name: Publish the new list
         working-directory: .

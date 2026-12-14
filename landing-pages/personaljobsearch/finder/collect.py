@@ -4,6 +4,7 @@ Run:  python collect.py
 """
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -58,6 +59,12 @@ def tasks(cfg, agencies, meta, t):
     out += [("Himalayas", lambda q=q: sources.himalayas(q)) for q in src.get("himalayas_queries", [])]
     if src.get("jobicy_tags"):
         out.append(("Jobicy", lambda: sources.jobicy(src["jobicy_tags"])))
+    if src.get("wordpress_jobs"):
+        out.append(("WordPress Jobs", sources.wordpress_jobs))
+    if src.get("working_nomads"):
+        out.append(("Working Nomads", sources.working_nomads))
+    if os.getenv("REED_API_KEY"):
+        out += [("Reed", lambda q=q: sources.reed(q)) for q in src.get("reed_queries", [])]
     if src.get("remote_ok"):
         out.append(("Remote OK", sources.remote_ok))
     # Remotive asks for only a few requests a day
@@ -67,7 +74,7 @@ def tasks(cfg, agencies, meta, t):
     return out
 
 
-BOARDS = {"We Work Remotely", "Himalayas", "Jobicy", "Remote OK", "Remotive"}
+BOARDS = {"WordPress Jobs", "We Work Remotely", "Working Nomads", "Himalayas", "Jobicy", "Remote OK", "Remotive", "Reed"}
 
 
 def collect(cfg, agencies, meta, t):
@@ -106,6 +113,13 @@ def date_undated(found, meta, t):
         known[name] = known[name][-1000:]
 
 
+def name_key(j):
+    """Company and title, used to spot the same job on two sites (not when the company is unknown)."""
+    if j["company"] in ("Unknown", "Not stated"):
+        return ""
+    return f"{j['company']}|{j['title']}".lower()
+
+
 def merge(old_jobs, found, cfg, t):
     """Adds new matches, keeps the earliest posting date, and drops anything
     posted more than max_age_hours ago."""
@@ -114,24 +128,25 @@ def merge(old_jobs, found, cfg, t):
         if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", j.get("posted") or ""):
             j["posted"] = ""
     jobs = {j["id"]: j for j in old_jobs}
-    by_name = {f"{j['company']}|{j['title']}".lower(): j["id"] for j in old_jobs}
+    by_name = {name_key(j): j["id"] for j in old_jobs if name_key(j)}
     for raw in found:
         j = matcher.evaluate(raw, cfg)
         if not j or not j["url"].startswith("http"):
             continue
         jid = make_id(j["url"])
-        name = f"{j['company']}|{j['title']}".lower()
-        jid = jid if jid in jobs else by_name.get(name, jid)
+        name = name_key(j)
+        jid = jid if jid in jobs else by_name.get(name, jid) if name else jid
         if jid in jobs:
             old = jobs[jid]
             j["posted"] = min(x for x in (j["posted"], old.get("posted")) if x) if (j["posted"] or old.get("posted")) else ""
             old.update(j, last_seen=stamp)
         else:
             jobs[jid] = dict(j, id=jid, first_seen=stamp, last_seen=stamp)
-            by_name[name] = jid
+            if name:
+                by_name[name] = jid
     limit = timedelta(hours=cfg["max_age_hours"])
     keep = [j for j in jobs.values()
-            if j.get("posted") and t - parse(j["posted"]) <= limit and matcher.title_ok(j["title"], cfg)]
+            if j.get("posted") and t - parse(j["posted"]) <= limit and matcher.keep_title(j, cfg)]
     keep.sort(key=lambda j: j["posted"], reverse=True)
     return keep
 

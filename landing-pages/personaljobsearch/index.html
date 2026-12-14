@@ -78,6 +78,8 @@
     .rows li { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--line); }
     .rows li:first-child { border-top: 0; }
     .rows .name { font-weight: 600; }
+    #otherSites { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    #otherSites li { border-top: 0; border-bottom: 1px solid var(--line); }
     .rows .note { color: var(--ink-2); font-size: 14px; flex-basis: 100%; }
     .rows .stat { font-size: 14px; color: var(--ink-2); }
     .ok-dot, .bad-dot { font-weight: 700; }
@@ -136,6 +138,9 @@
       <h2 id="notYetHead">Agencies not checked yet</h2>
       <p class="hint">No careers page confirmed for these. Each link searches Google for one.</p>
       <ul class="rows" id="notYet"></ul>
+      <h2>Other job sites</h2>
+      <p class="hint">These sites don't allow automatic collection, so the finder can't read them. Each link searches Google for WordPress or Shopify jobs on that site from the past 24 hours. Google may not have every new job yet.</p>
+      <ul class="rows" id="otherSites"></ul>
       <h2>Search Google yourself</h2>
       <p class="hint">Results from the past 24 hours, in a new tab. Not saved here.</p>
       <ul class="rows" id="google"></ul>
@@ -156,12 +161,21 @@
   const CHIPS = ["WordPress", "Shopify", "Hosting & DNS", "Part-time & contract"];
   const LABELS = { OPEN: "Open to anywhere", CHECK: "Check location", RESTRICTED: "Named countries only" };
   const BOARDS = {
+    "WordPress Jobs": ["https://jobs.wordpress.net", "The official WordPress.org job board. Much of it is freelance or project work, sometimes posted by individuals."],
     "We Work Remotely": ["https://weworkremotely.com", "One of the biggest remote job boards. Employers pay to post."],
     "Remote OK": ["https://remoteok.com", "Long-running remote job board. Employers pay to post."],
     "Himalayas": ["https://himalayas.app", "Remote job board. Its date is when a listing was last updated, which is usually the posting date."],
     "Jobicy": ["https://jobicy.com", "Smaller remote job board."],
     "Remotive": ["https://remotive.com", "Curated remote job board. Checked every 6 hours, as it asks."],
+    "Working Nomads": ["https://www.workingnomads.com", "Remote job board."],
+    "Reed": ["https://www.reed.co.uk", "Large UK job site. Most jobs need the right to work in the UK. Off until a free Reed key is added."],
   };
+  const OTHER_SITES = [
+    ["LinkedIn", "linkedin.com/jobs"], ["Indeed", "indeed.com"], ["Indeed UK", "uk.indeed.com"], ["Glassdoor", "glassdoor.com"],
+    ["Reed", "reed.co.uk"], ["CV-Library", "cv-library.co.uk"], ["Totaljobs", "totaljobs.com"], ["CWJobs", "cwjobs.co.uk"],
+    ["Dice", "dice.com"], ["Built In", "builtin.com"], ["Wellfound", "wellfound.com"], ["Authentic Jobs", "authenticjobs.com"],
+    ["WPJobs.com", "wpjobs.com"], ["Remote.co", "remote.co"], ["Jobspresso", "jobspresso.co"],
+  ];
   const G = "https://www.google.com/search?tbs=qdr:d&q=";
   const SEARCHES = [
     ['"WordPress developer" remote', "WordPress developer, remote"],
@@ -286,12 +300,12 @@
   function renderSources() {
     const src = meta.sources || [];
     const by = Object.fromEntries(src.map((s) => [s.name, s]));
-    const status = (s) => !s ? `<span class="stat">Not checked yet</span>`
+    const status = (s, name) => !s ? `<span class="stat">${name === "Reed" ? "Off: no Reed key yet" : "Not checked yet"}</span>`
       : !s.ok ? `<span class="stat"><span class="bad-dot">✕</span> Couldn't reach it last time</span>`
       : `<span class="stat"><span class="ok-dot">✓</span> ${Number(s.listings).toLocaleString()} listings checked · ${s.on_page || 0} on your list</span>`;
     const boards = Object.keys(BOARDS);
     $("boardsHead").textContent = `Job boards (${boards.length})`;
-    $("boards").innerHTML = boards.map((n) => `<li><span class="name">${ext(BOARDS[n][0], n)}</span>${status(by[n])}<span class="note">${esc(BOARDS[n][1])}</span></li>`).join("");
+    $("boards").innerHTML = boards.map((n) => `<li><span class="name">${ext(BOARDS[n][0], n)}</span>${status(by[n], n)}<span class="note">${esc(BOARDS[n][1])}</span></li>`).join("");
 
     const watch = agencies.watchlist || [];
     const checked = watch.filter((a) => a.careers);
@@ -303,6 +317,8 @@
     $("notYet").innerHTML = notYet.map((a) => `<li><span class="name">${esc(a.name)}</span><span class="stat">${ext(G.replace("tbs=qdr:d&", "") + encodeURIComponent('"' + a.name + '" careers'), "Find careers page")}</span><span class="note">${esc([a.category, a.country].filter(Boolean).join(" · "))}</span></li>`).join("");
     $("srcIntro").textContent = `The finder checks ${boards.length} job boards and ${checked.length} agency careers pages (${marketing} of them marketing agencies) about every 3 hours. A job shows only if it was posted in the last ${meta.max_age_hours || 24} hours.`;
 
+    $("otherSites").innerHTML = OTHER_SITES.map(([name, site]) =>
+      `<li><span class="name">${ext(G + encodeURIComponent(`site:${site} ("WordPress developer" OR "Shopify developer") remote`), name)}</span></li>`).join("");
     $("google").innerHTML = SEARCHES.map(([q, label]) => `<li><span class="name">${ext(G + encodeURIComponent(q), label)}</span></li>`).join("");
     const found = agencies.found || [];
     $("foundHead").textContent = `Agencies spotted in job ads (${found.length})`;

@@ -1,6 +1,7 @@
 """One function per job source. Each returns a list of raw job dicts."""
 import email.utils
 import html
+import os
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -36,7 +37,9 @@ def when(value):
     if value in (None, ""):
         return ""
     try:
-        if isinstance(value, (int, float)) or str(value).isdigit():
+        if re.fullmatch(r"\d\d/\d\d/\d{4}", str(value).strip()):  # Reed: 14/12/2026
+            d = datetime.strptime(str(value).strip(), "%d/%m/%Y").replace(tzinfo=timezone.utc)
+        elif isinstance(value, (int, float)) or str(value).isdigit():
             v = float(value)
             d = datetime.fromtimestamp(v / 1000 if v > 1e12 else v, timezone.utc)
         else:
@@ -117,6 +120,53 @@ def remote_ok():
         out.append(job(j["position"], j.get("company"), j.get("url"), j.get("location"), text, True,
                        money("USD", j.get("salary_min"), j.get("salary_max")), source="Remote OK",
                        source_url="https://remoteok.com", posted=when(j.get("date"))))
+    return out
+
+
+WP_SKIP = {"writing", "design", "translation", "marketing"}
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
+
+
+def wordpress_jobs():
+    """The official WordPress.org job board. Every listing is WordPress work."""
+    out = []
+    for item in ET.fromstring(get("https://jobs.wordpress.net/feed/").content).iter("item"):
+        cats = {c.text.strip().lower() for c in item.findall("category") if c.text}
+        if cats and cats <= WP_SKIP:
+            continue
+        text = item.findtext(CONTENT) or item.findtext("description") or ""
+        j = job(item.findtext("title"), "Not stated", item.findtext("link"), text=text,
+                remote=bool(re.search(r"(?i)\banywhere\b", clean(text))), source="WordPress Jobs",
+                source_url="https://jobs.wordpress.net", posted=when(item.findtext("pubDate")))
+        j["wordpress_board"] = True
+        out.append(j)
+    return out
+
+
+def working_nomads():
+    data = get("https://workingnomads.com/api/exposed_jobs/").json()
+    return [job(j["title"], j.get("company_name"), j.get("url"), j.get("location"),
+                (j.get("description") or "") + " " + (j.get("tags") or ""), True, source="Working Nomads",
+                source_url="https://www.workingnomads.com", posted=when(j.get("pub_date")))
+            for j in data if (j.get("category_name") or "").lower() in ("development", "")]
+
+
+def reed(keywords):
+    """UK jobs through Reed's official API. Needs a free key in the REED_API_KEY secret."""
+    key = os.getenv("REED_API_KEY")
+    if not key:
+        return []
+    r = requests.get("https://www.reed.co.uk/api/1.0/search", params={"keywords": keywords, "resultsToTake": 100},
+                     auth=(key, ""), headers=UA, timeout=25)
+    r.raise_for_status()
+    out = []
+    for j in r.json().get("results", []):
+        if not j.get("jobUrl"):
+            continue
+        out.append(job(j.get("jobTitle"), j.get("employerName"), j["jobUrl"],
+                       f"{j.get('locationName') or ''}, UK".strip(", "), j.get("jobDescription"), False,
+                       money(j.get("currency") or "GBP", j.get("minimumSalary"), j.get("maximumSalary")),
+                       source="Reed", source_url="https://www.reed.co.uk", posted=when(j.get("date"))))
     return out
 
 
