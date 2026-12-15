@@ -7,9 +7,9 @@ The page is public to anyone with the link, but it isn't linked from the portfol
 
 ## How it works
 
-1. Every 3 hours, GitHub runs `finder/collect.py` (schedule: `.github/workflows/update-jobs.yml` at the top of the repository).
+1. **Refresh** on the page starts `finder/collect.py` on GitHub (workflow `.github/workflows/update-jobs.yml`) and shows the new list when it finishes, usually in 2 to 3 minutes. This needs a fine-grained GitHub key with **Actions: Read and write** on this repository only, pasted once per device under **Search settings**; it's kept in that browser only. Without a key, Refresh just reloads the last list. (The workflow also has a 3-hour schedule, but GitHub has never started it for this repository.)
 2. It reads the job boards that allow automatic collection, agency careers pages and employer job boards, keeps remote WordPress, Shopify, PHP, frontend and web developer jobs posted in the last 7 days, and saves them to `data/jobs.json`, `data/sources.json` and `data/agencies.json`.
-3. The page reads those files. **Refresh** shows the newest list; it doesn't start a new search.
+3. The page reads those files.
 
 ## Tabs
 

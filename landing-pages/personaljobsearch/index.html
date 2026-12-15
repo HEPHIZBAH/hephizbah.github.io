@@ -39,6 +39,29 @@
     .btn:hover { background: var(--blue-dark); }
     .btn.ghost { background: transparent; color: var(--blue); }
     .btn[disabled] { opacity: .6; cursor: wait; }
+    .btn.small { padding: 6px 12px; font-size: 14px; }
+    .btn.danger { background: var(--card); color: var(--red); border-color: #F3B7AF; }
+    .top-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+    @media (max-width: 520px) { .top-actions { align-items: flex-start; } }
+    .linkbtn { background: none; border: 0; color: var(--blue); text-decoration: underline; cursor: pointer; padding: 4px; font-size: 14px; }
+    .searchbox { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; background: var(--blue-soft); color: var(--ink); border-radius: var(--r); padding: 12px 16px; margin: 12px 0 0; font-size: 15px; }
+    .searchbox.bad { background: var(--red-soft); color: var(--red); }
+    .searchbox.done { background: var(--green-soft); color: #0F5C3E; }
+    .searchbox-actions { display: inline-flex; gap: 12px; align-items: center; }
+    .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--blue); border-right-color: transparent; border-radius: 50%; animation: spin 0.9s linear infinite; vertical-align: -2px; margin-right: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    dialog { border: 0; border-radius: 16px; padding: 0; width: min(600px, calc(100vw - 24px)); max-height: calc(100vh - 32px); box-shadow: 0 20px 60px rgba(27, 42, 65, .25); color: var(--ink); }
+    dialog::backdrop { background: rgba(27, 42, 65, .45); }
+    .dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 18px 20px 4px; }
+    .dlg-head h2 { margin: 0; }
+    .dlg-body { padding: 4px 20px 8px; font-size: 15px; }
+    .dlg-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; padding: 12px 20px 18px; border-top: 1px solid var(--line); }
+    .close { background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+    .steps { padding-left: 20px; margin: 8px 0 12px; } .steps li { margin: 4px 0; }
+    .field-label { display: block; font-weight: 600; font-size: 14px; margin: 8px 0 4px; }
+    #ghToken { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font: 14px ui-monospace, Menlo, Consolas, monospace; }
+    .err { color: var(--red); font-size: 14px; min-height: 1em; margin: 6px 0 0; }
 
     .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 20px; }
     .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
@@ -121,8 +144,17 @@
       <h1>My Job Finder</h1>
       <p class="status"><span id="pill" class="pill late">Loading</span> <span id="updated">Getting the latest list…</span></p>
     </div>
-    <button class="btn" id="refresh" type="button">↻ Refresh</button>
+    <div class="top-actions">
+      <button class="btn" id="refresh" type="button">↻ Refresh</button>
+      <button class="linkbtn" id="ghSetup" type="button">Search settings</button>
+    </div>
   </header>
+
+  <div id="searchBox" class="searchbox" role="status" aria-live="polite" hidden>
+    <span id="searchMsg"></span>
+    <span class="searchbox-actions"><a id="searchRun" href="#" target="_blank" rel="noopener noreferrer" hidden>See it on GitHub</a>
+      <button class="btn ghost small" type="button" id="searchSetupBtn" hidden>Set it up</button></span>
+  </div>
 
   <div id="error" class="alert" hidden>
     <span>Couldn't load the latest list. Check your connection and try again.</span>
@@ -211,6 +243,33 @@
   <footer>Labels are automatic guesses. Check the pay and who can apply in the ad before applying, and never pay to apply for a job.</footer>
 </div>
 
+<!-- Search settings: the GitHub key that lets Refresh start a new search -->
+<dialog id="ghDialog" aria-labelledby="ghTitle">
+  <form id="ghForm" method="dialog" novalidate>
+    <div class="dlg-head"><h2 id="ghTitle">Let Refresh run a new search</h2><button class="close" type="button" data-ghclose aria-label="Close">×</button></div>
+    <div class="dlg-body">
+      <p>Refresh can start a fresh search of every job site, the same one the schedule runs. It takes about 2 to 3 minutes. To allow it, create a GitHub key once on each device.</p>
+      <ol class="steps">
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub's new fine-grained token page</a> (sign in if asked).</li>
+        <li><strong>Token name:</strong> Job Finder refresh. <strong>Expiration:</strong> up to a year.</li>
+        <li><strong>Repository access:</strong> Only select repositories, then choose <strong>hephizbah.github.io</strong>.</li>
+        <li><strong>Permissions:</strong> Repository permissions, then <strong>Actions: Read and write</strong>. Nothing else.</li>
+        <li>Click <strong>Generate token</strong>, copy it, and paste it below.</li>
+      </ol>
+      <p class="hint">The key can only start or cancel searches on your site. It can't change your website. It's saved in this browser only, isn't published, and is sent only to GitHub. On a phone or another computer, add a key there too.</p>
+      <label class="field-label" for="ghToken">GitHub key</label>
+      <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <p class="err" id="ghError" role="alert"></p>
+      <p class="hint" id="ghState"></p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger" type="button" id="ghForget" hidden>Remove key</button>
+      <button class="btn ghost" type="button" data-ghclose>Close</button>
+      <button class="btn" type="submit" id="ghSave">Save key</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
 (() => {
   "use strict";
@@ -289,6 +348,126 @@
     }
   }
 
+  // ---- Refresh: start a new search on GitHub ----
+  // The 3-hourly schedule never starts on GitHub, so Refresh starts the same search ("Update job finder")
+  // using a key saved in this browser only. Without a key, Refresh just reloads the last saved list.
+  const GH = "https://api.github.com/repos/HEPHIZBAH/hephizbah.github.io";
+  const WORKFLOW = "update-jobs.yml";
+  const ACTIVE = ["queued", "in_progress", "waiting", "requested", "pending"];
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const token = () => store.get("ghToken", "");
+  let searching = false;
+
+  async function gh(path, opts) {
+    opts = opts || {};
+    return fetch(GH + path, Object.assign({}, opts, { cache: "no-store", headers: Object.assign({
+      Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", Authorization: "Bearer " + token() }, opts.headers || {}) }));
+  }
+  function say(html, kind, runUrl, setup) {
+    const box = $("searchBox");
+    box.hidden = !html; box.className = "searchbox" + (kind ? " " + kind : "");
+    $("searchMsg").innerHTML = html || "";
+    $("searchRun").hidden = !runUrl; if (runUrl) $("searchRun").href = runUrl;
+    $("searchSetupBtn").hidden = !setup;
+  }
+  const keyProblem = (status) => (status === 401
+    ? "GitHub didn't accept your key. It may have expired or been deleted. Add a new one in Search settings."
+    : "Your key can't start searches. In Search settings, check it's for hephizbah.github.io with Actions: Read and write.");
+
+  async function runsNow(query) {
+    const r = await gh(`/actions/workflows/${WORKFLOW}/runs?per_page=5${query || ""}`);
+    if (r.status === 401 || r.status === 403 || r.status === 404) throw Object.assign(new Error("key"), { status: r.status });
+    if (!r.ok) throw new Error("runs " + r.status);
+    return (await r.json()).workflow_runs || [];
+  }
+  /* Fresh files straight from GitHub, so you don't wait for the site to republish */
+  async function fromGitHub(name) {
+    const r = await gh(`/contents/landing-pages/personaljobsearch/data/${name}?ref=main`, { headers: { Accept: "application/vnd.github.raw+json" } });
+    if (!r.ok) throw new Error(name + " " + r.status);
+    return r.json();
+  }
+  async function loadFresh() {
+    try {
+      const [j, s, a] = await Promise.all([fromGitHub("jobs.json"), fromGitHub("sources.json").catch(() => srcData), fromGitHub("agencies.json").catch(() => agencies)]);
+      jobs = Array.isArray(j.jobs) ? j.jobs : []; meta = j.meta || {}; srcData = s; agencies = a;
+      render();
+    } catch (e) { await load(); }
+  }
+
+  async function searchNow() {
+    if (searching) return;
+    searching = true;
+    const btn = $("refresh");
+    btn.disabled = true; btn.textContent = "Searching…";
+    const started = Date.now();
+    const clock = () => { const s = Math.round((Date.now() - started) / 1000); return s < 60 ? s + "s" : Math.floor(s / 60) + "m " + String(s % 60).padStart(2, "0") + "s"; };
+    try {
+      say('<span class="spinner" aria-hidden="true"></span>Starting a new search…');
+      let run = (await runsNow()).find((x) => ACTIVE.includes(x.status));  // one already going: wait for it instead
+      if (!run) {
+        const r = await gh(`/actions/workflows/${WORKFLOW}/dispatches`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main" }) });
+        if (r.status === 401 || r.status === 403 || r.status === 404 || r.status === 422) throw Object.assign(new Error("key"), { status: r.status === 422 ? 403 : r.status });
+        if (!r.ok) throw new Error("start " + r.status);
+        for (let i = 0; i < 15 && !run; i++) {
+          await sleep(4000);
+          run = (await runsNow("&event=workflow_dispatch")).find((x) => new Date(x.created_at) >= started - 90e3);
+        }
+        if (!run) throw new Error("not found");
+      }
+      while (run.status !== "completed") {
+        if (Date.now() - started > 12 * 60e3) throw Object.assign(new Error("slow"), { run });
+        say(`<span class="spinner" aria-hidden="true"></span>Searching every job site and careers page… ${clock()} <span class="meta">(usually 2 to 3 minutes; you can keep browsing)</span>`, "", run.html_url);
+        await sleep(6000);
+        const r = await gh(`/actions/runs/${run.id}`);
+        if (r.ok) run = await r.json();
+      }
+      if (run.conclusion !== "success") throw Object.assign(new Error("failed"), { run });
+      say('<span class="spinner" aria-hidden="true"></span>Search finished. Loading the new list…');
+      await loadFresh();
+      const fresh = jobs.filter((j) => within(j, 1)).length;
+      say(`Done in ${clock()}. ${fresh} ${fresh === 1 ? "vacancy" : "vacancies"} posted in the last 24 hours.`, "done");
+      setTimeout(() => { if (!searching && $("searchBox").classList.contains("done")) say(""); }, 12000);
+    } catch (e) {
+      if (e.status) say(keyProblem(e.status), "bad", "", true);
+      else if (e.message === "failed") say("The search ran into a problem, so your list wasn't changed.", "bad", e.run.html_url);
+      else if (e.message === "slow") say("The search is taking longer than usual. Press Refresh again in a few minutes to load the result.", "bad", e.run.html_url);
+      else say("Couldn't reach GitHub to start a search. Check your connection and try again. Your last list is still shown.", "bad");
+    } finally {
+      searching = false; btn.disabled = false; btn.textContent = "↻ Refresh";
+    }
+  }
+
+  async function refreshClick() {
+    if (token()) return searchNow();
+    await load();
+    if (meta.generated_at) say(`Reloaded the last saved list, from ${ago(meta.generated_at)}. To run a brand-new search from this button, set it up once on this device.`, "", "", true);
+  }
+
+  // Search settings
+  function openSetup() {
+    $("ghError").textContent = ""; $("ghToken").value = "";
+    $("ghForget").hidden = !token();
+    $("ghState").textContent = token() ? "A key is saved in this browser. Paste a new one to replace it." : "No key saved in this browser yet.";
+    $("ghDialog").showModal(); $("ghToken").focus();
+  }
+  async function saveKey(e) {
+    e.preventDefault();
+    const value = $("ghToken").value.trim();
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(value)) { $("ghError").textContent = "That doesn't look like a GitHub key. It should start with github_pat_."; return; }
+    $("ghSave").disabled = true; $("ghError").textContent = "Checking the key with GitHub…";
+    const before = token();
+    store.set("ghToken", value);
+    try {
+      await runsNow();  // can it see your searches?
+      $("ghError").textContent = "";
+      $("ghDialog").close();
+      say("Key saved on this device. Press Refresh any time to run a new search.", "done");
+    } catch (err) {
+      store.set("ghToken", before);
+      $("ghError").textContent = err.status ? keyProblem(err.status) : "Couldn't reach GitHub to check the key. Try again.";
+    } finally { $("ghSave").disabled = false; }
+  }
+
   // ---- Header and counters ----
   function renderTop() {
     const t = meta.generated_at, pill = $("pill");
@@ -299,7 +478,7 @@
       const hours = (Date.now() - new Date(t)) / 36e5;
       pill.className = "pill " + (hours < 6 ? "ok" : hours < 24 ? "late" : "bad");
       pill.textContent = hours < 6 ? "Up to date" : hours < 24 ? "Delayed" : "Not updating";
-      $("updated").textContent = "Checked " + ago(t) + ". Checks again every 3 hours." + (hours >= 24 ? " See the Actions tab on GitHub." : "");
+      $("updated").textContent = "Last search " + ago(t) + ". Press Refresh to search again.";
     }
     const rows = srcData.sources || [];
     const autoOk = rows.filter((s) => (s.collection === "auto" || s.collection === "key") && s.ok).length;
@@ -494,8 +673,16 @@
   });
   $("searchAge").addEventListener("change", (e) => { state.sAge = e.target.value; keep("sAge"); renderSearch(); });
   $("remoteOnly").addEventListener("change", (e) => { state.remoteOnly = e.target.checked; keep("remoteOnly"); renderSearch(); });
-  $("refresh").addEventListener("click", load);
+  $("refresh").addEventListener("click", refreshClick);
   $("retry").addEventListener("click", load);
+  $("ghSetup").addEventListener("click", openSetup);
+  $("searchSetupBtn").addEventListener("click", openSetup);
+  $("ghForm").addEventListener("submit", saveKey);
+  $("ghForget").addEventListener("click", () => {
+    if (!confirm("Remove the GitHub key from this browser? Refresh will then only reload the last list.")) return;
+    store.set("ghToken", ""); $("ghDialog").close(); say("Key removed from this browser.", "");
+  });
+  document.querySelectorAll("[data-ghclose]").forEach((b) => b.addEventListener("click", () => $("ghDialog").close()));
   document.addEventListener("click", (e) => {
     const link = e.target.closest("a.title[data-id]");
     if (link) {
