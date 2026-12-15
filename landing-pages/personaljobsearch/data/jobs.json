@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-15T10:59:22Z",
+  "generated_at": "2026-12-15T11:57:34Z",
   "remotive_at": "2026-12-15T10:59:22Z",
-  "listings_checked": 1067,
+  "listings_checked": 1059,
   "matches": 2,
   "undated_seen": {
    "XWP": [
@@ -48,13 +48,13 @@
     "company": "Think Ahead",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-15T10:59:22Z"
+    "last_found": "2026-12-15T11:57:34Z"
    },
    "ashby:1password": {
     "company": "1Password",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-15T10:59:22Z"
+    "last_found": "2026-12-15T11:57:34Z"
    }
   },
   "vacancies": 5,
@@ -82,7 +82,7 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-15T10:59:22Z",
+   "last_seen": "2026-12-15T11:57:34Z",
    "markets": [
     "Worldwide"
    ],
@@ -113,7 +113,7 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-15T10:59:22Z",
+   "last_seen": "2026-12-15T11:57:34Z",
    "wordpress_board": false,
    "markets": [
     "Europe"
@@ -183,7 +183,7 @@
    "wordpress_board": false,
    "id": "f011df9793fa",
    "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-15T10:59:22Z"
+   "last_seen": "2026-12-15T11:57:34Z"
   },
   {
    "title": "WordPress & Elementor Developer for VPS Hosting Website",
@@ -213,7 +213,7 @@
    "wordpress_board": true,
    "id": "226e61b5c6c1",
    "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-15T10:59:22Z"
+   "last_seen": "2026-12-15T11:57:34Z"
   }
  ]
 }
