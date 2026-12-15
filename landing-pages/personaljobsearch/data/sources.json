@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T19:20:20Z",
+ "generated_at": "2026-12-15T10:59:22Z",
  "sources": [
   {
    "name": "WordPress Jobs",
@@ -16,8 +16,8 @@
    "ats": null,
    "ok": true,
    "failed": false,
-   "listings": 9,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "listings": 8,
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 2
   },
   {
@@ -414,8 +414,8 @@
    "ats": null,
    "ok": true,
    "failed": false,
-   "listings": 520,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "listings": 510,
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -434,7 +434,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -450,6 +450,10 @@
    "note": "Read every 6 hours, as it asks.",
    "extra": null,
    "ats": null,
+   "ok": true,
+   "failed": false,
+   "listings": 11,
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -481,8 +485,8 @@
    "ats": null,
    "ok": true,
    "failed": false,
-   "listings": 23,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "listings": 24,
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -515,7 +519,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 2
   },
   {
@@ -534,7 +538,7 @@
    "ats": "greenhouse",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -551,8 +555,8 @@
    "extra": null,
    "ats": "lever",
    "boards_read": 1,
-   "listings": 115,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "listings": 114,
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -569,8 +573,8 @@
    "extra": null,
    "ats": "ashby",
    "boards_read": 1,
-   "listings": 62,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "listings": 61,
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -588,7 +592,7 @@
    "ats": "workable",
    "boards_read": 1,
    "listings": 14,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -606,7 +610,7 @@
    "ats": "smartrecruiters",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 0
   },
   {
@@ -625,7 +629,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "vacancies": 1
   }
  ],
@@ -635,7 +639,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 14,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": "workable",
    "vacancies": 0
   },
@@ -644,7 +648,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -653,7 +657,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -662,7 +666,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 10,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -671,7 +675,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -680,7 +684,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 7,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -689,7 +693,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -698,7 +702,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -707,7 +711,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -715,8 +719,8 @@
    "name": "Think Ahead",
    "ok": 1,
    "failed": 0,
-   "listings": 115,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "listings": 114,
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": "lever",
    "vacancies": 0
   },
@@ -724,8 +728,8 @@
    "name": "1Password",
    "ok": 1,
    "failed": 0,
-   "listings": 62,
-   "checked_at": "2026-12-14T19:20:20Z",
+   "listings": 61,
+   "checked_at": "2026-12-15T10:59:22Z",
    "ats": "ashby",
    "vacancies": 0
   }
