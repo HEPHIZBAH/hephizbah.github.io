@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T11:57:34Z",
+ "generated_at": "2026-12-15T12:18:07Z",
  "sources": [
   {
    "name": "WordPress Jobs",
@@ -17,7 +17,7 @@
    "ok": true,
    "failed": false,
    "listings": 8,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 2
   },
   {
@@ -414,8 +414,8 @@
    "ats": null,
    "ok": true,
    "failed": false,
-   "listings": 513,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "listings": 514,
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 0
   },
   {
@@ -434,7 +434,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 0
   },
   {
@@ -486,7 +486,7 @@
    "ok": true,
    "failed": false,
    "listings": 24,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 0
   },
   {
@@ -519,7 +519,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 2
   },
   {
@@ -538,7 +538,7 @@
    "ats": "greenhouse",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 0
   },
   {
@@ -556,7 +556,7 @@
    "ats": "lever",
    "boards_read": 1,
    "listings": 114,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 0
   },
   {
@@ -574,7 +574,7 @@
    "ats": "ashby",
    "boards_read": 1,
    "listings": 61,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 0
   },
   {
@@ -592,7 +592,7 @@
    "ats": "workable",
    "boards_read": 1,
    "listings": 14,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 0
   },
   {
@@ -610,7 +610,7 @@
    "ats": "smartrecruiters",
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 0
   },
   {
@@ -629,7 +629,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "vacancies": 1
   }
  ],
@@ -639,7 +639,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 14,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": "workable",
    "vacancies": 0
   },
@@ -648,7 +648,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": null,
    "vacancies": 0
   },
@@ -657,7 +657,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": null,
    "vacancies": 0
   },
@@ -666,7 +666,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 10,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": null,
    "vacancies": 0
   },
@@ -675,7 +675,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": null,
    "vacancies": 0
   },
@@ -684,7 +684,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 7,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": null,
    "vacancies": 0
   },
@@ -693,7 +693,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": null,
    "vacancies": 0
   },
@@ -702,7 +702,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": null,
    "vacancies": 0
   },
@@ -711,7 +711,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": null,
    "vacancies": 0
   },
@@ -720,7 +720,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 114,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": "lever",
    "vacancies": 0
   },
@@ -729,7 +729,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 61,
-   "checked_at": "2026-12-15T11:57:34Z",
+   "checked_at": "2026-12-15T12:18:07Z",
    "ats": "ashby",
    "vacancies": 0
   }
