@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-16T10:52:09Z",
+  "generated_at": "2026-12-16T11:56:12Z",
   "remotive_at": "2026-12-16T09:07:32Z",
-  "listings_checked": 2620,
+  "listings_checked": 2616,
   "undated_seen": {
    "XWP": [
     "ec364cf3a186"
@@ -48,43 +48,46 @@
     "company": "Think Ahead",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T10:52:09Z"
+    "last_found": "2026-12-16T11:56:12Z"
    },
    "ashby:1password": {
     "company": "1Password",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T10:52:09Z"
+    "last_found": "2026-12-16T11:56:12Z"
    },
    "greenhouse:bloomreach": {
     "company": "Bloomreach",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T10:52:09Z"
+    "last_found": "2026-12-16T11:56:12Z"
    },
    "workable:getellipsis": {
     "company": "Ellipsis®",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T10:52:09Z"
+    "last_found": "2026-12-16T11:56:12Z"
    },
    "workable:chirocat": {
     "company": "ChiroCat",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T10:52:09Z"
+    "last_found": "2026-12-16T11:56:12Z"
    },
    "ashby:solidgate": {
     "company": "Solidgate",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T10:52:09Z"
+    "last_found": "2026-12-16T11:56:12Z"
    }
   },
-  "vacancies": 14,
+  "vacancies": 15,
   "duplicates_merged": 0,
   "max_age_days": 30,
-  "open_to_you": 10
+  "open_to_you": 11,
+  "new_this_run": 1,
+  "needs_checking": 0,
+  "expired": 0
  },
  "jobs": [
   {
@@ -107,7 +110,7 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-16T10:52:09Z",
+   "last_seen": "2026-12-16T11:56:12Z",
    "markets": [
     "Unclear"
    ],
@@ -120,7 +123,44 @@
    ],
    "contract": true,
    "ats": "",
-   "dated": true
+   "dated": true,
+   "eligibility": "restricted",
+   "evidence": "Ad says: …art-time). This is a remote contractor position open to professionals based in Latin America. How to apply Submit your CV in English. Include a short video introd…",
+   "categories": [
+    "WordPress",
+    "Frontend & web",
+    "Email & funnels",
+    "Hosting & website management",
+    "Agency & white-label",
+    "Technical SEO"
+   ],
+   "employment": "Part-time",
+   "seniority": "Senior",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 70,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: title has \"wordpress\"",
+    "Frontend & web: ad mentions css, html, javascript, php",
+    "Email & funnels: ad mentions funnels, hubspot, landing pages",
+    "Hosting & website management: ad mentions backups, domains, hosting, migrations",
+    "Agency & white-label: ad mentions outsourced",
+    "Technical SEO: ad mentions core web vitals, ga4, google tag manager, schema markup",
+    "Skills in the ad: WordPress Developer, PHP, Hosting & DNS, Webflow, Landing pages & funnels",
+    "Limited to named countries",
+    "Pay not stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "The application page opened and doesn't say the job has closed.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "Senior PHP/Wordpress Developer",
@@ -140,7 +180,7 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-16T10:52:09Z",
+   "last_seen": "2026-12-16T11:56:12Z",
    "wordpress_board": false,
    "markets": [
     "Europe"
@@ -151,7 +191,36 @@
    ],
    "contract": false,
    "ats": "",
-   "dated": true
+   "dated": true,
+   "eligibility": "restricted",
+   "evidence": "Location: \"Spain\"",
+   "categories": [
+    "WordPress",
+    "Frontend & web"
+   ],
+   "employment": "Full-time",
+   "seniority": "Senior",
+   "currency": "",
+   "pay_confidence": "stated",
+   "match_score": 60,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: title has \"wordpress\"",
+    "Frontend & web: title has \"php\"",
+    "Skills in the ad: WordPress Developer, PHP",
+    "Limited to named countries",
+    "Pay not stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "The application page opened and doesn't say the job has closed.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "Web Developer",
@@ -180,7 +249,17 @@
    "wordpress_board": false,
    "id": "f011df9793fa",
    "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-16T09:32:05Z"
+   "last_seen": "2026-12-16T09:32:05Z",
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "Shopify Developer",
@@ -206,7 +285,34 @@
    "wordpress_board": false,
    "id": "1edfd610e7bb",
    "first_seen": "2026-12-16T09:44:22Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "worldwide",
+   "evidence": "Location: \"Worldwide\"",
+   "categories": [
+    "Frontend & web"
+   ],
+   "employment": "Full-time",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 70,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "Frontend & web: title has \"shopify\"",
+    "Skills in the ad: Shopify",
+    "Open to applicants worldwide",
+    "Pay not stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "WordPress developer",
@@ -233,7 +339,36 @@
    "wordpress_board": false,
    "id": "5d075dcc5c1b",
    "first_seen": "2026-12-16T09:44:22Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "worldwide",
+   "evidence": "Location: \"Worldwide\"",
+   "categories": [
+    "WordPress",
+    "Frontend & web"
+   ],
+   "employment": "Part-time",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 75,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: title has \"wordpress\"",
+    "Frontend & web: ad mentions css, html, javascript",
+    "Skills in the ad: WordPress Developer, Website Support",
+    "Open to applicants worldwide",
+    "Pay not stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "WordPress & Elementor Developer for VPS Hosting Website",
@@ -263,7 +398,38 @@
    "wordpress_board": true,
    "id": "226e61b5c6c1",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "unclear",
+   "evidence": "The ad doesn't say who can apply.",
+   "categories": [
+    "WordPress",
+    "Frontend & web",
+    "Hosting & website management"
+   ],
+   "employment": "Unclear",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 78,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: title has \"wordpress\"",
+    "Frontend & web: ad mentions css, html, javascript, php",
+    "Hosting & website management: title has \"hosting\"",
+    "Skills in the ad: WordPress Developer, Elementor, WooCommerce, PHP, Hosting & DNS",
+    "Doesn't say who can apply",
+    "Pay not stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "The application page opened and doesn't say the job has closed.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "Senior Webflow Developer",
@@ -290,7 +456,38 @@
    "wordpress_board": false,
    "id": "a9a45f8da51a",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "worldwide",
+   "evidence": "Location: \"Worldwide\"",
+   "categories": [
+    "Frontend & web",
+    "Email & funnels",
+    "Technical SEO"
+   ],
+   "employment": "Part-time",
+   "seniority": "Senior",
+   "currency": "USD",
+   "pay_confidence": "stated",
+   "match_score": 80,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "Frontend & web: title has \"webflow\"",
+    "Email & funnels: ad mentions funnel, hubspot",
+    "Technical SEO: ad mentions core web vitals, ga4, gtm, technical seo",
+    "Skills in the ad: Webflow, Landing pages & funnels",
+    "Open to applicants worldwide",
+    "Pay in USD stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "I-CPT-0001 PHP Developer (WordPress)",
@@ -318,7 +515,36 @@
    "wordpress_board": false,
    "id": "5c2be47a2568",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "worldwide",
+   "evidence": "Location: \"Worldwide\"",
+   "categories": [
+    "WordPress",
+    "Frontend & web"
+   ],
+   "employment": "Part-time",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 80,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: title has \"wordpress\"",
+    "Frontend & web: title has \"php\"",
+    "Skills in the ad: WordPress Developer, Shopify, PHP",
+    "Open to applicants worldwide",
+    "Pay not stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "CRO-Focused Web Designer",
@@ -345,7 +571,34 @@
    "wordpress_board": false,
    "id": "e0e96540c0bf",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "worldwide",
+   "evidence": "Location: \"Worldwide\"",
+   "categories": [
+    "Frontend & web"
+   ],
+   "employment": "Full-time",
+   "seniority": "Unclear",
+   "currency": "USD",
+   "pay_confidence": "stated",
+   "match_score": 65,
+   "match_reasons": [
+    "General web title, and the ad mentions your tools",
+    "Frontend & web: title has \"web designer\"",
+    "Skills in the ad: Shopify, Landing pages & funnels",
+    "Open to applicants worldwide",
+    "Pay in USD stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "Shopify Developer",
@@ -371,7 +624,34 @@
    "wordpress_board": false,
    "id": "3d52c5fe070f",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "worldwide",
+   "evidence": "Location: \"Worldwide\"",
+   "categories": [
+    "Frontend & web"
+   ],
+   "employment": "Full-time",
+   "seniority": "Unclear",
+   "currency": "USD",
+   "pay_confidence": "stated",
+   "match_score": 75,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "Frontend & web: title has \"shopify\"",
+    "Skills in the ad: Shopify",
+    "Open to applicants worldwide",
+    "Pay in USD stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "WordPress Theme & Plugin Developer",
@@ -398,7 +678,34 @@
    "wordpress_board": true,
    "id": "0c9934f8e872",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "unclear",
+   "evidence": "The ad doesn't say who can apply.",
+   "categories": [
+    "WordPress"
+   ],
+   "employment": "Full-time",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 63,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: title has \"wordpress\"",
+    "Skills in the ad: WordPress Developer, Plugin Development",
+    "Doesn't say who can apply",
+    "Pay not stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "The application page opened and doesn't say the job has closed.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "WordPress Developer",
@@ -427,7 +734,36 @@
    "wordpress_board": false,
    "id": "2a1a8fa457cc",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "restricted",
+   "evidence": "Ad says: WordPress Developer | USA Only | Headquarters: United States URL: https://sitecare.com ROLE OVERVIEW…",
+   "categories": [
+    "WordPress",
+    "Frontend & web"
+   ],
+   "employment": "Contract",
+   "seniority": "Unclear",
+   "currency": "USD",
+   "pay_confidence": "mentioned in the ad",
+   "match_score": 70,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: title has \"wordpress\"",
+    "Frontend & web: ad mentions html, javascript, php",
+    "Skills in the ad: WordPress Developer, Elementor, WooCommerce, PHP",
+    "Limited to named countries",
+    "Pay in USD mentioned in the ad"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "The application page opened and doesn't say the job has closed.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "Webflow Developer",
@@ -453,7 +789,36 @@
    "wordpress_board": false,
    "id": "bb251423a616",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "worldwide",
+   "evidence": "Location: \"Worldwide\"",
+   "categories": [
+    "Frontend & web",
+    "Hosting & website management"
+   ],
+   "employment": "Full-time",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 70,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "Frontend & web: title has \"webflow\"",
+    "Hosting & website management: ad mentions migration, migrations",
+    "Skills in the ad: Webflow",
+    "Open to applicants worldwide",
+    "Pay not stated"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   },
   {
    "title": "Web Designer",
@@ -477,7 +842,83 @@
    "wordpress_board": false,
    "id": "ff696f020a23",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T10:52:09Z"
+   "last_seen": "2026-12-16T11:56:12Z",
+   "eligibility": "worldwide",
+   "evidence": "Location: \"Worldwide\"",
+   "categories": [
+    "Frontend & web"
+   ],
+   "employment": "Contract",
+   "seniority": "Unclear",
+   "currency": "USD",
+   "pay_confidence": "mentioned in the ad",
+   "match_score": 55,
+   "match_reasons": [
+    "General web title, and the ad mentions your tools",
+    "Frontend & web: title has \"web designer\"",
+    "Open to applicants worldwide",
+    "Pay in USD mentioned in the ad"
+   ],
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
+  },
+  {
+   "title": "Website Designer (Nigeria)",
+   "company": "24 Hours Group",
+   "url": "https://himalayas.app/companies/24-hours-group/jobs/website-designer-nigeria-2989618718?utm_source=api",
+   "location": "Nigeria",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "eligibility": "nigeria",
+   "evidence": "Location: \"Nigeria\"",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [],
+   "categories": [
+    "Frontend & web"
+   ],
+   "employment": "Full-time",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 50,
+   "match_reasons": [
+    "General web title, and the ad mentions your tools",
+    "Frontend & web: title has \"website designer\"",
+    "Says people in Nigeria can apply",
+    "Pay not stated"
+   ],
+   "contract": false,
+   "summary": "This is a remote position. Qualifications: 1. 3–5 years of industry experience 2. Knowledge and experience in HTML / CSS 3. Creative problem – solving skills 4. Capable of creating high ranking websites. 5. Professional communication…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-11-19T17:17:32Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "7682338a10ee",
+   "first_seen": "2026-12-16T11:56:12Z",
+   "last_seen": "2026-12-16T11:56:12Z",
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-16T11:56:12Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "Himalayas says the job is open.",
+   "last_checked": "2026-12-16T11:56:12Z",
+   "last_active": "2026-12-16T11:56:12Z"
   }
  ]
 }
