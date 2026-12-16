@@ -82,6 +82,45 @@ class Rules(unittest.TestCase):
         self.assertEqual(self.check(loc="", text="WordPress. Remote, work from anywhere.")["label"], "OPEN")
         self.assertEqual(self.check(loc="", text="WordPress, remote. Open to applicants in any country.")["label"], "OPEN")
 
+    def test_eligibility_details_and_evidence(self):
+        j = self.check(loc="Worldwide")
+        self.assertEqual((j["eligibility"], j["evidence"]), ("worldwide", 'Location: "Worldwide"'))
+        self.assertEqual(self.check(loc="EMEA")["eligibility"], "africa")
+        self.assertEqual(self.check(loc="Remote (Nigeria, Kenya, Ghana)")["eligibility"], "nigeria")
+        j = self.check(loc="", text="WordPress, remote. We welcome applicants from Nigeria and Ghana.")
+        self.assertEqual(j["eligibility"], "nigeria")
+        self.assertIn("Nigeria and Ghana", j["evidence"])
+        j = self.check(loc="", text="WordPress, remote. You must be based in the UK.")
+        self.assertEqual(j["eligibility"], "restricted")
+        self.assertIn("must be based in the UK", j["evidence"])
+        self.assertEqual(self.check(loc="")["eligibility"], "unclear")
+
+    def test_categories_and_reasons(self):
+        j = self.check(title="HTML Email Developer", text="Remote. Build Klaviyo and Mailchimp email templates in HTML and CSS.")
+        self.assertIn("Email & funnels", j["categories"])
+        self.assertTrue(any("Email & funnels" in r for r in j["match_reasons"]))
+        j = self.check(title="Technical SEO Specialist", text="Remote. Core Web Vitals, schema markup and GTM on WordPress sites.")
+        self.assertEqual(j["categories"][:2], ["WordPress", "Technical SEO"])
+        j = self.check(title="White-label WordPress Developer", text="Remote. Overflow work for partner agencies.")
+        self.assertIn("Agency & white-label", j["categories"])
+        self.assertIn("Hosting & website management",
+                      self.check(title="cPanel Administrator", text="Remote. cPanel, WHM, DNS and migrations for WordPress sites.")["categories"])
+        self.assertGreater(self.check()["match_score"], self.check(loc="")["match_score"])
+
+    def test_employment_and_seniority(self):
+        self.assertEqual(self.check(type="Full Time")["employment"], "Full-time")
+        self.assertEqual(self.check(type="Contractor")["employment"], "Contract")
+        self.assertEqual(self.check(text="WordPress, remote, part-time, 20 hours a week")["employment"], "Part-time")
+        self.assertEqual(self.check()["employment"], "Unclear")
+        self.assertEqual(self.check(title="Senior WordPress Developer")["seniority"], "Senior")
+        self.assertEqual(self.check(title="Lead Frontend Developer", text="Remote. HTML, CSS, WordPress.")["seniority"], "Lead")
+        self.assertEqual(self.check()["seniority"], "Unclear")
+
+    def test_pay_confidence(self):
+        self.assertEqual((self.check(pay="USD 60,000")["pay_confidence"], self.check(pay="USD 60,000")["currency"]), ("stated", "USD"))
+        self.assertEqual(self.check(text="WordPress, remote, $40/hour")["pay_confidence"], "mentioned in the ad")
+        self.assertEqual(self.check()["pay_confidence"], "not stated")
+
     def test_nigeria_and_other_regions_skipped(self):
         self.assertIsNone(self.check(loc="Lagos, Nigeria"))
         self.assertIsNone(self.check(loc="India"))
@@ -158,6 +197,9 @@ class Runs(unittest.TestCase):
         self.dir = tempfile.TemporaryDirectory()
         self.patch = mock.patch.object(collect, "DATA", Path(self.dir.name))
         self.patch.start()
+        self.links = mock.patch.object(collect, "check_link", return_value=("needs_checking", "not checked in tests"))
+        self.links.start()
+        self.addCleanup(self.links.stop)
 
     def tearDown(self):
         self.patch.stop()
@@ -305,17 +347,33 @@ class NewSources(unittest.TestCase):
         self.assertEqual((len(got), calls[0]["country"], [c["page"] for c in calls]), (20, "NG", [1, 2]))
         self.assertEqual(got[0]["location"], "Worldwide")
 
-    def test_closed_himalayas_jobs_dropped(self):
+    def test_links_verified(self):
         jobs = [{"url": f"https://himalayas.app/companies/a/jobs/{k}", "title": k, "company": "A"} for k in ("x", "y", "z")]
-        jobs.append({"url": "https://jobicy.com/jobs/1", "title": "C", "company": "C"})
-        codes = {"x": 410, "y": 200, "z": 404}
+        jobs += [{"url": "https://site.test/open", "title": "open", "company": "S"},
+                 {"url": "https://site.test/filled", "title": "filled", "company": "S"},
+                 {"url": "https://site.test/gone", "title": "gone", "company": "S"},
+                 {"url": "https://blocked.test/1", "title": "blocked", "company": "B"}]
+        codes = {"x": 410, "y": 200, "z": 404, "open": 200, "filled": 200, "gone": 404}
         def fake(url, **kw):
-            return mock.Mock(status_code=codes[url.rsplit("/", 1)[1]])
-        with mock.patch.object(sources.requests, "get", side_effect=fake):
-            self.assertEqual([j["title"] for j in collect.drop_closed(jobs)], ["y", "C"])
-        codes.update(y=404)  # mostly 404s: the address format changed, so only trust 410
-        with mock.patch.object(sources.requests, "get", side_effect=fake):
-            self.assertEqual([j["title"] for j in collect.drop_closed(jobs)], ["y", "z", "C"])
+            if "blocked.test" in url:
+                return mock.Mock(status_code=403, text="")
+            k = url.rsplit("/", 1)[1]
+            return mock.Mock(status_code=codes[k], text="<p>This position has been filled.</p>" if k == "filled" else "<p>Apply</p>")
+        with mock.patch.object(sources.requests, "get", side_effect=fake), mock.patch.object(sources, "allowed", return_value=True):
+            out = collect.verify_links([dict(j) for j in jobs], NOW)
+        got = {j["title"]: j["verification"] for j in out}
+        self.assertEqual(got, {"x": "expired", "y": "verified", "z": "expired", "open": "verified", "filled": "expired",
+                               "gone": "expired", "blocked": "needs_checking"})  # a blocked site is never "expired"
+        self.assertEqual(out[1]["status_history"][-1]["status"], "verified")
+        with mock.patch.object(sources.requests, "get", side_effect=fake), mock.patch.object(sources, "allowed", return_value=False):
+            self.assertEqual(collect.verify_links([dict(jobs[3])], NOW)[0]["verification"], "needs_checking")
+
+    def test_himalayas_404s_not_trusted_when_most_fail(self):
+        jobs = [{"url": f"https://himalayas.app/companies/a/jobs/{k}", "title": k, "company": "A"} for k in ("x", "y", "z")]
+        codes = {"x": 410, "y": 404, "z": 404}
+        with mock.patch.object(sources.requests, "get", side_effect=lambda url, **kw: mock.Mock(status_code=codes[url.rsplit("/", 1)[1]])):
+            got = {j["title"]: j["verification"] for j in collect.verify_links(jobs, NOW)}
+        self.assertEqual(got, {"x": "expired", "y": "needs_checking", "z": "needs_checking"})
 
 if __name__ == "__main__":
     unittest.main()

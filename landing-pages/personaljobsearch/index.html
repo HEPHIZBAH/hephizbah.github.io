@@ -82,7 +82,9 @@
     .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
     .chip[aria-pressed="true"] small { color: #C9D2E0; }
     .tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 14px; }
-    .tools select { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 10px; min-height: 40px; }
+    .tools select, .tools input[type="search"] { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 10px; min-height: 40px; }
+    .tools input[type="search"] { flex: 1 1 280px; }
+    .tools select { max-width: 100%; }
     .check { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; font-size: 15px; }
     .count { color: var(--ink-2); font-size: 14px; margin: 0 0 10px; }
 
@@ -99,7 +101,16 @@
     .b.OPEN, .b.auto { background: var(--green-soft); color: var(--green); border-color: transparent; }
     .b.CHECK, .b.key { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
     .b.RESTRICTED { background: var(--red-soft); color: var(--red); border-color: transparent; }
-    .b.ats { background: var(--blue-soft); color: var(--blue-dark); border-color: transparent; }
+    .b.ats, .b.cat { background: var(--blue-soft); color: var(--blue-dark); border-color: transparent; }
+    .b.v-verified { color: var(--green); }
+    .b.v-needs_checking { color: var(--amber); }
+    .b.v-expired { background: var(--red-soft); color: var(--red); border-color: transparent; }
+    .evidence { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; overflow-wrap: anywhere; }
+    .evidence b { color: var(--ink); font-weight: 600; }
+    details.match { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); }
+    details.match summary { font-weight: 600; font-size: 13px; color: var(--ink-2); }
+    details.match ul { margin: 4px 0 0; padding-left: 18px; }
+    .item.expired .title { text-decoration: line-through; }
     .foot { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
     .save { align-self: start; border: 1px solid var(--line); background: var(--card); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink-2); }
     .save[aria-pressed="true"] { color: #C98A00; border-color: #E9C46A; background: #FFF8E6; }
@@ -181,6 +192,46 @@
       <p class="label">Skills</p>
       <div class="chips" id="skillChips"></div>
       <div class="tools">
+        <input type="search" id="q" placeholder="Search title, company or location" aria-label="Search title, company or location">
+        <select id="sort" aria-label="Sort">
+          <option value="new">Newest first</option>
+          <option value="match">Best match first</option>
+        </select>
+      </div>
+      <div class="tools">
+        <select id="who" aria-label="Who can apply">
+          <option value="you">Open to you (all but restricted)</option>
+          <option value="open">Says people abroad can apply</option>
+          <option value="worldwide">Worldwide</option>
+          <option value="africa">Africa or EMEA</option>
+          <option value="nigeria">Nigeria eligible</option>
+          <option value="unclear">Unclear: ad doesn't say</option>
+          <option value="restricted">Limited to named countries</option>
+          <option value="all">Everything</option>
+        </select>
+        <select id="cat" aria-label="Category"></select>
+        <select id="emp" aria-label="Job type">
+          <option value="">Any job type</option>
+          <option value="flex">Part-time, contract or freelance</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+          <option value="Freelance">Freelance</option>
+          <option value="Unclear">Type not stated</option>
+        </select>
+        <select id="level" aria-label="Seniority">
+          <option value="">Any level</option>
+          <option value="Junior">Junior</option>
+          <option value="Mid-level">Mid-level</option>
+          <option value="Senior">Senior</option>
+          <option value="Lead">Lead</option>
+          <option value="Unclear">Level not stated</option>
+        </select>
+        <select id="payF" aria-label="Pay">
+          <option value="">Any pay</option>
+          <option value="stated">Pay stated</option>
+          <option value="none">Pay not stated</option>
+        </select>
         <select id="market" aria-label="Market">
           <option value="">All markets</option>
           <option value="US">United States</option>
@@ -188,19 +239,22 @@
           <option value="Worldwide">Worldwide remote</option>
           <option value="Europe">Europe</option>
         </select>
-        <select id="who" aria-label="Who can apply">
-          <option value="you">Open to you (abroad or not stated)</option>
-          <option value="abroad">Says applicants abroad are welcome</option>
-          <option value="all">Everything, including restricted</option>
-        </select>
         <select id="age" aria-label="Posted within">
           <option value="1">Posted in the last 24 hours</option>
           <option value="3">Last 3 days</option>
           <option value="7">Last 7 days</option>
+          <option value="14">Last 14 days</option>
           <option value="30">Last 30 days</option>
         </select>
-        <label class="check"><input type="checkbox" id="contract"> Part-time &amp; contract only</label>
+        <select id="verify" aria-label="Link check">
+          <option value="active">Hide expired jobs</option>
+          <option value="verified">Link checked and open</option>
+          <option value="needs_checking">Needs checking</option>
+          <option value="expired">Expired only</option>
+          <option value="all">Include expired</option>
+        </select>
         <label class="check"><input type="checkbox" id="group"> Group by source</label>
+        <button class="linkbtn" type="button" id="clearFilters">Clear filters</button>
       </div>
       <p class="count" id="jobCount" aria-live="polite"></p>
       <div id="jobList"></div>
@@ -287,7 +341,13 @@
     "Webflow Developer", "PHP Developer", "Frontend Developer", "Web Developer", "Email Developer", "HTML Email Developer",
     "Landing Page Developer", "Funnel Builder", "WordPress Maintenance", "WordPress Plugin Developer", "Website Support", "cPanel"];
   const MARKETS = [["", "All markets"], ["US", "United States"], ["UK", "United Kingdom"], ["Worldwide", "Worldwide remote"]];
-  const LABELS = { OPEN: "Open to applicants abroad", CHECK: "Location not stated: check the ad", RESTRICTED: "Limited to named countries" };
+  const ELIG = { worldwide: "Worldwide", africa: "Africa / EMEA", nigeria: "Nigeria eligible", unclear: "Unclear: check the ad", restricted: "Limited to named countries" };
+  const ELIG_CLASS = { worldwide: "OPEN", africa: "OPEN", nigeria: "OPEN", unclear: "CHECK", restricted: "RESTRICTED" };
+  const OLD_ELIG = { OPEN: "worldwide", CHECK: "unclear", RESTRICTED: "restricted" };  // lists saved before this change
+  const CATEGORIES = ["WordPress", "Frontend & web", "Email & funnels", "Hosting & website management", "Agency & white-label", "Technical SEO"];
+  const VERIFY = { verified: "✓ Link checked", needs_checking: "Link needs checking", expired: "Expired" };
+  const ERRORS = { ReadTimeout: "it timed out", ConnectTimeout: "it timed out", Timeout: "it timed out", ConnectionError: "the connection failed",
+    HTTPError: "the site returned an error", JSONDecodeError: "the reply wasn't readable", SSLError: "a security certificate problem" };
   const METHOD = { auto: "Collected automatically", key: "Needs a free key", ats: "Employer job boards", search: "Search links only" };
   const TYPES = ["WordPress job board", "Remote job board", "Freelance marketplace", "US job site", "UK job site", "Employer job board"];
 
@@ -305,8 +365,9 @@
   let jobs = [], meta = {}, srcData = { sources: [], employer_pages: [] }, agencies = { watchlist: [], found: [] };
   const state = {
     skills: store.get("skills", []), market: store.get("market", ""), days: store.get("days", "30"),
-    who: store.get("who", "you"), localSites: store.get("localSites", false),
-    contract: store.get("contract", false), group: store.get("group", false),
+    who: store.get("who", "you"), localSites: store.get("localSites", false), group: store.get("group", false),
+    q: "", sort: store.get("sort", "new"), cat: store.get("cat", ""), emp: store.get("emp", store.get("contract", false) ? "flex" : ""),
+    level: store.get("level", ""), payF: store.get("payF", ""), verify: store.get("verify", "active"),
     phrases: store.get("phrases", ["WordPress Developer"]), sMarket: store.get("sMarket", ""),
     sDays: store.get("sDays", "7"), remoteOnly: store.get("remoteOnly", true), tab: "jobs",
   };
@@ -321,6 +382,11 @@
     return h < 48 ? h + (h === 1 ? " hour ago" : " hours ago") : Math.round(h / 24) + " days ago";
   }
   const within = (j, days) => j.posted && Date.now() - new Date(j.posted) <= days * 864e5;
+  const elig = (j) => j.eligibility || OLD_ELIG[j.label] || "unclear";
+  const verification = (j) => j.verification || "needs_checking";
+  const openToYou = (j) => elig(j) !== "restricted" && verification(j) !== "expired";
+  const payStated = (j) => !!j.pay && j.pay !== "PAY NOT LISTED";
+  const flexible = (j) => ["Part-time", "Contract", "Freelance"].includes(j.employment) || (!j.employment && j.contract);
 
   // ---- Loading ----
   async function fetchJson(base, name) {
@@ -435,11 +501,17 @@
       if (run.conclusion !== "success") throw Object.assign(new Error("failed"), { run });
       say('<span class="spinner" aria-hidden="true"></span>Search finished. Loading the new list…');
       await loadFresh();
-      const fresh = jobs.filter((j) => within(j, 1) && j.label !== "RESTRICTED").length;
-      const week = jobs.filter((j) => within(j, 7) && j.label !== "RESTRICTED").length;
-      const month = jobs.filter((j) => j.label !== "RESTRICTED").length;
-      say(`Done in ${clock()}. ${plural(month, "job", "jobs")} open to you in the last 30 days: ${week} this week, ${fresh} in the last 24 hours.`, "done");
-      setTimeout(() => { if (!searching && $("searchBox").classList.contains("done")) say(""); }, 12000);
+      const open = jobs.filter(openToYou);
+      const fresh = open.filter((j) => within(j, 1)).length, week = open.filter((j) => within(j, 7)).length;
+      const extra = [
+        meta.new_this_run != null ? plural(meta.new_this_run, "new job", "new jobs") + " since the last search" : "",
+        meta.duplicates_merged ? plural(meta.duplicates_merged, "duplicate", "duplicates") + " merged" : "",
+        meta.needs_checking ? plural(meta.needs_checking, "link", "links") + " still to check by hand" : "",
+        meta.expired ? plural(meta.expired, "closed job", "closed jobs") + " hidden" : "",
+      ].filter(Boolean);
+      say(`Done in ${clock()}. ${plural(open.length, "job", "jobs")} open to you in the last 30 days: ${week} this week, ${fresh} in the last 24 hours.`
+        + (extra.length ? ` ${esc(extra.join(", "))}.` : ""), "done");
+      setTimeout(() => { if (!searching && $("searchBox").classList.contains("done")) say(""); }, 20000);
     } catch (e) {
       if (e.status) say(keyProblem(e.status), "bad", "", true);
       else if (e.message === "failed") say("The search ran into a problem, so your list wasn't changed.", "bad", e.run.html_url);
@@ -496,7 +568,7 @@
     const rows = srcData.sources || [];
     const autoOk = rows.filter((s) => (s.collection === "auto" || s.collection === "key") && s.ok).length;
     const boards = (srcData.employer_pages || []).filter((p) => p.ok).length;
-    const open = jobs.filter((j) => j.label !== "RESTRICTED");
+    const open = jobs.filter(openToYou);
     $("s24").textContent = open.filter((j) => within(j, 1)).length;
     $("sAll").textContent = open.length;
     $("sAuto").textContent = autoOk + (boards ? " + " + boards : "");
@@ -509,44 +581,81 @@
   function jobItem(j, n) {
     const isSaved = !!saved[j.id];
     const where = [j.company !== "Not stated" ? j.company : "", j.type !== "Not stated" ? j.type : "", j.location].filter(Boolean).map(esc).join(" · ");
-    const pay = j.pay === "PAY NOT LISTED" ? "Pay not listed" : j.pay;
+    const e = elig(j), v = verification(j);
+    const pay = payStated(j) ? j.pay : j.currency ? `Pay in ${j.currency} mentioned, amount not stated` : "Pay not listed";
     const markets = (j.markets || []).filter((m) => m !== "Unclear" && m !== "Worldwide");
     const when = j.dated === false ? "First seen " + ago(j.posted) : "Posted " + ago(j.posted);
+    const collected = j.first_seen && j.dated !== false ? " · collected " + ago(j.first_seen) : "";
     const also = (j.also_on || []).length ? " · also on " + esc(j.also_on.join(", ")) : "";
-    return `<li class="item${viewed.has(j.id) ? " viewed" : ""}">
+    const badges = [`<span class="b ${ELIG_CLASS[e]}">${esc(ELIG[e])}</span>`, `<span class="b">${esc(pay)}</span>`]
+      .concat(j.employment && j.employment !== "Unclear" ? [`<span class="b">${esc(j.employment)}</span>`] : [])
+      .concat(j.seniority && j.seniority !== "Unclear" ? [`<span class="b">${esc(j.seniority)}</span>`] : [])
+      .concat((j.categories || []).map((c) => `<span class="b cat">${esc(c)}</span>`))
+      .concat(markets.map((m) => `<span class="b">${esc(m)}</span>`))
+      .concat([`<span class="b v-${esc(v)}"${j.verification_note ? ` title="${esc(j.verification_note)}"` : ""}>${esc(VERIFY[v] || v)}</span>`]);
+    const reasons = (j.match_reasons || []).map((r) => `<li>${esc(r)}</li>`).join("");
+    const check = j.last_checked ? `<li>Link ${v === "verified" ? "worked" : v === "expired" ? "closed" : "couldn't be confirmed"} ${esc(ago(j.last_checked))}${j.verification_note ? ": " + esc(j.verification_note) : ""}</li>`
+      : `<li>Link not checked yet. Open it to confirm the job is still open.</li>`;
+    return `<li class="item${viewed.has(j.id) ? " viewed" : ""}${v === "expired" ? " expired" : ""}">
       <span class="num">${pad(n)}</span>
       <div>
         <a class="title" href="${safe(j.url)}" target="_blank" rel="noopener noreferrer" data-id="${esc(j.id)}">${esc(j.title)}</a>
         <div class="meta">${where}</div>
-        <div class="badges"><span class="b ${esc(j.label)}">${esc(LABELS[j.label] || j.label)}</span><span class="b">${esc(pay)}</span>${markets.map((m) => `<span class="b">${esc(m)}</span>`).join("")}</div>
-        <div class="foot">${esc(when)} · via ${j.source_url ? ext(j.source_url, j.source) : esc(j.source)}${also}</div>
+        <div class="badges">${badges.join("")}</div>
+        ${j.evidence ? `<p class="evidence"><b>Who can apply:</b> ${esc(j.evidence)}</p>` : ""}
+        <div class="foot">${esc(when)}${esc(collected)} · via ${j.source_url ? ext(j.source_url, j.source) : esc(j.source)}${also}</div>
+        <details class="match"><summary>${j.match_score != null ? `Match ${esc(j.match_score)}/100: why this job` : "Why this job"}</summary><ul>${reasons}${check}</ul></details>
       </div>
       <button class="save" type="button" data-save="${esc(j.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Remove from saved" : "Save"}: ${esc(j.title)}">${isSaved ? "★" : "☆"}</button>
     </li>`;
   }
 
   function whoOk(j) {
+    const e = elig(j);
     if (state.who === "all") return true;
-    if (state.who === "abroad") return j.label === "OPEN";
-    return j.label !== "RESTRICTED";
+    if (state.who === "you") return e !== "restricted";
+    if (state.who === "open") return ["worldwide", "africa", "nigeria"].includes(e);
+    return e === state.who;
+  }
+  function verifyOk(j) {
+    const v = verification(j);
+    return state.verify === "all" || (state.verify === "active" ? v !== "expired" : v === state.verify);
+  }
+  const words = (j) => [j.title, j.company, j.location, j.source].join(" ").toLowerCase();
+  function passes(j, skip) {
+    const q = state.q.trim().toLowerCase();
+    return within(j, Number(state.days)) && whoOk(j) && verifyOk(j) &&
+      (!state.market || (j.markets || []).includes(state.market)) &&
+      (!state.emp || (state.emp === "flex" ? flexible(j) : (j.employment || "Unclear") === state.emp)) &&
+      (!state.level || (j.seniority || "Unclear") === state.level) &&
+      (!state.payF || (state.payF === "stated") === payStated(j)) &&
+      (skip === "cat" || !state.cat || (j.categories || []).includes(state.cat)) &&
+      (!q || q.split(/\s+/).every((w) => words(j).includes(w)));
   }
   function renderJobs() {
-    const base = jobs.filter((j) => within(j, Number(state.days)) && whoOk(j) &&
-      (!state.market || (j.markets || []).includes(state.market)) && (!state.contract || j.contract));
+    const noCat = jobs.filter((j) => passes(j, "cat"));
+    $("cat").innerHTML = [`<option value="">Any category</option>`].concat(CATEGORIES.map((c) =>
+      `<option value="${esc(c)}">${esc(c)} (${noCat.filter((j) => (j.categories || []).includes(c)).length})</option>`)).join("");
+    $("cat").value = state.cat;
+    const base = noCat.filter((j) => !state.cat || (j.categories || []).includes(state.cat));
     const count = (k) => base.filter((j) => (j.skills || []).includes(k)).length;
     $("skillChips").innerHTML = [`<button class="chip" type="button" data-skill="" aria-pressed="${!state.skills.length}">All<small>${base.length}</small></button>`]
       .concat(SKILLS.map((k) => `<button class="chip" type="button" data-skill="${esc(k)}" aria-pressed="${state.skills.includes(k)}">${esc(k)}<small>${count(k)}</small></button>`)).join("");
     const list = base.filter((j) => !state.skills.length || state.skills.some((k) => (j.skills || []).includes(k)))
-      .sort((a, b) => String(b.posted).localeCompare(String(a.posted)));
+      .sort((a, b) => (state.sort === "match" ? (b.match_score || 0) - (a.match_score || 0) : 0) || String(b.posted).localeCompare(String(a.posted)));
     const total = jobs.length;
-    const hidden = state.who === "all" ? 0 : jobs.filter((j) => within(j, Number(state.days)) && !whoOk(j)).length;
+    const inRange = jobs.filter((j) => within(j, Number(state.days)));
+    const hidden = ["you", "open"].includes(state.who) ? inRange.filter((j) => elig(j) === "restricted").length : 0;
+    const closed = state.verify === "active" ? inRange.filter((j) => verification(j) === "expired").length : 0;
     const dupes = meta.duplicates_merged || 0;
     $("jobCount").textContent = meta.generated_at
-      ? `Showing ${list.length} of ${total} collected vacancies` + (hidden ? ` · ${hidden} limited to other countries hidden` : "") + (dupes ? ` · ${dupes} duplicate ${dupes === 1 ? "listing" : "listings"} merged` : "")
+      ? `Showing ${list.length} of ${total} collected vacancies` + (hidden ? ` · ${hidden} limited to other countries hidden` : "")
+        + (closed ? ` · ${closed} closed ${closed === 1 ? "job" : "jobs"} hidden` : "") + (dupes ? ` · ${dupes} duplicate ${dupes === 1 ? "listing" : "listings"} merged` : "")
       : "";
+    $("clearFilters").hidden = !filtered();
     if (!list.length) {
       $("jobList").innerHTML = `<ul class="list"><li class="empty">${!meta.generated_at ? "The list fills in after the first check."
-        : total ? "Nothing matches these filters. Try more skills, another market or a longer time range."
+        : total ? "Nothing matches these filters. Try Clear filters, more skills or a longer time range."
         : "No matching vacancies in the last 30 days yet. Press Refresh to search again."}</li></ul>`;
       return;
     }
@@ -559,6 +668,17 @@
     let n = 0;
     $("jobList").innerHTML = Object.entries(groups).sort((a, b) => b[1].length - a[1].length)
       .map(([name, js]) => `<h3 class="group">${esc(name)} <small>${js.length}</small></h3><ol class="list">${js.map((j) => jobItem(j, ++n)).join("")}</ol>`).join("");
+  }
+  const DEFAULTS = { skills: [], q: "", market: "", who: "you", cat: "", emp: "", level: "", payF: "", days: "30", verify: "active" };
+  const filtered = () => Object.entries(DEFAULTS).some(([k, d]) => JSON.stringify(state[k]) !== JSON.stringify(d));
+  function clearFilters() {
+    Object.assign(state, JSON.parse(JSON.stringify(DEFAULTS)));
+    Object.keys(DEFAULTS).forEach((k) => { if (k !== "q") keep(k); });
+    syncControls(); renderJobs();
+  }
+  function syncControls() {
+    ["q", "sort", "who", "cat", "emp", "level", "payF", "market", "verify"].forEach((k) => { $(k).value = state[k]; });
+    $("age").value = state.days; $("group").checked = state.group; $("localSites").checked = state.localSites;
   }
 
   // ---- Search links ----
@@ -613,7 +733,7 @@
     if (s.collection === "key" && !s.checked_at) return `<span class="stat2">Off: add a free Reed key to turn on</span>`;
     if (s.collection === "ats") return `<span class="stat2"><span class="ok-dot">✓</span> ${plural(s.boards_read, "employer board", "employer boards")} read · ${plural(s.vacancies, "vacancy", "vacancies")}</span>`;
     if (!s.checked_at) return `<span class="stat2">Not checked yet</span>`;
-    if (s.failed) return `<span class="stat2"><span class="bad-dot">✕</span> Couldn't reach it ${esc(ago(s.checked_at))}</span>`;
+    if (s.failed) return `<span class="stat2"><span class="bad-dot">✕</span> Couldn't reach it ${esc(ago(s.checked_at))}${s.last_error ? ` (${esc(ERRORS[s.last_error] || s.last_error)})` : ""}</span>`;
     return `<span class="stat2"><span class="ok-dot">✓</span> Checked ${esc(ago(s.checked_at))} · ${plural(s.listings, "listing", "listings")} · ${plural(s.vacancies, "vacancy", "vacancies")}</span>`;
   }
   function renderSources() {
@@ -681,7 +801,9 @@
   });
   $("market").addEventListener("change", (e) => { state.market = e.target.value; keep("market"); renderJobs(); });
   $("age").addEventListener("change", (e) => { state.days = e.target.value; keep("days"); renderJobs(); });
-  $("contract").addEventListener("change", (e) => { state.contract = e.target.checked; keep("contract"); renderJobs(); });
+  ["sort", "cat", "emp", "level", "payF", "verify"].forEach((k) => $(k).addEventListener("change", (e) => { state[k] = e.target.value; keep(k); renderJobs(); }));
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; renderJobs(); });
+  $("clearFilters").addEventListener("click", clearFilters);
   $("group").addEventListener("change", (e) => { state.group = e.target.checked; keep("group"); renderJobs(); });
   $("phraseChips").addEventListener("click", (e) => {
     const b = e.target.closest("[data-phrase]"); if (!b) return;
@@ -725,8 +847,11 @@
   state.skills = state.skills.filter((k) => SKILLS.includes(k));
   state.phrases = state.phrases.filter((p) => PHRASES.includes(p));
   if (!state.phrases.length) state.phrases = ["WordPress Developer"];
-  $("market").value = state.market; $("age").value = state.days; $("who").value = state.who; $("localSites").checked = state.localSites;
-  $("contract").checked = state.contract; $("group").checked = state.group;
+  if (state.who === "abroad") state.who = "open";  // the old name for this choice
+  if (!$("who").querySelector(`option[value="${state.who}"]`)) state.who = "you";
+  if (!["1", "3", "7", "14", "30"].includes(String(state.days))) state.days = "30";
+  if (!CATEGORIES.includes(state.cat)) state.cat = "";
+  syncControls();
   showTab("jobs");
   render();
   load();

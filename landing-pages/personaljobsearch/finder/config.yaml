@@ -18,7 +18,12 @@ general_titles: [web developer, website developer, webmaster, php developer, php
                  email developer, html email developer, email template developer, email designer,
                  email production specialist, html developer, html/css developer, landing page developer,
                  landing page designer, funnel builder, funnel developer, funnel designer, web producer,
-                 hosting support, website migration, migration specialist, cms developer]
+                 hosting support, website migration, migration specialist, cms developer,
+                 technical seo, seo developer, website performance, web performance, core web vitals,
+                 analytics implementation, google tag manager, tag manager specialist, web production,
+                 website production, agency web developer, web development contractor, white label developer,
+                 white-label developer, website implementation, marketing technology, martech developer,
+                 email production developer, web operations]
 general_must_mention: [wordpress, woocommerce, shopify, elementor, divi, webflow, cpanel, whm, php, html, css,
                        javascript, klaviyo, mailchimp, hubspot, clickfunnels, gohighlevel, landing page, dns]
 
@@ -53,6 +58,42 @@ skills:
   Email templates: {any: [html email, email template, email templates, email developer, klaviyo, mailchimp, hubspot email]}
   Landing pages & funnels: {any: [landing page, landing pages, funnel, funnels, clickfunnels, gohighlevel, highlevel]}
 contract_words: [contract, contractor, freelance, freelancer, part-time, part time]
+
+# The six job categories from your spec. A job gets every category it fits:
+#   title: words in the job title (enough on their own)
+#   ad:    words in the ad that count when the title is a general one (web developer, designer...)
+#   min_ad: how many different "ad" words are needed for that
+categories:
+  WordPress:
+    title: [wordpress, woocommerce, elementor, divi, gutenberg]
+    ad: [wordpress, woocommerce, elementor, divi, gutenberg, wp engine, acf]
+    min_ad: 1
+  Frontend & web:
+    title: [web developer, website developer, frontend, front-end, front end, html, css, shopify, webflow, php,
+            landing page, web designer, website designer, web production, website implementation, cms developer]
+    ad: [html, css, javascript, responsive, shopify, liquid, webflow, php, figma to]
+    min_ad: 2
+  Email & funnels:
+    title: [email developer, html email, email template, email production, email designer, funnel, klaviyo, mailchimp,
+            clickfunnels, gohighlevel, highlevel, marketing technology, martech, marketing automation, landing page]
+    ad: [html email, email template, email templates, klaviyo, mailchimp, hubspot, clickfunnels, gohighlevel, funnel,
+         funnels, litmus, email on acid, marketing automation, landing pages]
+    min_ad: 2
+  Hosting & website management:
+    title: [cpanel, whm, hosting, dns, domain, migration, website manager, web administrator, website administrator,
+            web operations, webmaster, website support, web support, technical support]
+    ad: [cpanel, whm, plesk, hosting, dns, domains, migration, migrations, backups, uptime, ssl, server management]
+    min_ad: 2
+  Agency & white-label:
+    title: [white label, white-label, agency, contractor, freelance, overflow, outsource, outsourcing, outsourced]
+    ad: [white label, white-label, agency clients, our agency, overflow, outsource, outsourcing, outsourced, subcontract, subcontractor, partner agencies]
+    min_ad: 1
+  Technical SEO:
+    title: [technical seo, seo developer, core web vitals, website performance, web performance, google tag manager,
+            tag manager, analytics implementation]
+    ad: [technical seo, core web vitals, page speed, pagespeed, schema markup, google tag manager, gtm, ga4,
+         site speed, lighthouse]
+    min_ad: 2
 
 sources:
   wordpress_jobs: true
