@@ -1,28 +1,39 @@
 # Settings for the job finder. Edit, commit, and the next update uses them.
 
-max_age_days: 7       # keep jobs posted within this many days (the page shows the last 24 hours by default)
+max_age_days: 7       # keep jobs posted within this many days
 
-# A job title must contain one of these...
-core_titles: [wordpress, woocommerce, shopify, elementor, divi]
-# A title must also say what the role is (so "Shopify Ecommerce Manager" is skipped)
+# Your five skill groups: WordPress, Shopify and Webflow, email and funnels, frontend and web, hosting and domains.
+
+# A job title containing one of these...
+core_titles: [wordpress, woocommerce, shopify, elementor, divi, webflow, klaviyo, mailchimp, clickfunnels,
+              gohighlevel, highlevel, go high level, cpanel, whm]
+# ...must also say what the role is (so "Shopify Ecommerce Manager" is skipped)
 role_words: [developer, engineer, expert, specialist, webmaster, programmer, designer, technician, support,
-             maintenance, migration, freelancer, consultant, builder]
-# ...or one of these, as long as the ad also mentions a word from general_must_mention
+             maintenance, migration, freelancer, consultant, builder, administrator, admin, implementer]
+# Or the title has one of these, as long as the ad also mentions a word from general_must_mention
 general_titles: [web developer, website developer, webmaster, php developer, php engineer, frontend developer,
                  front-end developer, front end developer, frontend engineer, front-end engineer, website support,
-                 web support, wordpress engineer]
-general_must_mention: [wordpress, woocommerce, shopify, elementor, divi, cpanel, php, html, css, javascript]
+                 web support, wordpress engineer, web designer, website designer, website manager,
+                 web administrator, website administrator, web specialist, website specialist,
+                 email developer, html email developer, email template developer, email designer,
+                 email production specialist, html developer, html/css developer, landing page developer,
+                 landing page designer, funnel builder, funnel developer, funnel designer, web producer,
+                 hosting support, website migration, migration specialist, cms developer]
+general_must_mention: [wordpress, woocommerce, shopify, elementor, divi, webflow, cpanel, whm, php, html, css,
+                       javascript, klaviyo, mailchimp, hubspot, clickfunnels, gohighlevel, landing page, dns]
 
 # Skip a general title that also has any of these (too broad)
 general_exclude: [full stack, full-stack, fullstack, back-end, backend, back end, software]
-# Skip a general-title job built around these frameworks, unless the ad also mentions WordPress or Shopify
-frameworks: [react, reactjs, react.js, vue, vue.js, angular, next.js, nextjs, nuxt, svelte]
-platform_words: [wordpress, woocommerce, shopify, elementor, divi]
+# Skip a general-title job built around these, unless the ad also names one of your platforms (platform_words)
+frameworks: [react, reactjs, react.js, vue, vue.js, angular, next.js, nextjs, nuxt, svelte,
+             drupal, magento, sitecore, umbraco, sharepoint, adobe experience manager, salesforce commerce]
+platform_words: [wordpress, woocommerce, shopify, elementor, divi, webflow, klaviyo, mailchimp, clickfunnels,
+                 gohighlevel, cpanel]
 
 # Always skip titles with any of these
 title_exclude: [react, angular, vue, next.js, nextjs, node, node.js, laravel, python, .net, "c#", java, ruby, golang,
-                ios, android, flutter, mobile, devops, qa, data, machine learning, ai, blockchain, salesforce,
-                junior, intern, internship]
+                ios, android, flutter, mobile, devops, qa, data, machine learning, blockchain, salesforce,
+                drupal, magento, junior, intern, internship]
 
 # Skill filters on the dashboard. "any": found anywhere in the ad. "title": found in the job title.
 skills:
@@ -38,18 +49,30 @@ skills:
   Plugin Development: {any: [plugin development, plugin developer, custom plugin, custom plugins]}
   Website Support: {any: [website support, site support, technical support, support developer, support engineer]}
   Hosting & DNS: {any: [cpanel, whm, plesk, hosting, dns, domains, server management]}
+  Webflow: {any: [webflow]}
+  Email templates: {any: [html email, email template, email templates, email developer, klaviyo, mailchimp, hubspot email]}
+  Landing pages & funnels: {any: [landing page, landing pages, funnel, funnels, clickfunnels, gohighlevel, highlevel]}
 contract_words: [contract, contractor, freelance, freelancer, part-time, part time]
 
 sources:
   wordpress_jobs: true
   working_nomads: true
-  reed_queries: [wordpress developer, shopify developer, php developer]   # only runs once a REED_API_KEY secret exists
+  reed_queries: []   # Reed lists UK jobs, which aren't open to you; add queries and a REED_API_KEY secret to turn it on
   remotive: true
   remote_ok: true
-  himalayas_queries: [wordpress, shopify, web developer, php developer, frontend developer]
-  jobicy_tags: "wordpress,shopify,web developer,php developer,frontend developer"
+  remotive_searches: [wordpress, shopify, webflow, email developer, landing page, web developer]
+  himalayas_queries: [wordpress, shopify, webflow, web developer, php developer, frontend developer, email developer,
+                      landing page, cpanel]
+  himalayas_country: NG   # only jobs open to people living here (worldwide jobs included)
+  himalayas_pages: 2      # 20 jobs a page
+  jobicy_tags: "wordpress,shopify,webflow,web developer,php developer,frontend developer,email developer,landing page"
   wwr_feeds:
     - https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss
     - https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss
     - https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss
+    - https://weworkremotely.com/categories/remote-design-jobs.rss
+    - https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss
+    - https://weworkremotely.com/categories/remote-customer-support-jobs.rss
+    - https://weworkremotely.com/categories/remote-sales-and-marketing-jobs.rss
+    - https://weworkremotely.com/categories/all-other-remote-jobs.rss
   max_discovered_boards: 40   # employer job boards found through job links, checked each run

@@ -76,7 +76,8 @@ def tasks(cfg, catalog, agencies, meta, t):
     if src.get("wordpress_jobs"):
         out.append(("WordPress Jobs", "auto", sources.wordpress_jobs))
     out += [("We Work Remotely", "auto", lambda f=f: sources.wwr(f)) for f in src.get("wwr_feeds", [])]
-    out += [("Himalayas", "auto", lambda q=q: sources.himalayas(q)) for q in src.get("himalayas_queries", [])]
+    out += [("Himalayas", "auto", lambda q=q: sources.himalayas(q, src.get("himalayas_country", ""), src.get("himalayas_pages", 1)))
+            for q in src.get("himalayas_queries", [])]
     if src.get("jobicy_tags"):
         out.append(("Jobicy", "auto", lambda: sources.jobicy(src["jobicy_tags"])))
     if src.get("working_nomads"):
@@ -87,7 +88,7 @@ def tasks(cfg, catalog, agencies, meta, t):
         out += [("Reed", "auto", lambda q=q: sources.reed(q)) for q in src.get("reed_queries", [])]
     last = meta.get("remotive_at")  # Remotive asks for only a few requests a day
     if src.get("remotive") and (not last or t - parse(last) >= timedelta(hours=6)):
-        out.append(("Remotive", "auto", sources.remotive))
+        out.append(("Remotive", "auto", lambda: sources.remotive(src.get("remotive_searches", []))))
     return out
 
 
@@ -153,6 +154,19 @@ def date_undated(found, meta, t):
         known[name] = known[name][-1000:]
 
 
+def drop_closed(jobs, limit=60):
+    """Removes Himalayas jobs that Himalayas says have closed. Other sources drop out when they leave the feed."""
+    out, checked = [], 0
+    for j in jobs:
+        if "himalayas.app/" in j["url"] and checked < limit:
+            checked += 1
+            if not sources.himalayas_open(j["url"]):
+                print(f"Closed: {j['title']} ({j['company']})")
+                continue
+        out.append(j)
+    return out
+
+
 def merge(old_jobs, found, cfg, t):
     """Adds new matches, merges the same job from different sites, keeps the
     earliest date and drops anything posted more than max_age_days ago."""
@@ -206,7 +220,7 @@ def source_status(catalog, report, jobs, old_status, t):
             on_page[name] = on_page.get(name, 0) + 1
     rows = []
     for c in catalog:
-        row = {k: c.get(k) for k in ("name", "website", "market", "type", "collection", "domains", "site_search", "note", "extra", "ats")}
+        row = {k: c.get(k) for k in ("name", "website", "market", "type", "collection", "domains", "site_search", "note", "extra", "ats", "abroad")}
         if c["collection"] in ("auto", "key"):
             s = rep.get(c["name"])
             if s:
@@ -259,11 +273,12 @@ def run():
 
     remember_boards(found, report, agencies, meta, t)
     date_undated(found, meta, t)
-    jobs = merge(old.get("jobs", []), found, cfg, t)
+    jobs = drop_closed(merge(old.get("jobs", []), found, cfg, t))
 
-    for gone in ("new_today", "sources", "max_age_hours"):
+    for gone in ("new_today", "sources", "max_age_hours", "matches"):
         meta.pop(gone, None)
     meta.update(generated_at=t.strftime(FMT), listings_checked=len(found), vacancies=len(jobs),
+                open_to_you=sum(1 for j in jobs if j.get("label") != "RESTRICTED"),
                 duplicates_merged=sum(len(j.get("also_on", [])) for j in jobs), max_age_days=cfg["max_age_days"])
     write("jobs.json", {"meta": meta, "jobs": jobs})
     write("sources.json", source_status(catalog, report, jobs, read("sources.json", {}), t))

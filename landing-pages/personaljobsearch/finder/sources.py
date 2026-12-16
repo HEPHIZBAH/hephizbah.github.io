@@ -93,11 +93,17 @@ def job(title, company, url, location="", text="", remote=False, pay="", type=""
 
 # ---- Remote job boards ----
 
-def remotive():
-    data = get("https://remotive.com/api/remote-jobs", category="software-dev").json()
+def remotive(searches=()):
+    """Remotive's software category plus a search per skill (Remotive asks for only a few requests a day)."""
+    seen, items = set(), []
+    for params in [{"category": "software-dev"}] + [{"search": q} for q in searches]:
+        for j in get("https://remotive.com/api/remote-jobs", **params).json().get("jobs", []):
+            if j.get("url") not in seen:
+                seen.add(j.get("url"))
+                items.append(j)
     return [job(j["title"], j["company_name"], j["url"], j.get("candidate_required_location"), j.get("description"),
                 True, j.get("salary"), j.get("job_type"), "Remotive", "https://remotive.com",
-                when(j.get("publication_date"))) for j in data["jobs"]]
+                when(j.get("publication_date"))) for j in items]
 
 
 def wwr(feed):
@@ -110,13 +116,34 @@ def wwr(feed):
     return out
 
 
-def himalayas(query):
-    data = get("https://himalayas.app/jobs/api/search", q=query, sort="recent").json()
+def himalayas(query, country="", pages=1):
+    """Himalayas search. With a country, only jobs open to people living there (worldwide jobs included)."""
+    items = []
+    for page in range(1, pages + 1):
+        params = {"q": query, "sort": "recent", "page": page}
+        if country:
+            params["country"] = country
+        got = get("https://himalayas.app/jobs/api/search", **params).json().get("jobs", [])
+        items += got
+        if len(got) < 20:
+            break
     return [job(j["title"], j.get("companyName"), j.get("applicationLink"),
                 ", ".join(j.get("locationRestrictions") or []) or "Worldwide", j.get("description") or j.get("excerpt"),
                 True, money(j.get("currency"), j.get("minSalary"), j.get("maxSalary"), j.get("salaryPeriod")),
                 j.get("employmentType"), "Himalayas", "https://himalayas.app", when(j.get("pubDate")))
-            for j in data.get("jobs", [])]
+            for j in items]
+
+
+def himalayas_open(url):
+    """False when Himalayas says a job has closed (HTTP 410). True when open or when we can't tell."""
+    m = re.search(r"himalayas\.app/companies/([^/]+)/jobs/([^/?#]+)", url or "")
+    if not m:
+        return True
+    try:
+        r = requests.get(f"https://himalayas.app/jobs/api/companies/{m[1]}/jobs/{m[2]}", headers=UA, timeout=20)
+        return r.status_code != 410
+    except requests.RequestException:
+        return True
 
 
 def jobicy(tags):

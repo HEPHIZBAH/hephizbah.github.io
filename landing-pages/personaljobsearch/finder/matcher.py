@@ -45,35 +45,65 @@ OTHER_PLACES = ["india", "pakistan", "philippines", "latam", "latin america", "b
 
 
 def wrong_place(job):
+    """Jobs based in Nigeria (usually paid in naira) and jobs only for other regions are skipped.
+    A Nigeria mention is fine when the job is open internationally (for example "EMEA, incl. Nigeria")."""
     head = (job["title"] + " " + job["location"]).lower()
     if any_of(head, ["nigeria", "lagos", "abuja"]):
-        return True
-    return any_of(head, OTHER_PLACES) and not any_of(head, GOOD_PLACES)
+        return not any_of(head, INTERNATIONAL + ["emea", "africa", "europe", "united states", "united kingdom", "usa", "uk"])
+    return any_of(head, OTHER_PLACES) and not any_of(head, GOOD_PLACES + INTERNATIONAL)
+
+
+# Pay in these is fine ("foreign currency"). Anything else, such as naira or rupees, is skipped.
+STRONG = (("GBP", r"£|GBP"), ("EUR", r"€|EUR"), ("AUD", r"AUD|A\$"), ("CAD", r"CAD|C\$"), ("CHF", r"CHF"),
+          ("NZD", r"NZD"), ("SGD", r"SGD"), ("AED", r"AED"), ("SEK", r"SEK"), ("NOK", r"NOK"), ("DKK", r"DKK"),
+          ("USD", r"\$|USD"))
+WEAK = r"₦|₹|₱|NGN|INR|PKR|ZAR|BRL|R\$|KES|GHS|EGP|PHP\s?\d|IDR|BDT|VND"
 
 
 def currency(job):
-    """USD, GBP, EUR, OTHER, or None when no pay is listed."""
+    """The pay currency (USD, GBP, EUR, AUD, CAD and so on), OTHER for local currencies, or None when no pay is listed."""
     pay = job.get("pay") or ""
     if not pay:  # only trust amounts written in the description, not stray words
-        pay = " ".join(re.findall(r"(?:₦|₹|NGN|INR|AUD|CAD|A\$|C\$|£|€|\$|USD|GBP|EUR)\s?\d[\d,.]*k?", job["text"]))
-    if re.search(r"₦|₹|NGN|INR|PKR|AUD|CAD|A\$|C\$|ZAR|BRL|R\$", pay):
+        pay = " ".join(re.findall(r"(?:₦|₹|₱|NGN|INR|AUD|CAD|CHF|NZD|SGD|AED|A\$|C\$|£|€|\$|USD|GBP|EUR)\s?\d[\d,.]*k?", job["text"]))
+    if re.search(WEAK, pay):
         return "OTHER"
-    for code, pattern in (("GBP", r"£|GBP"), ("EUR", r"€|EUR"), ("USD", r"\$|USD")):
+    for code, pattern in STRONG:
         if re.search(pattern, pay):
             return code
     return "OTHER" if job.get("pay") and re.search(r"\b[A-Z]{3}\b", pay) else None
 
 
+# Words that mean people outside the US, UK and Europe can apply
+INTERNATIONAL = ["worldwide", "anywhere", "global", "globally", "international", "any country", "all countries",
+                 "any location", "location independent", "work from anywhere"]
+OPEN_REGIONS = ["emea", "africa", "nigeria", "gmt+1", "utc+1", "wat"]
+RESTRICTED_TEXT = (
+    r"\b(?:us|u\.s\.|usa|united states|uk|united kingdom|eu|canada|canadian|american|british)[ -]"
+    r"(?:only|based|residents?|citizens?(?:hip)?)\b"
+    r"|must (?:be )?(?:based|located|resid(?:e|ing)|liv(?:e|ing)) in"
+    r"|(?:currently )?resid(?:e|ing|ents?) (?:in|of) the (?:us|u\.s\.|united states|uk|united kingdom)"
+    r"|within the (?:us|u\.s\.|usa|united states|uk|united kingdom|continental us)\b"
+    r"|right to work in|authori[sz]ed to work|work authori[sz]ation|eligible to work in|legally (?:able|eligible) to work"
+    r"|security clearance|public trust|\bus citizen|u\.s\. citizen|citizenship (?:is )?required|green card"
+    r"|(?:only )?open (?:only )?to (?:candidates|applicants|people|those|contractors|residents)"
+    r" (?:who are )?(?:based |located |living |residing )?in (?!any\b|all\b|most\b)"
+    r"|(?:based|located|living) in (?:latin america|latam|south america|the americas|north america|canada|australia|india|the philippines)"
+    r"|no (?:visa )?sponsorship.{0,40}(?:us|uk)\b|not open to (?:international|candidates outside)"
+)
+
+
 def eligibility(job):
+    """OPEN: people abroad can apply. RESTRICTED: limited to named countries. CHECK: the ad doesn't say."""
     loc = job["location"].lower()
     text = (job["title"] + " " + loc + " " + job["text"]).lower()
-    if re.search(r"(us|u\.s\.|usa|uk|eu)[ -](only|based)|must (be )?(based|located|reside|live) in|"
-                 r"right to work|authori[sz]ed to work|work authori[sz]ation", text):
+    if re.search(RESTRICTED_TEXT, text):
         return "RESTRICTED"
-    if any_of(loc, ["worldwide", "anywhere", "global"]) or re.search(r"work from anywhere|remote[ ,(-]+(worldwide|anywhere)", text):
+    if any_of(loc, INTERNATIONAL + OPEN_REGIONS) or any_of(text, ["any country", "all countries", "location independent"]) or re.search(
+            r"work from anywhere|remote[ ,(-]+(?:worldwide|anywhere|global)|hire (?:from )?anywhere|"
+            r"open to (?:candidates|applicants) (?:from )?(?:anywhere|worldwide|all over)", text):
         return "OPEN"
-    if any_of(loc, GOOD_PLACES):
-        return "RESTRICTED"  # names a country or region
+    if any_of(loc, GOOD_PLACES) or any_of(loc, OTHER_PLACES) or re.search(r",\s*[A-Z]{2}\b", job["location"]):
+        return "RESTRICTED"  # names a country, region or US state
     return "CHECK"
 
 

@@ -7,23 +7,24 @@ The page is public to anyone with the link, but it isn't linked from the portfol
 
 ## How it works
 
-1. **Refresh** on the page starts `finder/collect.py` on GitHub (workflow `.github/workflows/update-jobs.yml`) and shows the new list when it finishes, usually in 2 to 3 minutes. This needs a fine-grained GitHub key with **Actions: Read and write** on this repository only, pasted once per device under **Search settings**; it's kept in that browser only. Without a key, Refresh just reloads the last list. (The workflow also has a 3-hour schedule, but GitHub has never started it for this repository.)
-2. It reads the job boards that allow automatic collection, agency careers pages and employer job boards, keeps remote WordPress, Shopify, PHP, frontend and web developer jobs posted in the last 7 days, and saves them to `data/jobs.json`, `data/sources.json` and `data/agencies.json`.
+1. **Refresh** on the page starts `finder/collect.py` on GitHub (workflow `.github/workflows/update-jobs.yml`) and shows the new list when it finishes, usually in 2 to 3 minutes. This needs a fine-grained GitHub key with **Actions: Read and write** on this repository only, pasted once per device under **Search settings**; it's kept in that browser only. Without a key, Refresh just reloads the last list. Refresh also starts the agency check. There are no timers: searches run only when you press Refresh (or **Run workflow** under Actions).
+2. It reads the job boards that allow automatic collection, agency careers pages and employer job boards, keeps remote jobs in your five skill groups (WordPress; Shopify and Webflow; email templates, landing pages and funnels; frontend and web; hosting, cPanel and domains) posted in the last 7 days, skips jobs based in Nigeria or paid in naira or other local currencies, labels who can apply, and saves them to `data/jobs.json`, `data/sources.json` and `data/agencies.json`.
 3. The page reads those files.
 
 ## Tabs
 
-- **Jobs:** collected vacancies only, numbered, with skill filters, market (US, UK, worldwide, Europe), posted within 24 hours (default), 3 or 7 days, part-time and contract, and grouping by source. Each links to the original listing. A job found on two sites shows once, with "also on".
-- **Search the web:** Google `site:` links (and the site's own search for Indeed and LinkedIn) for all 41 sources, built from the skills and market you pick. These are links, not vacancies, and are never counted.
+- **Jobs:** collected vacancies only, numbered. By default it shows only jobs **open to you**: ones that welcome applicants abroad (worldwide, EMEA, Africa) or don't say. Jobs limited to named countries, citizens, security clearance or "right to work in" are hidden; switch to *Everything* to see them. Also skill filters, market (US, UK, worldwide, Europe), posted within 24 hours, 3 or 7 days (default), part-time and contract, and grouping by source. Each links to the original listing. A job found on two sites shows once, with "also on".
+- **Search the web:** Google `site:` links (and the site's own search for Indeed, LinkedIn and Upwork) for every source, past week by default. US and UK job sites, whose remote jobs are almost always for people living there, are hidden unless you tick *Include US and UK job sites*. Links are built from the skills and market you pick. These are links, not vacancies, and are never counted.
 - **Sources:** every source, how it's read, and what happened at its last check.
 - **Saved:** jobs you starred, kept in this browser.
 
 ## Sources (`finder/sources.yaml`)
 
 - **Collected automatically:** WordPress Jobs, We Work Remotely, Remotive, Himalayas, Remote OK, Working Nomads, plus Jobicy as an extra.
-- **Needs a free key:** Reed. Sign up at https://www.reed.co.uk/developers/jobseeker, then add the key on GitHub under Settings > Secrets and variables > Actions as `REED_API_KEY`.
+- **Himalayas** asks only for jobs open to people living in Nigeria (worldwide jobs included), two pages per search. Himalayas jobs that close are removed at the next search.
+- **Reed:** UK jobs, so search links only now. To turn its free API back on, add `reed_queries` in `config.yaml` and a `REED_API_KEY` secret.
 - **Employer job boards:** Greenhouse, Lever, Ashby, Workable and SmartRecruiters are read for agencies in `finder/agencies.yaml`, and for any company whose board link turns up in a collected job. Those are remembered and checked each run.
-- **Search links only:** the other 28, including Indeed, LinkedIn, Glassdoor and Reed's website, which don't allow automatic collection.
+- **Search links only:** the rest, including LinkedIn, Upwork, Contra, Indeed and Glassdoor, which don't allow automatic collection.
 
 Dates: job boards give a posting date. Careers pages don't, so a job there counts from when it first appears and is shown as "First seen". Himalayas dates a listing by its last update, which is usually the posting date.
 
@@ -55,9 +56,9 @@ A separate page, `agencies.html` (switch between the two with **Jobs | Agencies*
 - **The 40 starting agencies are research targets.** Their categories and specialisations are suggestions until checked. Careers pages, contacts and locations are left empty rather than guessed; each card has a Google link to find them.
 - Code: `agency/agency-data.js` (the 40 agencies and lists), `agency/agency-storage.js`, `agency/agency-search.js`, `agency/agencies.js`, `agency/agencies.css`.
 
-**Stage 2 (live):** a daily check (`finder/agency_monitor.py`, schedule `.github/workflows/agency-monitor.yml`) opens each agency's website if robots.txt allows, confirms the agency's name appears there, looks for a careers page (linked from the homepage, or at a common address such as /careers, kept only if it loads and talks about jobs), and reads it: through an employer job board's public feed where there is one, otherwise the job links on the page. It also matches jobs the Job Finder collected from these agencies. Results go to `data/agency-status.json`.
+**Stage 2 (live):** an agency check (`finder/agency_monitor.py`, `.github/workflows/agency-monitor.yml`, started alongside the Job Finder's Refresh) opens each agency's website if robots.txt allows, confirms the agency's name appears there, looks for a careers page (linked from the homepage, or at a common address such as /careers, kept only if it loads and talks about jobs), and reads it: through an employer job board's public feed where there is one, otherwise the job links on the page. It also matches jobs the Job Finder collected from these agencies. Results go to `data/agency-status.json`.
 
-The Vacancies tab keeps three kinds apart: **Collected automatically**, **Added by you** (saved in your browser and included in backups), and **Search shortcuts** (seven Google `site:` searches per agency plus any of 15 role titles, never counted as vacancies). A job that disappears from a careers page is marked "No longer listed" and dropped after 30 days. Agencies you add in the browser aren't part of the daily check.
+The Vacancies tab keeps three kinds apart: **Collected automatically**, **Added by you** (saved in your browser and included in backups), and **Search shortcuts** (seven Google `site:` searches per agency plus any of 15 role titles, never counted as vacancies). A job that disappears from a careers page is marked "No longer listed" and dropped after 30 days. A job whose own page says it's filled or closed is skipped, and listings posted more than 120 days ago are dropped. Agencies you add in the browser aren't part of the daily check.
 
 **Stage 3 (live):** the Opportunities tab tracks possible business separately from vacancies.
 
