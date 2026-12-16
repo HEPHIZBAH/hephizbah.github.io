@@ -1,9 +1,7 @@
 name: Update job finder
 
 on:
-  schedule:
-    - cron: "23 */3 * * *"   # about every 3 hours (UTC); GitHub can run it a little late
-  workflow_dispatch:          # adds a "Run workflow" button under Actions
+  workflow_dispatch:   # runs only on request: the Refresh button on the page, or "Run workflow" under Actions
 
 permissions:
   contents: write

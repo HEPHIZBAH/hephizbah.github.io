@@ -33,6 +33,11 @@ JOBS = ROOT / "data" / "jobs.json"
 SEED_FILE = ROOT / "agency" / "agency-data.js"
 FMT = "%Y-%m-%dT%H:%M:%SZ"
 KEEP_GONE_DAYS = 30
+MAX_POSTED_DAYS = 120  # a listing posted longer ago than this is a standing pool or a forgotten ad, not a live opening
+MAX_PAGE_CHECKS = 15   # job pages opened per agency to see whether a role is filled
+FILLED = (r"(?i)(?:position|role|job|vacancy|opportunity) (?:is |has been )?(?:now )?(?:filled|closed)"
+          r"|(?:is|has been) now filled|no longer (?:accepting|available|open)|applications (?:are |have )?(?:now )?closed"
+          r"|this (?:job|position|role|vacancy) (?:has )?(?:closed|expired)")
 PAUSE_SECONDS = 1.5  # between agencies, to be gentle on their sites
 
 CAREERS_WORDS = r"\bcareers?\b|\bjobs?\b|join[- ]?(?:us|the[- ]team|our[- ]team)|work[- ](?:with|for)[- ]us|vacanc|we'?re[- ]hiring|open[- ]roles|opportunities"
@@ -225,18 +230,40 @@ def read_careers(agency, careers_url):
         return [{"title": j["title"], "applicationUrl": j["url"], "jobType": j.get("type") or "",
                  "location": j.get("location") or "", "datePosted": j.get("posted") or None,
                  "sourceType": kind.capitalize() if kind != "smartrecruiters" else "SmartRecruiters"} for j in found], kind
-    out, done = [], set()
+    out, done, checks = [], set(), 0
     for url, label in links(html, careers_url):
         if url in done or url.rstrip("/") == careers_url.rstrip("/") or not (5 <= len(label) <= 100):
             continue
         if not re.search(JOB_LINK, url) or not re.search(JOB_NOUN, label):
             continue
         done.add(url)
+        if checks < MAX_PAGE_CHECKS and same_site(url, careers_url):
+            checks += 1
+            if filled(url):
+                continue
         out.append({"title": tidy_title(label), "applicationUrl": url, "jobType": "", "location": "", "datePosted": None,
                     "sourceType": "Careers page"})
         if len(out) >= 30:
             break
     return out, "careers page"
+
+
+def filled(url):
+    """True when a job's own page says the role is filled or closed."""
+    try:
+        if not sources.allowed(url):
+            return False
+        r = requests.get(url, headers=sources.UA, timeout=20)
+        return r.status_code in (404, 410) or bool(re.search(FILLED, sources.clean(r.text)[:30000]))
+    except requests.RequestException:
+        return False
+
+
+def too_old(posted, t):
+    try:
+        return bool(posted) and t - parse(posted) > timedelta(days=MAX_POSTED_DAYS)
+    except ValueError:
+        return False
 
 
 def vid(agency_id, url, title):
@@ -306,6 +333,8 @@ def merge_vacancies(old, agencies, results, found_by_agency, t):
         res = results.get(a["id"], {})
         for f in found_by_agency.get(a["id"], []):
             title = sources.clean(f["title"])
+            if too_old(f.get("datePosted"), t):
+                continue
             name_key = f"{a['id']}|{title.lower()}"
             i = vid(a["id"], f["applicationUrl"], title)
             if i in out:
@@ -326,7 +355,7 @@ def merge_vacancies(old, agencies, results, found_by_agency, t):
             }
             seen_titles[name_key] = i
     for i, p in prev.items():
-        if i in out:
+        if i in out or too_old(p.get("datePosted"), t):
             continue
         res = results.get(p["agencyId"], {})
         checked_ok = bool(res.get("careers_url")) and res.get("site_ok") and not res.get("carried_over")

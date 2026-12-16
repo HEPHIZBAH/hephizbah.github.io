@@ -42,6 +42,7 @@ class Careers(unittest.TestCase):
     def test_finds_linked_careers_page_and_reads_roles(self):
         with mock.patch.object(sources, "allowed", return_value=True), \
              mock.patch.object(m, "try_page", return_value=(True, "https://bright.test/careers/")), \
+             mock.patch.object(m, "filled", return_value=False), \
              mock.patch.object(sources, "get", side_effect=[resp(HOME, "https://bright.test/"),
                                                              resp(CAREERS, "https://bright.test/careers/")]):
             res, found = m.check_agency({"name": "Bright Agency", "website": "https://bright.test/"}, NOW)
@@ -117,6 +118,16 @@ class Titles(unittest.TestCase):
                           ("WordPress Developer", "WordPress Developer")]:
             self.assertEqual(m.tidy_title(raw), want)
 
+    def test_filled_roles_skipped(self):
+        def page(url, **kw):
+            text = "<p>This opportunity is now filled.</p>" if "account" in url else "<p>Apply now</p>"
+            return mock.Mock(text=text, status_code=200)
+        with mock.patch.object(sources, "allowed", return_value=True), \
+             mock.patch.object(sources, "get", return_value=resp(CAREERS, "https://bright.test/careers/")), \
+             mock.patch.object(m.requests, "get", side_effect=page):
+            found, how = m.read_careers({"name": "Bright Agency"}, "https://bright.test/careers/")
+        self.assertEqual([f["title"] for f in found], ["Senior WordPress Developer"])
+
     def test_portfolio_page_is_not_a_careers_page(self):
         home = "<a href='/portfolio/job-board-direct/'>Job Board Direct</a>"
         with mock.patch.object(m, "try_page", return_value=(False, "")):
@@ -140,6 +151,13 @@ class Vacancies(unittest.TestCase):
         self.assertEqual(gone[0]["status"], "No longer listed")
         dropped = m.merge_vacancies(first, self.A, self.RES, {"bright": []}, NOW + timedelta(days=31))
         self.assertEqual(dropped, [])
+
+    def test_old_listings_dropped(self):
+        old = dict(self.job(), datePosted="2023-03-03T00:00:00Z")
+        self.assertEqual(m.merge_vacancies([], self.A, self.RES, {"bright": [old]}, NOW), [])
+        kept = m.merge_vacancies([], self.A, self.RES, {"bright": [self.job()]}, NOW)
+        stale = [dict(kept[0], datePosted="2023-03-03T00:00:00Z")]
+        self.assertEqual(m.merge_vacancies(stale, self.A, self.RES, {"bright": []}, NOW), [])
 
     def test_failed_check_keeps_jobs_as_they_were(self):
         first = m.merge_vacancies([], self.A, self.RES, {"bright": [self.job()]}, NOW)

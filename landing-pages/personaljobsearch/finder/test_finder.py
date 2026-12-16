@@ -32,19 +32,27 @@ class Titles(unittest.TestCase):
     def test_wanted_titles(self):
         for title in ["WordPress Developer", "Senior WordPress Engineer", "Shopify Developer", "Web Developer",
                       "Senior Website Developer", "Full Stack WordPress Developer", "PHP Developer",
-                      "Frontend Developer", "Front-End Developer", "Elementor Expert", "Website Support Specialist"]:
+                      "Frontend Developer", "Front-End Developer", "Elementor Expert", "Website Support Specialist",
+                      "Webflow Developer", "HTML Email Developer", "Email Developer", "Klaviyo Email Specialist",
+                      "Landing Page Developer", "Funnel Builder", "GoHighLevel Expert", "cPanel Administrator",
+                      "Web Designer", "Website Manager", "Web Developer (AI-Led)"]:
             self.assertIsNotNone(self.check(title=title), title)
 
     def test_unwanted_titles(self):
         for title in ["React Developer", "WordPress / React Developer", "Full Stack Web Developer",
                       "Laravel Developer", "Senior .NET Developer", "Java Developer",
                       "Junior WordPress Developer", "Marketing Manager", "Software Engineer",
-                      "Ecommerce Manager (Shopify, US Consulting Firm)"]:
+                      "Ecommerce Manager (Shopify, US Consulting Firm)", "Drupal Web Developer",
+                      "Magento Developer", "Email Marketing Manager"]:
             self.assertIsNone(self.check(title=title), title)
 
     def test_plain_web_developer_needs_web_skills(self):
         self.assertIsNone(self.check(title="Web Developer", text="Remote, building internal tools"))
         self.assertIsNotNone(self.check(title="Web Developer", text="Remote. We build sites on WordPress"))
+
+    def test_other_cms_skipped(self):
+        self.assertIsNone(self.check(title="Web Developer", text="Remote. Drupal 10, PHP, HTML and CSS."))
+        self.assertIsNotNone(self.check(title="Web Developer", text="Remote. Drupal and WordPress sites, PHP."))
 
     def test_frontend_built_on_react_skipped(self):
         self.assertIsNone(self.check(title="Frontend Developer", text="React, TypeScript, CSS. Remote."))
@@ -61,13 +69,30 @@ class Rules(unittest.TestCase):
         self.assertEqual(self.check(loc="US only")["label"], "RESTRICTED")
         self.assertEqual(self.check(loc="")["label"], "CHECK")
 
+    def test_who_can_apply(self):
+        for loc in ["Anywhere in the World", "EMEA", "Africa", "Remote (Global)", "International"]:
+            self.assertEqual(self.check(loc=loc)["label"], "OPEN", loc)
+        for loc in ["United States", "Austin, TX", "Spain", "United Kingdom", "USA Only"]:
+            self.assertEqual(self.check(loc=loc)["label"], "RESTRICTED", loc)
+        for text in ["WordPress, remote. U.S. citizenship required.", "WordPress, remote. Must be based in the UK.",
+                     "WordPress, remote. You must have the right to work in the UK.",
+                     "WordPress, remote. Requires a Public Trust background check.",
+                     "WordPress, remote contractor role open to people based in Latin America."]:
+            self.assertEqual(self.check(loc="", text=text)["label"], "RESTRICTED", text)
+        self.assertEqual(self.check(loc="", text="WordPress. Remote, work from anywhere.")["label"], "OPEN")
+        self.assertEqual(self.check(loc="", text="WordPress, remote. Open to applicants in any country.")["label"], "OPEN")
+
     def test_nigeria_and_other_regions_skipped(self):
         self.assertIsNone(self.check(loc="Lagos, Nigeria"))
         self.assertIsNone(self.check(loc="India"))
+        self.assertIsNone(self.check(loc="Latin America"))
+        self.assertEqual(self.check(loc="EMEA, including Nigeria")["label"], "OPEN")
 
     def test_currencies(self):
         self.assertIsNone(self.check(pay="₦500,000"))
-        self.assertIsNone(self.check(pay="AUD 90,000"))
+        self.assertIsNone(self.check(pay="INR 900,000"))
+        self.assertEqual(self.check(pay="AUD 90,000")["pay"], "AUD 90,000")
+        self.assertEqual(self.check(pay="£40,000")["pay"], "£40,000")
         self.assertEqual(self.check(pay="USD 60,000")["pay"], "USD 60,000")
         self.assertEqual(self.check()["pay"], "PAY NOT LISTED")
 
@@ -96,10 +121,10 @@ class Dates(unittest.TestCase):
         self.assertEqual(sources.when(1797242400000), "2026-12-14T10:00:00Z")
         self.assertEqual(sources.when("not a date"), "")
 
-    def test_only_last_7_days(self):
+    def test_only_last_30_days(self):
         jobs = collect.merge([], [raw(url="https://x.test/new", posted=ago(5)),
-                                  raw(url="https://x.test/week", title="Shopify Developer", posted=ago(24 * 6)),
-                                  raw(url="https://x.test/old", title="PHP Developer", posted=ago(24 * 8)),
+                                  raw(url="https://x.test/week", title="Shopify Developer", posted=ago(24 * 29)),
+                                  raw(url="https://x.test/old", title="PHP Developer", posted=ago(24 * 31)),
                                   raw(url="https://x.test/undated", title="Web Developer", posted="")], CFG, NOW)
         self.assertEqual([j["url"] for j in jobs], ["https://x.test/new", "https://x.test/week"])
 
@@ -153,7 +178,9 @@ class Runs(unittest.TestCase):
         data = collect.read("jobs.json", {})
         self.assertEqual(len(data["jobs"]), 3)
         rows = {s["name"]: s for s in collect.read("sources.json", {})["sources"]}
-        self.assertEqual(len([r for r in rows.values() if not r.get("extra")]), 40)
+        self.assertEqual(len([r for r in rows.values() if not r.get("extra")]), 41)
+        self.assertFalse(rows["Indeed US"]["abroad"])  # local job sites are marked for the Search the web tab
+        self.assertEqual(rows["Upwork"]["type"], "Freelance marketplace")
         self.assertEqual(rows["Himalayas"]["vacancies"], 3)
         self.assertNotIn("vacancies", rows["Indeed US"])  # search links are never counted
         self.assertEqual(rows["Indeed US"]["domains"], ["www.indeed.com"])
@@ -264,6 +291,31 @@ class NewSources(unittest.TestCase):
         self.assertEqual((j["location"], j["pay"]), ("Leeds, UK", "GBP 40,000"))
         self.assertEqual(matcher.evaluate(j, CFG)["label"], "RESTRICTED")
 
+    def test_himalayas_country_and_pages(self):
+        page = {"jobs": [{"title": "WordPress Developer", "companyName": "H", "applicationLink": f"https://himalayas.app/companies/h/jobs/{i}",
+                          "locationRestrictions": [], "description": "WordPress", "pubDate": 1797242400} for i in range(20)]}
+        calls = []
+        def fake(url, params=None, **kw):
+            calls.append(params)
+            r = mock.Mock(status_code=200)
+            r.json.return_value = page if params["page"] == 1 else {"jobs": []}
+            return r
+        with mock.patch.object(sources.requests, "get", side_effect=fake):
+            got = sources.himalayas("wordpress", "NG", 2)
+        self.assertEqual((len(got), calls[0]["country"], [c["page"] for c in calls]), (20, "NG", [1, 2]))
+        self.assertEqual(got[0]["location"], "Worldwide")
+
+    def test_closed_himalayas_jobs_dropped(self):
+        jobs = [{"url": f"https://himalayas.app/companies/a/jobs/{k}", "title": k, "company": "A"} for k in ("x", "y", "z")]
+        jobs.append({"url": "https://jobicy.com/jobs/1", "title": "C", "company": "C"})
+        codes = {"x": 410, "y": 200, "z": 404}
+        def fake(url, **kw):
+            return mock.Mock(status_code=codes[url.rsplit("/", 1)[1]])
+        with mock.patch.object(sources.requests, "get", side_effect=fake):
+            self.assertEqual([j["title"] for j in collect.drop_closed(jobs)], ["y", "C"])
+        codes.update(y=404)  # mostly 404s: the address format changed, so only trust 410
+        with mock.patch.object(sources.requests, "get", side_effect=fake):
+            self.assertEqual([j["title"] for j in collect.drop_closed(jobs)], ["y", "z", "C"])
 
 if __name__ == "__main__":
     unittest.main()

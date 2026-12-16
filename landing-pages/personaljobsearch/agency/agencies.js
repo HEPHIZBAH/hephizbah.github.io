@@ -1,6 +1,6 @@
 /* Agency Finder: page logic.
  * Stage 1: overview, directory, details, add and edit, saved, settings.
- * Stage 2: results of the daily check (data/agency-status.json), the Vacancies tab with three separate kinds:
+ * Stage 2: results of the agency check (data/agency-status.json), the Vacancies tab with three separate kinds:
  *   collected automatically, added by you, and search shortcuts (links only, never counted).
  */
 (() => {
@@ -20,7 +20,7 @@
   const canSave = S.available();
   let agencies = S.loadAgencies();
   let manual = S.loadVacancies();
-  let check = null;  // data/agency-status.json, from the daily check
+  let check = null;  // data/agency-status.json, from the agency check
   const ui = S.get("ui", {});
   const state = { tab: ui.tab || "overview", q: "", country: ui.country || "", category: ui.category || "", spec: ui.spec || "",
     hiring: "", savedOnly: false, view: ui.view || "cards",
@@ -44,7 +44,7 @@
   }
   const dateOnly = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "");
 
-  // ---- What the daily check found, merged with your own record (your entries always win) ----
+  // ---- What the agency check found, merged with your own record (your entries always win) ----
   const auto = (a) => (check && check.agencies && check.agencies[a.id]) || null;
   function careersOf(a) {
     if (isUrl(a.careersUrl)) return { url: a.careersUrl, how: "" };
@@ -60,12 +60,12 @@
   const allVacancies = () => collected().concat(manual);
   const isMine = (v) => (v.keywords || []).length > 0;
   const normUrl = (u) => String(u || "").toLowerCase().replace(/[?#].*$/, "").replace(/\/+$/, "");
-  /* A vacancy you added that the daily check has since collected too: shown once, counted once */
+  /* A vacancy you added that the agency check has since collected too: shown once, counted once */
   const alsoCollected = (v) => v.collected === "manual" && collected().some((c) => normUrl(c.applicationUrl) === normUrl(v.applicationUrl) ||
     (c.agencyId === v.agencyId && c.title.toLowerCase() === String(v.title).toLowerCase()));
   const isNew = (v) => v.status !== "No longer listed" && !alsoCollected(v) && Date.now() - new Date(v.firstSeen) <= 7 * day;
 
-  // ---- Loading the daily check ----
+  // ---- Loading the agency check ----
   async function fetchJson(base, name) {
     const r = await fetch(base + name + "?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
@@ -86,7 +86,7 @@
       [n((a) => a.country === "US"), "US agencies"],
       [n((a) => a.country === "UK"), "UK agencies"],
       [n((a) => careersOf(a)), "Careers pages available"],
-      [check || manual.length ? allVacancies().filter(isNew).length : "—", "New vacancies discovered", check ? "First seen in the last 7 days" : "Waiting for the first daily check"],
+      [check || manual.length ? allVacancies().filter(isNew).length : "—", "New vacancies discovered", check ? "First seen in the last 7 days" : "Waiting for the first agency check"],
       [n((a) => a.outreachStatus === "Ready to contact"), "Agencies to contact"],
       [outreach ? outreach.dueCount() : 0, "Follow-ups due", "From your outreach contacts"],
       [n((a) => POSITIVE.includes(a.outreachStatus)), "Positive responses"],
@@ -94,8 +94,8 @@
     $("stats").innerHTML = cards.map(([v, l, s]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span>${s ? `<small>${esc(s)}</small>` : ""}</div>`).join("");
     const byYou = n((a) => a.verified);
     $("checkState").textContent = check
-      ? `Daily check, last run ${ago(check.generated_at)}: ${check.summary.agencies_checked} websites opened, ${check.summary.names_confirmed} agency names confirmed on their own site, ${check.summary.careers_pages} careers pages found. You've checked ${byYou} yourself.`
-      : `The daily check hasn't run yet, so nothing has been confirmed automatically. You've checked ${byYou} of ${agencies.length} agencies yourself.`;
+      ? `Agency check, last run ${ago(check.generated_at)}: ${check.summary.agencies_checked} websites opened, ${check.summary.names_confirmed} agency names confirmed on their own site, ${check.summary.careers_pages} careers pages found. You've checked ${byYou} yourself.`
+      : `The agency check hasn't run yet, so nothing has been confirmed automatically. You've checked ${byYou} of ${agencies.length} agencies yourself.`;
   }
 
   // ---- Directory ----
@@ -193,7 +193,7 @@
   }
 
   const NOTES = {
-    collected: "Real vacancies the daily check read from agency careers pages and job boards, plus jobs the Job Finder collected from these agencies. Each links to the original ad.",
+    collected: "Real vacancies the agency check read from agency careers pages and job boards, plus jobs the Job Finder collected from these agencies. Each links to the original ad.",
     manual: "Vacancies you found and added yourself. Saved in this browser only.",
     search: "Search shortcuts open Google in a new tab. They are not vacancies and aren't counted anywhere.",
   };
@@ -210,8 +210,8 @@
     $("vMineWrap").hidden = state.kind !== "collected"; $("vGoneWrap").hidden = state.kind !== "collected";
     $("addVacancy").hidden = state.kind !== "manual";
     $("vacState").textContent = check
-      ? `Last daily check ${ago(check.generated_at)} · ${check.summary.careers_pages} careers pages read · ${check.summary.vacancies_listed} vacancies listed. Checks run once a day.`
-      : "The daily check hasn't run yet. Once it does, vacancies it finds appear under \"Collected automatically\".";
+      ? `Last agency check ${ago(check.generated_at)} · ${check.summary.careers_pages} careers pages read · ${check.summary.vacancies_listed} vacancies listed. A new check runs each time you press Refresh on the Job Finder.`
+      : "The agency check hasn't run yet. Once it does, vacancies it finds appear under \"Collected automatically\".";
     if (searching) return renderShortcuts();
 
     const pool = state.kind === "collected" ? collected() : manual;
@@ -222,8 +222,8 @@
       .sort((a, b) => String(b.firstSeen).localeCompare(String(a.firstSeen)));
     $("vacCount").textContent = pool.length ? `Showing ${list.length} of ${pool.length}` : "";
     const empty = state.kind === "manual" ? "You haven't added any vacancies. Use \"+ Add a vacancy\" when you find one."
-      : !check ? "Nothing collected yet. The first daily check will fill this in."
-      : pool.length ? "Nothing matches these filters." : "The daily check hasn't found vacancies at these agencies yet. Try the search shortcuts.";
+      : !check ? "Nothing collected yet. The first agency check will fill this in."
+      : pool.length ? "Nothing matches these filters." : "The agency check hasn't found vacancies at these agencies yet. Try the search shortcuts.";
     $("vacList").innerHTML = `<ul class="grid">${list.length ? list.map(vacCard).join("") : `<li class="empty">${esc(empty)}</li>`}</ul>`;
   }
 
@@ -263,7 +263,7 @@
       ["Opportunities", "This browser only", y.opportunities],
       ["Outreach contacts and messages", "This browser only, never published", y.contacts],
       ["Template name, link and follow-up days", "This browser only", "Your settings"],
-      ["Daily check results and collected vacancies", "Published on your site (data/agency-status.json)", check ? "Last run " + ago(check.generated_at) : "Not run yet"],
+      ["Agency check results and collected vacancies", "Published on your site (data/agency-status.json)", check ? "Last run " + ago(check.generated_at) : "Not run yet"],
     ];
     $("storageRows").innerHTML = rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
     const has = y.edited + y.saved + y.vacancies + y.opportunities + y.contacts > 0;
@@ -288,14 +288,14 @@
     const r = auto(a), c = careersOf(a);
     const row = (label, value) => `<dt>${esc(label)}</dt><dd>${value || "<span class='meta'>Not known yet</span>"}</dd>`;
     const vacs = allVacancies().filter((v) => v.agencyId === a.id);
-    const autoBox = r ? `<div class="auto"><strong>Daily check, ${esc(ago(r.checked_at))}</strong><ul>
+    const autoBox = r ? `<div class="auto"><strong>Agency check, ${esc(ago(r.checked_at))}</strong><ul>
         <li>Website ${r.site_ok ? "opened" : "couldn't be opened"}${r.final_url && F.host(r.final_url) !== F.host(a.website) ? " (now at " + esc(F.host(r.final_url)) + ")" : ""}</li>
         ${r.site_ok ? `<li>Agency name ${r.name_confirmed ? "found on the site" : "not found on the homepage, so take a look"}</li>` : ""}
         ${r.title ? `<li>Page title: "${esc(r.title)}"</li>` : ""}
         <li>${r.careers_url ? "Careers page " + esc(r.careers_found) + ": " + ext(r.careers_url, F.host(r.careers_url) + new URL(r.careers_url).pathname) : "No careers page found"}</li>
         ${r.careers_url ? `<li>${esc(r.listings)} job ${r.listings === 1 ? "listing" : "listings"} read${r.read_with ? " (" + esc(r.read_with) + ")" : ""}</li>` : ""}
         ${r.note ? `<li>${esc(r.note)}</li>` : ""}</ul></div>`
-      : `<div class="auto">Not checked automatically yet.${a.source === "added" ? " Agencies you add aren't part of the daily check, because they live only in your browser." : ""}</div>`;
+      : `<div class="auto">Not checked automatically yet.${a.source === "added" ? " Agencies you add aren't part of the agency check, because they live only in your browser." : ""}</div>`;
     $("dTitle").textContent = a.name;
     $("dBody").innerHTML = `${a.suggested && !a.verified ? `<p class="notice">Starting record: the category, specialisations and WordPress relevance are suggestions. Check them on the agency's website, then edit and tick "I've checked these details".</p>` : ""}
       ${autoBox}
