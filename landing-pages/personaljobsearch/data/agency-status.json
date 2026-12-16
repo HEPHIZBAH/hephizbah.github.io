@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T13:53:58Z",
+ "generated_at": "2026-12-16T18:44:20Z",
  "summary": {
   "agencies_total": 40,
   "checked_this_run": 40,
@@ -11,7 +11,7 @@
  },
  "agencies": {
   "rtcamp": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -35,7 +35,7 @@
    }
   },
   "10up": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://10up.com/careers/",
@@ -59,7 +59,7 @@
    "read_with": "careers page"
   },
   "freshy": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -69,7 +69,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "orbit-media-studios": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.orbitmedia.com/about/careers/",
@@ -95,7 +95,7 @@
    "read_with": "careers page"
   },
   "webdevstudios": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://webdevstudios.com/careers/",
@@ -119,7 +119,7 @@
    "read_with": "careers page"
   },
   "kanopi-studios": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://kanopi.com/careers/",
@@ -140,7 +140,7 @@
    "read_with": "workable"
   },
   "seahawk-media": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -169,7 +169,7 @@
    }
   },
   "huemor": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://huemor.rocks/about/careers/",
@@ -190,7 +190,7 @@
    "read_with": "careers page"
   },
   "big-sea": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://apply.workable.com/big-sea/",
@@ -211,7 +211,7 @@
    "read_with": "workable"
   },
   "ignite-visibility": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://ignitevisibility.com/careers/",
@@ -230,7 +230,7 @@
    "read_with": "careers page"
   },
   "social-driver": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.socialdriver.com/careers",
@@ -249,7 +249,7 @@
    "read_with": "careers page"
   },
   "llt-group": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://llt-group.com/careers/",
@@ -275,7 +275,7 @@
    "read_with": "careers page"
   },
   "wakefly": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.wakefly.com/careers/",
@@ -299,7 +299,7 @@
    "read_with": "careers page"
   },
   "upqode": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://upqode.com/careers/",
@@ -323,7 +323,7 @@
    "read_with": "careers page"
   },
   "storm-brain": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://stormbrain.com/careers/",
@@ -346,7 +346,7 @@
    "read_with": "careers page"
   },
   "exemplifi": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.exemplifi.io:443/careers",
@@ -369,7 +369,7 @@
    "read_with": "careers page"
   },
   "operation-technology": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -377,19 +377,17 @@
    "hiring_status": "No careers page found",
    "listings": 0,
    "note": "",
-   "final_url": "https://www.operationtechnology.com/",
-   "title": "Chicago SEO & Web Design Agency | Operation Technology",
-   "description": "Operation Technology combines web design, WordPress development, SEO, AI visibility, and ongoing support to help businesses build a stronger digital presence.",
+   "final_url": "https://operationtechnology.com/",
+   "title": "",
+   "description": "",
    "signals": {
-    "wordpress_site": true,
-    "tech": [
-     "WordPress"
-    ],
+    "wordpress_site": false,
+    "tech": [],
     "services": []
    }
   },
   "trajectory-web-design": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -407,7 +405,7 @@
    }
   },
   "baunfire": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://baunfire.com/about#careers",
@@ -426,7 +424,7 @@
    "read_with": "careers page"
   },
   "brightscout": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.brightscout.com/careers",
@@ -445,7 +443,7 @@
    "read_with": "careers page"
   },
   "human-made": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://humanmade.com/careers/",
@@ -469,7 +467,7 @@
    "read_with": "workable"
   },
   "soap-media": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.soapmedia.co.uk/careers/",
@@ -488,7 +486,7 @@
    "read_with": "careers page"
   },
   "dcp-web-designers": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -512,7 +510,7 @@
    }
   },
   "creativeweb": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -522,7 +520,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "visions-design": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.visionsdesign.co.uk/careers",
@@ -543,7 +541,7 @@
    "read_with": "careers page"
   },
   "opace": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -569,7 +567,7 @@
    }
   },
   "seo-impact": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -594,7 +592,7 @@
    }
   },
   "kota": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -614,7 +612,7 @@
    }
   },
   "wholegrain-digital": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.wholegraindigital.com/jobs/",
@@ -635,7 +633,7 @@
    "read_with": "careers page"
   },
   "illustrate-digital": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -653,7 +651,7 @@
    }
   },
   "atomic-smash": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -663,7 +661,7 @@
    "note": "Couldn't open the website (HTTPError)."
   },
   "moove-agency": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -685,7 +683,7 @@
    }
   },
   "claritydx": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -695,7 +693,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "fhoke": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.fhoke.com/careers/",
@@ -721,32 +719,25 @@
    "read_with": "careers page"
   },
   "cude-design": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
    "careers_found": "",
    "hiring_status": "No careers page found",
    "listings": 0,
-   "note": "The website now goes to cudedesign.co.uk.",
-   "final_url": "https://cudedesign.co.uk/",
-   "title": "Web Design Agency Surrey | WordPress Agency | Cude Design",
-   "description": "Surrey web design agency based in Leatherhead. Bespoke WordPress websites, WooCommerce, hosting and ongoing support, trusted by 100+ UK businesses.",
+   "note": "",
+   "final_url": "https://cude.design/",
+   "title": "",
+   "description": "",
    "signals": {
-    "wordpress_site": true,
-    "tech": [
-     "WordPress",
-     "Elementor",
-     "WooCommerce",
-     "JavaScript"
-    ],
-    "services": [
-     "Maintenance or care plans"
-    ]
+    "wordpress_site": false,
+    "tech": [],
+    "services": []
    }
   },
   "high-rise-digital": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -766,7 +757,7 @@
    }
   },
   "10-degrees": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -788,7 +779,7 @@
    }
   },
   "blue-frontier": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.bluefrontier.co.uk/careers",
@@ -810,7 +801,7 @@
    "read_with": "careers page"
   },
   "elementary-digital": {
-   "checked_at": "2026-12-16T13:53:58Z",
+   "checked_at": "2026-12-16T18:44:20Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -842,7 +833,7 @@
    "careers_found": "linked from the homepage",
    "hiring_status": "Careers page found, no roles detected",
    "listings": 0,
-   "note": "",
+   "note": "Couldn't open the website today; showing the check from 2026-12-16.",
    "final_url": "https://www.adigi.co.uk/",
    "title": "Adigi | Design-led brand and website agency",
    "description": "A design-led brand and website agency for hospitality, interiors, food and drink, B2B and charities.",
@@ -855,7 +846,8 @@
     ],
     "services": []
    },
-   "read_with": "careers page"
+   "read_with": "careers page",
+   "carried_over": true
   }
  },
  "vacancies": [
@@ -872,8 +864,8 @@
    "applicationUrl": "https://socialdriver.bamboohr.com/careers/196",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -891,8 +883,8 @@
    "applicationUrl": "https://socialdriver.bamboohr.com/careers/197",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -910,8 +902,8 @@
    "applicationUrl": "https://baunfire.com/careers/senior-project-manager",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -929,8 +921,8 @@
    "applicationUrl": "https://baunfire.com/careers/junior-visual-designer",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -948,8 +940,8 @@
    "applicationUrl": "https://baunfire.com/careers/freelance-senior-project-manager",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -967,8 +959,8 @@
    "applicationUrl": "https://baunfire.com/careers/freelance-designer",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -986,8 +978,8 @@
    "applicationUrl": "https://apply.workable.com/j/B8AC49A63F",
    "datePosted": "2026-09-11T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -1005,8 +997,8 @@
    "applicationUrl": "https://apply.workable.com/j/99F85C87EE",
    "datePosted": "2026-09-14T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -1024,8 +1016,8 @@
    "applicationUrl": "https://www.visionsdesign.co.uk/jobs/web-developer-ai-led",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [
     "Web Developer"
    ],
@@ -1045,8 +1037,8 @@
    "applicationUrl": "https://www.fhoke.com/careers/digital-designer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -1064,8 +1056,8 @@
    "applicationUrl": "https://www.fhoke.com/careers/wordpress-developer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T13:53:58Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastSeen": "2026-12-16T18:44:20Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [
     "WordPress"
    ],
@@ -1086,7 +1078,7 @@
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
    "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [
     "WordPress"
    ],
@@ -1107,7 +1099,7 @@
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
    "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [
     "WordPress",
     "Frontend"
@@ -1129,7 +1121,7 @@
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
    "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "No longer listed",
    "collected": "automatic"
@@ -1148,7 +1140,7 @@
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
    "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "No longer listed",
    "collected": "automatic"
@@ -1167,7 +1159,7 @@
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
    "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "No longer listed",
    "collected": "automatic"
@@ -1186,7 +1178,7 @@
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
    "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T13:53:58Z",
+   "lastChecked": "2026-12-16T18:44:20Z",
    "keywords": [],
    "status": "No longer listed",
    "collected": "automatic"
