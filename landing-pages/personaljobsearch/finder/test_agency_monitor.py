@@ -179,6 +179,40 @@ class Vacancies(unittest.TestCase):
         self.assertEqual([j["title"] for j in got["bright"]], ["Shopify Developer"])
 
 
+class LongLists(unittest.TestCase):
+    def test_shared_list_added_without_duplicates(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "agency-list.json"
+            f.write_text(json.dumps({"agencies": [
+                {"id": "new-one", "name": "New One", "website": "https://newone.test/"},
+                {"id": "rtcamp-copy", "name": "rtCamp again", "website": "https://www.rtcamp.com/"},
+                {"id": "no-site", "name": "No Site"}]}))
+            with mock.patch.object(m, "SHARED_FILE", f):
+                got = m.load_shared(f)
+                with mock.patch.object(m, "load_shared", return_value=got):
+                    every = m.load_agencies()
+        self.assertEqual([a["id"] for a in got], ["new-one", "rtcamp-copy"])
+        self.assertEqual(len(every), 41)  # 40 starting agencies + the new one; the rtCamp copy is skipped
+        self.assertEqual(every[-1]["id"], "new-one")
+
+    def test_batches_start_with_never_checked(self):
+        agencies = [{"id": f"a{i}"} for i in range(5)]
+        previous = {"a0": {"checked_at": "2026-12-15T00:00:00Z"}, "a1": {"checked_at": "2026-12-10T00:00:00Z"},
+                    "a2": {"checked_at": "2026-12-16T00:00:00Z"}}
+        self.assertEqual([a["id"] for a in m.pick_batch(agencies, previous, 4)], ["a3", "a4", "a1", "a0"])
+
+    def test_unchecked_agencies_keep_their_vacancies(self):
+        A = [{"id": "bright", "name": "Bright Agency", "country": "UK"}]
+        res = {"bright": {"site_ok": True, "careers_url": "https://bright.test/careers/"}}
+        job = {"title": "WordPress Developer", "applicationUrl": "https://bright.test/careers/wp/", "sourceType": "Careers page",
+               "jobType": "", "location": "", "datePosted": None}
+        first = m.merge_vacancies([], A, res, {"bright": [job]}, NOW)
+        later = m.merge_vacancies(first, A, res, {}, NOW + timedelta(days=1), checked=set())
+        self.assertEqual(later[0]["status"], "Listed")
+        removed = m.merge_vacancies(first, [], res, {}, NOW + timedelta(days=1), checked=set())
+        self.assertEqual(removed, [])  # agency no longer in the list
+
+
 class Runs(unittest.TestCase):
     def test_site_down_today_keeps_last_good_result(self):
         seed = [{"id": "bright", "name": "Bright", "website": "https://bright.test/", "country": "UK"}]
@@ -194,15 +228,15 @@ class Runs(unittest.TestCase):
                      "hiring_status": "No careers page found", "listings": 0, "note": ""}
             seed2 = seed + [{"id": "other", "name": "Other", "website": "https://other.test/", "country": "US"}]
             with mock.patch.object(m, "OUT", out), mock.patch.object(m, "JOBS", Path(d) / "none.json"), \
-                 mock.patch.object(m, "load_seed", return_value=seed2), \
-                 mock.patch.object(m, "check_agency", side_effect=[(down, []), (other, [])]), \
+                 mock.patch.object(m, "load_agencies", return_value=seed2), \
+                 mock.patch.object(m, "check_agency", side_effect=lambda a, t: (down, []) if a["id"] == "bright" else (other, [])), \
                  mock.patch.object(m.time, "sleep") as pause:
                 m.run()
             data = json.loads(out.read_text())
         self.assertEqual(data["agencies"]["bright"]["careers_url"], "https://bright.test/careers/")
         self.assertIn("showing the check from 2026-12-13", data["agencies"]["bright"]["note"])
         self.assertEqual(data["vacancies"][0]["status"], "Listed")  # not marked gone just because the site was down
-        pause.assert_called_once_with(m.PAUSE_SECONDS)  # a pause between the two agencies
+        pause.assert_called_with(m.PAUSE_SECONDS)  # a pause after each agency's site
 
 
 if __name__ == "__main__":

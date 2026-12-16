@@ -74,6 +74,15 @@ The Vacancies tab keeps three kinds apart: **Collected automatically**, **Added 
 
 **Stage 5 (live):** a reminder on the Overview when you have your own work here but no recent backup; restore shows what a backup holds before replacing anything; a "What's saved where" table in Settings; CSV exports for agencies, outreach and opportunities; a vacancy you added that the daily check later collects is shown and counted once; adding the same contact twice asks first; the daily check pauses between sites.
 
+**Bulk upload (live):** Settings > *Add many agencies at once* takes a CSV or JSON file of any size (tested with 1,000 rows).
+
+- An agency already in your list (same website, ignoring `www.` and http/https) is never added twice, and duplicates inside the file count once. Rows without a usable website are skipped and listed by row number.
+- Columns: `name`, `website` (required), `country`, `location`, `category`, `specialisations` (separate with `;`), `careersUrl`, `contactUrl`, `linkedinUrl`, `notes`. Common alternatives ("Agency name", "URL", "Services") work too. JSON can be a list or `{"agencies": [...]}`. *Download a CSV template* gives the layout.
+- Imported categories are marked "suggested" until you check them, since AI-made lists can be wrong.
+- **Shared list** (`data/agency-list.json`): *Download the shared list*, then upload it to `landing-pages/personaljobsearch/data/` on GitHub. Agencies in it are added to every browser that opens the page and are part of the agency check. It holds public business details only (no notes or outreach).
+- **Long lists:** each agency check covers up to 150 agencies, six sites at a time, starting with ones never checked and then the ones checked longest ago. Others keep their last result, so 1,000 agencies are covered after about 7 refreshes.
+- The directory shows 60 agencies at a time (*Show 60 more*), and the country filter lists every country in your list.
+
 ## Acceptance tests (14 Dec 2026)
 
 | # | Spec test | Result |

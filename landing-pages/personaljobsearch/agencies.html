@@ -13,6 +13,7 @@
   <script src="agency/agency-opportunities.js" defer></script>
   <script src="agency/agency-templates.js" defer></script>
   <script src="agency/agency-outreach.js" defer></script>
+  <script src="agency/agency-import.js" defer></script>
   <script src="agency/agencies.js" defer></script>
 </head>
 <body>
@@ -67,7 +68,7 @@
     <section id="directory" role="tabpanel" aria-labelledby="tab-directory" hidden>
       <div class="tools">
         <input type="search" id="q" placeholder="Search names, specialisations and notes" aria-label="Search agencies">
-        <select id="fCountry" aria-label="Country"><option value="">All countries</option><option value="US">United States</option><option value="UK">United Kingdom</option></select>
+        <select id="fCountry" aria-label="Country"><option value="">All countries</option></select>
         <select id="fCategory" aria-label="Category"><option value="">All categories</option></select>
         <select id="fSpec" aria-label="Specialisation"><option value="">All specialisations</option></select>
         <select id="fHiring" aria-label="Hiring status">
@@ -225,6 +226,26 @@
         </div>
         <p class="hint" id="lastBackup"></p>
       </div>
+      <div class="panel" id="importPanel">
+        <h2>Add many agencies at once</h2>
+        <p class="hint">Upload a CSV or JSON file with as many agencies as you like. An agency already in your list (same website) is never added twice, and rows without a website are skipped and listed. Imported categories are marked "suggested" until you check them.</p>
+        <p class="hint">Columns it understands: <code>name</code>, <code>website</code> (required), <code>country</code>, <code>location</code>, <code>category</code>, <code>specialisations</code> (separate with ;), <code>careersUrl</code>, <code>contactUrl</code>, <code>linkedinUrl</code>, <code>notes</code>. Common alternatives such as "Agency name", "URL" or "Services" work too. JSON can be a list of agencies, or an object with an <code>agencies</code> list.</p>
+        <div class="quick">
+          <button class="btn" type="button" id="importBtn">Upload CSV or JSON</button>
+          <input type="file" id="importFile" accept=".csv,.json,text/csv,application/json" hidden>
+          <button class="btn ghost" type="button" id="importTemplate">Download a CSV template</button>
+        </div>
+        <p class="hint" id="importResult" role="status" aria-live="polite"></p>
+        <h3>Include them in the automatic agency check</h3>
+        <p class="hint">Uploaded agencies are saved in this browser straight away. To have the agency check (started by Refresh on the Job Finder) look at their websites and careers pages, and to see them on your other devices, publish the shared list:</p>
+        <ol class="hint">
+          <li>Press <strong>Download the shared list</strong>. It saves <code>agency-list.json</code>, with names, websites, countries, categories and public links only (no notes or outreach).</li>
+          <li>Open <a id="uploadLink" href="#" target="_blank" rel="noopener noreferrer">the data folder on GitHub</a>, drag the file in, and press <strong>Commit changes</strong>. It replaces the old list.</li>
+          <li>Press Refresh on the Job Finder. Each check covers up to 150 agencies, starting with ones never checked, so a list of 1,000 is fully covered after about 7 refreshes.</li>
+        </ol>
+        <div class="quick"><button class="btn ghost" type="button" id="sharedDownload">Download the shared list</button></div>
+        <p class="hint" id="sharedState"></p>
+      </div>
       <div class="panel">
         <h2>What's saved where</h2>
         <div class="table-wrap"><table>
@@ -235,7 +256,7 @@
       </div>
       <div class="panel">
         <h2>Start over</h2>
-        <p class="hint">Replaces your list with the original 40 agencies. Your edits, saved agencies and added agencies are removed. Download a backup first.</p>
+        <p class="hint">Replaces your list with the original 40 agencies. Your edits, saved, added and uploaded agencies are removed (agencies in the shared list come back the next time the page loads). Download a backup first.</p>
         <button class="btn danger" type="button" id="reset">Reset to the original 40</button>
       </div>
     </section>

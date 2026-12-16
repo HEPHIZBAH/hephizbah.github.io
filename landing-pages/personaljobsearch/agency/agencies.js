@@ -5,7 +5,7 @@
  */
 (() => {
   "use strict";
-  const D = window.AF_DATA, S = window.AFStore, F = window.AFSearch;
+  const D = window.AF_DATA, S = window.AFStore, F = window.AFSearch, I = window.AFImport;
   const RAW = "https://raw.githubusercontent.com/HEPHIZBAH/hephizbah.github.io/HEAD/landing-pages/personaljobsearch/data/";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -13,6 +13,7 @@
   const safe = (u) => (isUrl(u) ? esc(u) : "#");
   const ext = (u, text, title) => `<a href="${safe(u)}" target="_blank" rel="noopener noreferrer"${title ? ` title="${esc(title)}"` : ""}>${esc(text)}</a>`;
   const COUNTRY = { US: "United States", UK: "United Kingdom", Other: "Other" };
+  const PAGE = 60;  // agencies shown at a time in the directory
   const POSITIVE = ["Responded", "Interested", "Opportunity discussed", "Partnership established"];
   const ROLE_TAGS = ["WordPress", "Elementor", "Divi", "WooCommerce", "PHP", "Frontend", "Web Developer", "Website Designer", "Maintenance", "Support", "Plugin", "Technical SEO"];
   const day = 864e5;
@@ -23,7 +24,7 @@
   let check = null;  // data/agency-status.json, from the agency check
   const ui = S.get("ui", {});
   const state = { tab: ui.tab || "overview", q: "", country: ui.country || "", category: ui.category || "", spec: ui.spec || "",
-    hiring: "", savedOnly: false, view: ui.view || "cards",
+    hiring: "", savedOnly: false, view: ui.view || "cards", limit: PAGE,
     kind: ui.kind || "collected", vCountry: "", vRole: "", vMine: true, vGone: false, sCountry: "", sRole: "", sQ: "" };
   let current = null, currentVac = null;
 
@@ -85,8 +86,9 @@
       [agencies.length, "Total agencies"],
       [n((a) => a.country === "US"), "US agencies"],
       [n((a) => a.country === "UK"), "UK agencies"],
+      [new Set(agencies.map((a) => a.country).filter(Boolean)).size, "Countries"],
       [n((a) => careersOf(a)), "Careers pages available"],
-      [check || manual.length ? allVacancies().filter(isNew).length : "—", "New vacancies discovered", check ? "First seen in the last 7 days" : "Waiting for the first agency check"],
+      [check || manual.length ? allVacancies().filter((v) => isNew(v) && isMine(v)).length : "—", "New developer vacancies", check ? "Web and WordPress roles first seen in the last 7 days" : "Waiting for the first agency check"],
       [n((a) => a.outreachStatus === "Ready to contact"), "Agencies to contact"],
       [outreach ? outreach.dueCount() : 0, "Follow-ups due", "From your outreach contacts"],
       [n((a) => POSITIVE.includes(a.outreachStatus)), "Positive responses"],
@@ -94,7 +96,7 @@
     $("stats").innerHTML = cards.map(([v, l, s]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span>${s ? `<small>${esc(s)}</small>` : ""}</div>`).join("");
     const byYou = n((a) => a.verified);
     $("checkState").textContent = check
-      ? `Agency check, last run ${ago(check.generated_at)}: ${check.summary.agencies_checked} websites opened, ${check.summary.names_confirmed} agency names confirmed on their own site, ${check.summary.careers_pages} careers pages found. You've checked ${byYou} yourself.`
+      ? `Agency check, last run ${ago(check.generated_at)}: ${check.summary.agencies_checked} websites opened, ${check.summary.names_confirmed} agency names confirmed on their own site, ${check.summary.careers_pages} careers pages found.${check.summary.never_checked ? ` ${check.summary.never_checked} of ${check.summary.agencies_total} agencies haven't been checked yet; each Refresh checks up to 150.` : ""} You've checked ${byYou} yourself.`
       : `The agency check hasn't run yet, so nothing has been confirmed automatically. You've checked ${byYou} of ${agencies.length} agencies yourself.`;
   }
 
@@ -161,7 +163,17 @@
       </tr>`).join("")}</tbody></table></div>`;
   }
 
+  function countryOptions() {
+    const sel = $("fCountry"), have = [...new Set(agencies.map((a) => a.country).filter(Boolean))];
+    have.sort((a, b) => (a === "US" ? -2 : a === "UK" ? -1 : 0) - (b === "US" ? -2 : b === "UK" ? -1 : 0) || a.localeCompare(b));
+    const want = ["", ...have].join("|");
+    if (sel.dataset.have === want) return;
+    sel.innerHTML = `<option value="">All countries</option>` + have.map((c) => `<option value="${esc(c)}">${esc(COUNTRY[c] || c)} (${agencies.filter((a) => a.country === c).length})</option>`).join("");
+    sel.dataset.have = want;
+    sel.value = have.includes(state.country) ? state.country : "";
+  }
   function renderDirectory() {
+    countryOptions();
     const list = agencies.filter(matches).sort((a, b) => a.name.localeCompare(b.name));
     $("dirCount").textContent = `Showing ${list.length} of ${agencies.length} agencies`;
     document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === state.view));
@@ -169,7 +181,10 @@
       $("dirList").innerHTML = `<ul class="grid"><li class="empty">No agencies match these filters. <button class="linkbtn" type="button" data-reset>Reset filters</button></li></ul>`;
       return;
     }
-    $("dirList").innerHTML = state.view === "table" ? table(list) : `<ul class="grid">${list.map(card).join("")}</ul>`;
+    const shown = list.slice(0, state.limit);
+    const more = list.length > shown.length
+      ? `<p class="more"><button class="btn ghost" type="button" data-more>Show ${Math.min(PAGE, list.length - shown.length)} more</button> <span class="meta">${shown.length} of ${list.length} shown</span></p>` : "";
+    $("dirList").innerHTML = (state.view === "table" ? table(shown) : `<ul class="grid">${shown.map(card).join("")}</ul>`) + more;
   }
 
   // ---- Vacancies ----
@@ -247,8 +262,9 @@
   }
   function yourData() {
     return {
-      edited: agencies.filter((a) => a.verified || a.notes || a.source === "added" || (a.outreachStatus && a.outreachStatus !== "Not contacted")).length,
+      edited: agencies.filter((a) => a.verified || a.notes || a.source === "added" || a.source === "imported" || (a.outreachStatus && a.outreachStatus !== "Not contacted")).length,
       saved: agencies.filter((a) => a.saved).length, added: agencies.filter((a) => a.source === "added").length,
+      imported: agencies.filter((a) => a.source === "imported").length, shared: agencies.filter((a) => a.source === "shared").length,
       vacancies: manual.length, opportunities: S.loadOpportunities().length, contacts: outreach ? outreach.all().length : 0,
     };
   }
@@ -257,14 +273,21 @@
     $("lastBackup").textContent = last ? "Last backup downloaded " + new Date(last).toLocaleString() + "." : "No backup downloaded from this browser yet.";
     const y = yourData();
     const rows = [
-      ["The 40 starting agencies", "The page itself (agency/agency-data.js)", "40, plus your edits"],
+      ["The 40 starting agencies", "The page itself (agency/agency-data.js)", agencies.filter((a) => a.source === "seed").length + ", plus your edits"],
       ["Your edits, saved and added agencies", "This browser only", `${y.edited} edited · ${y.saved} saved · ${y.added} added`],
+      ["Uploaded agencies", "This browser only, until you publish the shared list", y.imported],
+      ["Shared list (data/agency-list.json)", "Published on your site; added to every browser and checked automatically", y.shared + " from the shared list"],
       ["Vacancies you added", "This browser only", y.vacancies],
       ["Opportunities", "This browser only", y.opportunities],
       ["Outreach contacts and messages", "This browser only, never published", y.contacts],
       ["Template name, link and follow-up days", "This browser only", "Your settings"],
       ["Agency check results and collected vacancies", "Published on your site (data/agency-status.json)", check ? "Last run " + ago(check.generated_at) : "Not run yet"],
     ];
+    const notShared = agencies.filter((a) => (a.source === "imported" || a.source === "added") && a.website && !sharedHosts.has(I.host(a.website))).length;
+    $("sharedState").textContent = notShared
+      ? `${notShared} uploaded or added ${notShared === 1 ? "agency isn't" : "agencies aren't"} in the shared list yet, so the agency check doesn't look at them.`
+      : "Every agency you uploaded or added is in the shared list.";
+    $("uploadLink").href = I.UPLOAD_URL;
     $("storageRows").innerHTML = rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
     const has = y.edited + y.saved + y.vacancies + y.opportunities + y.contacts > 0;
     const stale = !last || Date.now() - new Date(last) > 14 * day;
@@ -382,7 +405,7 @@
     const a = current; if (!a) return;
     if (!confirm(`Delete ${a.name}? This can't be undone, unless you restore a backup.`)) return;
     agencies = agencies.filter((x) => x !== a);
-    if (a.source === "seed") S.remember(a.id);
+    S.remember(a.id);  // so a starting or shared agency you deleted doesn't come back
     persist(); $("details").close(); toast(`Deleted ${a.name}.`); render();
   }
 
@@ -468,6 +491,7 @@
     const dt = t.closest("[data-details]"); if (dt) openDetails(dt.dataset.details);
     if (t.closest("[data-action=add]")) openEditor(null);
     if (t.closest("[data-reset]")) resetFilters();
+    if (t.closest("[data-more]")) { state.limit += PAGE; renderDirectory(); }
     const cl = t.closest("[data-close]"); if (cl) cl.closest("dialog").close();
     const vw = t.closest("[data-view]"); if (vw) { state.view = vw.dataset.view; keepUi(); renderDirectory(); }
     const kd = t.closest("[data-kind]"); if (kd) { state.kind = kd.dataset.kind; keepUi(); renderVacancies(); }
@@ -479,12 +503,12 @@
     keepUi(); renderDirectory();
   }
   const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
-  on("q", "input", (e) => { state.q = e.target.value; renderDirectory(); });
-  on("fCountry", "change", (e) => { state.country = e.target.value; keepUi(); renderDirectory(); });
-  on("fCategory", "change", (e) => { state.category = e.target.value; keepUi(); renderDirectory(); });
-  on("fSpec", "change", (e) => { state.spec = e.target.value; keepUi(); renderDirectory(); });
-  on("fHiring", "change", (e) => { state.hiring = e.target.value; renderDirectory(); });
-  on("fSaved", "change", (e) => { state.savedOnly = e.target.checked; renderDirectory(); });
+  on("q", "input", (e) => { state.q = e.target.value; state.limit = PAGE; renderDirectory(); });
+  on("fCountry", "change", (e) => { state.country = e.target.value; keepUi(); state.limit = PAGE; renderDirectory(); });
+  on("fCategory", "change", (e) => { state.category = e.target.value; keepUi(); state.limit = PAGE; renderDirectory(); });
+  on("fSpec", "change", (e) => { state.spec = e.target.value; keepUi(); state.limit = PAGE; renderDirectory(); });
+  on("fHiring", "change", (e) => { state.hiring = e.target.value; state.limit = PAGE; renderDirectory(); });
+  on("fSaved", "change", (e) => { state.savedOnly = e.target.checked; state.limit = PAGE; renderDirectory(); });
   on("resetFilters", "click", resetFilters);
   on("dEdit", "click", () => openEditor(current));
   on("dDelete", "click", remove);
@@ -535,6 +559,42 @@
     agencies = S.reset(); outreach.resync(); render(); toast("Reset to the original 40 agencies.");
   });
 
+  // ---- Adding many agencies from a file ----
+  on("importBtn", "click", () => $("importFile").click());
+  on("importTemplate", "click", () => download("agencies-template.csv", I.TEMPLATE, "text/csv"));
+  on("importFile", "change", async (e) => {
+    const file = e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) { $("importResult").textContent = "That file is over 10 MB. Split it into smaller files."; return; }
+    const { rows, error } = I.parse(await file.text(), file.name);
+    if (error) { $("importResult").textContent = error; return; }
+    const p = I.plan(rows, agencies, D, "imported");
+    const text = I.summary(p, rows.length);
+    if (!p.add.length) { $("importResult").textContent = text + " Nothing was added."; return; }
+    if (!confirm(text + "\n\nAdd them to your list? Nothing already in it is changed.")) { $("importResult").textContent = "Upload cancelled. Nothing was added."; return; }
+    agencies.push(...p.add);
+    persist(); outreach.resync(); render();
+    $("importResult").textContent = text.replace(" to add", " added") + " Download a backup to keep them safe, and publish the shared list to include them in the agency check.";
+    toast(`Added ${p.add.length} ${p.add.length === 1 ? "agency" : "agencies"}.`);
+  });
+  on("sharedDownload", "click", () => {
+    download("agency-list.json", JSON.stringify(I.shared(agencies), null, 1), "application/json");
+    toast("Saved agency-list.json. Upload it to the data folder on GitHub.");
+  });
+  let sharedHosts = new Set();  // websites in the published shared list
+  async function loadShared() {
+    try {
+      const got = await Promise.allSettled([fetchJson("data/", "agency-list.json"), fetchJson(RAW, "agency-list.json")]);
+      const ok = got.filter((g) => g.status === "fulfilled").map((g) => g.value);
+      const data = ok.sort((a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || "")))[0];
+      sharedHosts = new Set(((data && data.agencies) || []).map((a) => I.host(a.website)).filter(Boolean));
+      const added = I.mergeShared(agencies, data, S.get("deleted", []), D);
+      if (added) persist();
+      if (added) outreach.resync();
+      render();
+    } catch (err) { /* no shared list yet */ }
+  }
+
   // ---- Start ----
   fillSelect($("fCategory"), D.CATEGORIES, true);
   fillSelect($("fSpec"), D.SPECIALISATIONS, true);
@@ -554,4 +614,5 @@
   showTab(state.tab);
   render();
   loadCheck();
+  loadShared();
 })();
