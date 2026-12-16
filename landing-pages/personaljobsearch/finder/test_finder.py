@@ -121,10 +121,10 @@ class Dates(unittest.TestCase):
         self.assertEqual(sources.when(1797242400000), "2026-12-14T10:00:00Z")
         self.assertEqual(sources.when("not a date"), "")
 
-    def test_only_last_7_days(self):
+    def test_only_last_30_days(self):
         jobs = collect.merge([], [raw(url="https://x.test/new", posted=ago(5)),
-                                  raw(url="https://x.test/week", title="Shopify Developer", posted=ago(24 * 6)),
-                                  raw(url="https://x.test/old", title="PHP Developer", posted=ago(24 * 8)),
+                                  raw(url="https://x.test/week", title="Shopify Developer", posted=ago(24 * 29)),
+                                  raw(url="https://x.test/old", title="PHP Developer", posted=ago(24 * 31)),
                                   raw(url="https://x.test/undated", title="Web Developer", posted="")], CFG, NOW)
         self.assertEqual([j["url"] for j in jobs], ["https://x.test/new", "https://x.test/week"])
 

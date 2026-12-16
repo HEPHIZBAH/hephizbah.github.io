@@ -1,6 +1,6 @@
 # Settings for the job finder. Edit, commit, and the next update uses them.
 
-max_age_days: 7       # keep jobs posted within this many days
+max_age_days: 30      # keep jobs posted within this many days (remote jobs often stay open for weeks)
 
 # Your five skill groups: WordPress, Shopify and Webflow, email and funnels, frontend and web, hosting and domains.
 
