@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T09:44:22Z",
+ "generated_at": "2026-12-16T09:46:35Z",
  "sources": [
   {
    "name": "WordPress Jobs",
@@ -18,8 +18,8 @@
    "ok": true,
    "failed": false,
    "listings": 8,
-   "checked_at": "2026-12-16T09:44:22Z",
-   "vacancies": 1
+   "checked_at": "2026-12-16T09:46:35Z",
+   "vacancies": 3
   },
   {
    "name": "Indeed US",
@@ -458,8 +458,8 @@
    "ok": true,
    "failed": false,
    "listings": 1893,
-   "checked_at": "2026-12-16T09:44:22Z",
-   "vacancies": 0
+   "checked_at": "2026-12-16T09:46:35Z",
+   "vacancies": 1
   },
   {
    "name": "Remote OK",
@@ -478,7 +478,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "vacancies": 0
   },
   {
@@ -533,7 +533,7 @@
    "ok": true,
    "failed": false,
    "listings": 25,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "vacancies": 0
   },
   {
@@ -568,8 +568,8 @@
    "ok": true,
    "failed": false,
    "listings": 167,
-   "checked_at": "2026-12-16T09:44:22Z",
-   "vacancies": 3
+   "checked_at": "2026-12-16T09:46:35Z",
+   "vacancies": 9
   },
   {
    "name": "Greenhouse",
@@ -586,9 +586,9 @@
    "extra": null,
    "ats": "greenhouse",
    "abroad": null,
-   "boards_read": 0,
-   "listings": 0,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "boards_read": 1,
+   "listings": 55,
+   "checked_at": "2026-12-16T09:46:35Z",
    "vacancies": 0
   },
   {
@@ -607,7 +607,7 @@
    "abroad": null,
    "boards_read": 1,
    "listings": 116,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "vacancies": 0
   },
   {
@@ -624,9 +624,9 @@
    "extra": null,
    "ats": "ashby",
    "abroad": null,
-   "boards_read": 1,
-   "listings": 61,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "boards_read": 2,
+   "listings": 114,
+   "checked_at": "2026-12-16T09:46:35Z",
    "vacancies": 0
   },
   {
@@ -643,9 +643,9 @@
    "extra": null,
    "ats": "workable",
    "abroad": null,
-   "boards_read": 1,
-   "listings": 14,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "boards_read": 3,
+   "listings": 16,
+   "checked_at": "2026-12-16T09:46:35Z",
    "vacancies": 0
   },
   {
@@ -664,7 +664,7 @@
    "abroad": null,
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "vacancies": 0
   },
   {
@@ -684,7 +684,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "vacancies": 1
   }
  ],
@@ -694,7 +694,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 14,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": "workable",
    "vacancies": 0
   },
@@ -703,7 +703,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": null,
    "vacancies": 0
   },
@@ -712,7 +712,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": null,
    "vacancies": 0
   },
@@ -721,7 +721,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 10,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": null,
    "vacancies": 0
   },
@@ -730,7 +730,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": null,
    "vacancies": 0
   },
@@ -739,7 +739,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 7,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": null,
    "vacancies": 0
   },
@@ -748,7 +748,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": null,
    "vacancies": 0
   },
@@ -757,7 +757,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": null,
    "vacancies": 0
   },
@@ -766,7 +766,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": null,
    "vacancies": 0
   },
@@ -775,7 +775,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 116,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": "lever",
    "vacancies": 0
   },
@@ -784,7 +784,43 @@
    "ok": 1,
    "failed": 0,
    "listings": 61,
-   "checked_at": "2026-12-16T09:44:22Z",
+   "checked_at": "2026-12-16T09:46:35Z",
+   "ats": "ashby",
+   "vacancies": 0
+  },
+  {
+   "name": "Bloomreach",
+   "ok": 1,
+   "failed": 0,
+   "listings": 55,
+   "checked_at": "2026-12-16T09:46:35Z",
+   "ats": "greenhouse",
+   "vacancies": 0
+  },
+  {
+   "name": "Ellipsis®",
+   "ok": 1,
+   "failed": 0,
+   "listings": 1,
+   "checked_at": "2026-12-16T09:46:35Z",
+   "ats": "workable",
+   "vacancies": 0
+  },
+  {
+   "name": "ChiroCat",
+   "ok": 1,
+   "failed": 0,
+   "listings": 1,
+   "checked_at": "2026-12-16T09:46:35Z",
+   "ats": "workable",
+   "vacancies": 0
+  },
+  {
+   "name": "Solidgate",
+   "ok": 1,
+   "failed": 0,
+   "listings": 53,
+   "checked_at": "2026-12-16T09:46:35Z",
    "ats": "ashby",
    "vacancies": 0
   }

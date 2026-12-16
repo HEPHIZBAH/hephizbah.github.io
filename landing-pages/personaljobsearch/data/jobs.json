@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-16T09:44:22Z",
+  "generated_at": "2026-12-16T09:46:35Z",
   "remotive_at": "2026-12-16T09:07:32Z",
-  "listings_checked": 2509,
+  "listings_checked": 2619,
   "undated_seen": {
    "XWP": [
     "ec364cf3a186"
@@ -48,43 +48,43 @@
     "company": "Think Ahead",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:44:22Z"
+    "last_found": "2026-12-16T09:46:35Z"
    },
    "ashby:1password": {
     "company": "1Password",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:44:22Z"
+    "last_found": "2026-12-16T09:46:35Z"
    },
    "greenhouse:bloomreach": {
     "company": "Bloomreach",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:44:22Z"
+    "last_found": "2026-12-16T09:46:35Z"
    },
    "workable:getellipsis": {
     "company": "Ellipsis®",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:44:22Z"
+    "last_found": "2026-12-16T09:46:35Z"
    },
    "workable:chirocat": {
     "company": "ChiroCat",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:44:22Z"
+    "last_found": "2026-12-16T09:46:35Z"
    },
    "ashby:solidgate": {
     "company": "Solidgate",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:44:22Z"
+    "last_found": "2026-12-16T09:46:35Z"
    }
   },
-  "vacancies": 5,
+  "vacancies": 14,
   "duplicates_merged": 0,
-  "max_age_days": 7,
-  "open_to_you": 2
+  "max_age_days": 30,
+  "open_to_you": 10
  },
  "jobs": [
   {
@@ -107,7 +107,7 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-16T09:44:22Z",
+   "last_seen": "2026-12-16T09:46:35Z",
    "markets": [
     "Unclear"
    ],
@@ -140,7 +140,7 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-16T09:44:22Z",
+   "last_seen": "2026-12-16T09:46:35Z",
    "wordpress_board": false,
    "markets": [
     "Europe"
@@ -206,7 +206,7 @@
    "wordpress_board": false,
    "id": "1edfd610e7bb",
    "first_seen": "2026-12-16T09:44:22Z",
-   "last_seen": "2026-12-16T09:44:22Z"
+   "last_seen": "2026-12-16T09:46:35Z"
   },
   {
    "title": "WordPress developer",
@@ -233,7 +233,251 @@
    "wordpress_board": false,
    "id": "5d075dcc5c1b",
    "first_seen": "2026-12-16T09:44:22Z",
-   "last_seen": "2026-12-16T09:44:22Z"
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "WordPress & Elementor Developer for VPS Hosting Website",
+   "company": "Not stated",
+   "url": "https://jobs.wordpress.net/job/wordpress-elementor-developer-for-vps-hosting-website/",
+   "location": "Remote",
+   "type": "Not stated",
+   "pay": "PAY NOT LISTED",
+   "label": "CHECK",
+   "markets": [
+    "Unclear"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "Elementor",
+    "WooCommerce",
+    "PHP",
+    "Hosting & DNS"
+   ],
+   "contract": false,
+   "summary": "Project Overview We are looking for an experienced WordPress and Elementor developer to design and develop a modern, professional website for a VPS hosting business specializing in high-performance hosting solutions and infrastructure for…",
+   "source": "WordPress Jobs",
+   "source_url": "https://jobs.wordpress.net",
+   "ats": "",
+   "posted": "2026-12-08T20:19:10Z",
+   "dated": true,
+   "wordpress_board": true,
+   "id": "226e61b5c6c1",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "Senior Webflow Developer",
+   "company": "micro1",
+   "url": "https://himalayas.app/companies/micro1/jobs/senior-webflow-developer?utm_source=api",
+   "location": "Worldwide",
+   "type": "Part Time",
+   "pay": "USD 35–50 / hourly",
+   "label": "OPEN",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [
+    "Webflow",
+    "Landing pages & funnels"
+   ],
+   "contract": true,
+   "summary": "Senior Webflow Developer Job Type: Part-time Location: Remote Job Summary: Join our team as a Senior Webflow Developer and drive the creation of visually stunning, interactive, and high-converting web experiences. You will play a pivotal…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-04T21:20:25Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "a9a45f8da51a",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "I-CPT-0001 PHP Developer (WordPress)",
+   "company": "20four7VA",
+   "url": "https://himalayas.app/companies/20four7va/jobs/i-cpt-0001-php-developer-wordpress?utm_source=api",
+   "location": "Worldwide",
+   "type": "Part Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "Shopify",
+    "PHP"
+   ],
+   "contract": true,
+   "summary": "IMPORTANT NOTE: If you have already passed the 20four7VA Recruitment Process after the Final Interview, or you have been hired by a 20four7VA Client before, make sure that you are applying via the 20four7VA Team Portal, for faster…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-03T11:02:52Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "5c2be47a2568",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "CRO-Focused Web Designer",
+   "company": "Fuelerate",
+   "url": "https://himalayas.app/companies/fuelerate/jobs/cro-focused-web-designer?utm_source=api",
+   "location": "Worldwide",
+   "type": "Full Time",
+   "pay": "USD 1,800–2,300 / monthly",
+   "label": "OPEN",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [
+    "Shopify",
+    "Landing pages & funnels"
+   ],
+   "contract": false,
+   "summary": "Do you care more about what converts than what looks fancy? At Fuelerate , this role exists for one reason: to design high-converting landing pages and A/B tests for eCommerce brands. If you enjoy turning CRO insights into clean, effective…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-01T13:00:57Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "e0e96540c0bf",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "Shopify Developer",
+   "company": "Fuelerate",
+   "url": "https://himalayas.app/companies/fuelerate/jobs/shopify-developer?utm_source=api",
+   "location": "Worldwide",
+   "type": "Full Time",
+   "pay": "USD 1,300–1,500 / monthly",
+   "label": "OPEN",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [
+    "Shopify"
+   ],
+   "contract": false,
+   "summary": "Do you love turning clean Figma designs into fast, scalable Shopify builds? In this role, you’re not just coding sections. You are building high-performing Shopify stores that power real eCommerce growth. If you enjoy solving problems,…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-11-30T21:11:18Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "3d52c5fe070f",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "WordPress Theme & Plugin Developer",
+   "company": "Not stated",
+   "url": "https://jobs.wordpress.net/job/wordpress-theme-plugin-developer-4/",
+   "location": "Remote",
+   "type": "Not stated",
+   "pay": "PAY NOT LISTED",
+   "label": "CHECK",
+   "markets": [
+    "Unclear"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "Plugin Development"
+   ],
+   "contract": true,
+   "summary": "The role We’re hiring a WordPress Theme & Plugin Developer for a full-time, 5-month contract. The position is remote. What you’ll do Build custom WordPress themes that closely match designs Develop clean custom plugins Own projects from…",
+   "source": "WordPress Jobs",
+   "source_url": "https://jobs.wordpress.net",
+   "ats": "",
+   "posted": "2026-11-26T06:34:49Z",
+   "dated": true,
+   "wordpress_board": true,
+   "id": "0c9934f8e872",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "WordPress Developer",
+   "company": "SiteCare",
+   "url": "https://weworkremotely.com/remote-jobs/sitecare-wordpress-developer-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs",
+   "location": "USA Only",
+   "type": "Contract",
+   "pay": "USD (see listing)",
+   "label": "RESTRICTED",
+   "markets": [
+    "US"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "Elementor",
+    "WooCommerce",
+    "PHP"
+   ],
+   "contract": true,
+   "summary": "Headquarters: United States URL: https://sitecare.com ROLE OVERVIEW We’re looking for an experienced WordPress Developer to support ongoing development, optimization, and troubleshooting across a portfolio of complex WordPress websites.…",
+   "source": "We Work Remotely",
+   "source_url": "https://weworkremotely.com",
+   "ats": "",
+   "posted": "2026-11-20T17:02:22Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "2a1a8fa457cc",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "Webflow Developer",
+   "company": "8020",
+   "url": "https://himalayas.app/companies/8020/jobs/webflow-developer?utm_source=api",
+   "location": "Worldwide",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [
+    "Webflow"
+   ],
+   "contract": true,
+   "summary": "Overview We’re 8020 — We help companies + creators like Wave , Vanta , Superlist , , Huberman Lab , Hasan Minhaj , Alltrue , Helix (Q2) , and many more move faster without code. Whether they’re a seed-stage startup or a publicly-traded…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-11-19T18:10:06Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "bb251423a616",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
+  },
+  {
+   "title": "Web Designer",
+   "company": "B12",
+   "url": "https://himalayas.app/companies/b12/jobs/web-designer?utm_source=api",
+   "location": "Worldwide",
+   "type": "Contractor",
+   "pay": "USD (see listing)",
+   "label": "OPEN",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [],
+   "contract": true,
+   "summary": "The role: Being a web designer at B12 is being a main contributor to the success of the company! At B12 , our web designers use our design suite to put together initial websites for our customers after drafts have already been made by our…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-11-19T18:07:42Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "ff696f020a23",
+   "first_seen": "2026-12-16T09:46:35Z",
+   "last_seen": "2026-12-16T09:46:35Z"
   }
  ]
 }
