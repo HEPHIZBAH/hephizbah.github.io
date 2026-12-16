@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-16T09:07:32Z",
+  "generated_at": "2026-12-16T09:32:05Z",
   "remotive_at": "2026-12-16T09:07:32Z",
-  "listings_checked": 1070,
+  "listings_checked": 1059,
   "matches": 2,
   "undated_seen": {
    "XWP": [
@@ -49,13 +49,13 @@
     "company": "Think Ahead",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:07:32Z"
+    "last_found": "2026-12-16T09:32:05Z"
    },
    "ashby:1password": {
     "company": "1Password",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:07:32Z"
+    "last_found": "2026-12-16T09:32:05Z"
    }
   },
   "vacancies": 5,
@@ -88,7 +88,7 @@
    "wordpress_board": false,
    "id": "24d91754e304",
    "first_seen": "2026-12-16T09:07:32Z",
-   "last_seen": "2026-12-16T09:07:32Z"
+   "last_seen": "2026-12-16T09:32:05Z"
   },
   {
    "title": "Senior WordPress Developer & UX/UI Designer (Part-time)",
@@ -110,7 +110,7 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-16T09:07:32Z",
+   "last_seen": "2026-12-16T09:32:05Z",
    "markets": [
     "Worldwide"
    ],
@@ -141,7 +141,7 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-16T09:07:32Z",
+   "last_seen": "2026-12-16T09:32:05Z",
    "wordpress_board": false,
    "markets": [
     "Europe"
@@ -211,7 +211,7 @@
    "wordpress_board": false,
    "id": "f011df9793fa",
    "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-16T09:07:32Z"
+   "last_seen": "2026-12-16T09:32:05Z"
   }
  ]
 }
