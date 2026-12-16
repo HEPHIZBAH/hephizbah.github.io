@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-15T19:40:15Z",
-  "remotive_at": "2026-12-15T19:40:15Z",
-  "listings_checked": 1075,
+  "generated_at": "2026-12-16T09:07:32Z",
+  "remotive_at": "2026-12-16T09:07:32Z",
+  "listings_checked": 1070,
   "matches": 2,
   "undated_seen": {
    "XWP": [
@@ -49,13 +49,13 @@
     "company": "Think Ahead",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-15T19:40:15Z"
+    "last_found": "2026-12-16T09:07:32Z"
    },
    "ashby:1password": {
     "company": "1Password",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-15T19:40:15Z"
+    "last_found": "2026-12-16T09:07:32Z"
    }
   },
   "vacancies": 5,
@@ -63,6 +63,33 @@
   "max_age_days": 7
  },
  "jobs": [
+  {
+   "title": "Drupal Web Developer",
+   "company": "FedWriters",
+   "url": "https://himalayas.app/companies/fedwriters/jobs/drupal-web-developer?utm_source=api",
+   "location": "United States",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "markets": [
+    "US"
+   ],
+   "skills": [
+    "PHP",
+    "Web Developer"
+   ],
+   "contract": true,
+   "summary": "Overview Join our team as a Drupal Developer and support the National Institute of Corrections (NIC) by building and publishing on its national Drupal website, nicic.gov. You will create pages, forms and features, test for accessibility…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-15T22:30:33Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "24d91754e304",
+   "first_seen": "2026-12-16T09:07:32Z",
+   "last_seen": "2026-12-16T09:07:32Z"
+  },
   {
    "title": "Senior WordPress Developer & UX/UI Designer (Part-time)",
    "company": "Not stated",
@@ -83,7 +110,7 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-15T19:40:15Z",
+   "last_seen": "2026-12-16T09:07:32Z",
    "markets": [
     "Worldwide"
    ],
@@ -114,7 +141,7 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-15T19:40:15Z",
+   "last_seen": "2026-12-16T09:07:32Z",
    "wordpress_board": false,
    "markets": [
     "Europe"
@@ -184,37 +211,7 @@
    "wordpress_board": false,
    "id": "f011df9793fa",
    "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-15T19:40:15Z"
-  },
-  {
-   "title": "WordPress & Elementor Developer for VPS Hosting Website",
-   "company": "Not stated",
-   "url": "https://jobs.wordpress.net/job/wordpress-elementor-developer-for-vps-hosting-website/",
-   "location": "Remote",
-   "type": "Not stated",
-   "pay": "PAY NOT LISTED",
-   "label": "CHECK",
-   "markets": [
-    "Unclear"
-   ],
-   "skills": [
-    "WordPress Developer",
-    "Elementor",
-    "WooCommerce",
-    "PHP",
-    "Hosting & DNS"
-   ],
-   "contract": false,
-   "summary": "Project Overview We are looking for an experienced WordPress and Elementor developer to design and develop a modern, professional website for a VPS hosting business specializing in high-performance hosting solutions and infrastructure for…",
-   "source": "WordPress Jobs",
-   "source_url": "https://jobs.wordpress.net",
-   "ats": "",
-   "posted": "2026-12-08T20:19:10Z",
-   "dated": true,
-   "wordpress_board": true,
-   "id": "226e61b5c6c1",
-   "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-15T19:40:15Z"
+   "last_seen": "2026-12-16T09:07:32Z"
   }
  ]
 }
