@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-16T01:34:05Z",
+ "generated_at": "2026-12-16T09:47:09Z",
  "summary": {
   "agencies_checked": 36,
   "names_confirmed": 36,
   "careers_pages": 22,
-  "vacancies_listed": 21
+  "vacancies_listed": 11
  },
  "agencies": {
   "rtcamp": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -32,7 +32,7 @@
    }
   },
   "10up": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://10up.com/careers/",
@@ -56,7 +56,7 @@
    "read_with": "careers page"
   },
   "freshy": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -66,7 +66,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "orbit-media-studios": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.orbitmedia.com/about/careers/",
@@ -92,7 +92,7 @@
    "read_with": "careers page"
   },
   "webdevstudios": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://webdevstudios.com/careers/",
@@ -116,7 +116,7 @@
    "read_with": "careers page"
   },
   "kanopi-studios": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://kanopi.com/careers/",
@@ -137,7 +137,7 @@
    "read_with": "workable"
   },
   "seahawk-media": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -166,7 +166,7 @@
    }
   },
   "huemor": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://huemor.rocks/about/careers/",
@@ -187,7 +187,7 @@
    "read_with": "careers page"
   },
   "big-sea": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://apply.workable.com/big-sea/",
@@ -208,7 +208,7 @@
    "read_with": "workable"
   },
   "ignite-visibility": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://ignitevisibility.com/careers/",
@@ -227,7 +227,7 @@
    "read_with": "careers page"
   },
   "social-driver": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.socialdriver.com/careers",
@@ -246,7 +246,7 @@
    "read_with": "careers page"
   },
   "llt-group": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://llt-group.com/careers/",
@@ -272,7 +272,7 @@
    "read_with": "careers page"
   },
   "wakefly": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.wakefly.com/careers/",
@@ -296,7 +296,7 @@
    "read_with": "careers page"
   },
   "upqode": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://upqode.com/careers/",
@@ -320,7 +320,7 @@
    "read_with": "careers page"
   },
   "storm-brain": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://stormbrain.com/careers/",
@@ -343,7 +343,7 @@
    "read_with": "careers page"
   },
   "exemplifi": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.exemplifi.io:443/careers",
@@ -366,7 +366,7 @@
    "read_with": "careers page"
   },
   "operation-technology": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -386,7 +386,7 @@
    }
   },
   "trajectory-web-design": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -404,7 +404,7 @@
    }
   },
   "baunfire": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://baunfire.com/about#careers",
@@ -423,7 +423,7 @@
    "read_with": "careers page"
   },
   "brightscout": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.brightscout.com/careers",
@@ -442,7 +442,7 @@
    "read_with": "careers page"
   },
   "human-made": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://humanmade.com/careers/",
@@ -466,13 +466,13 @@
    "read_with": "workable"
   },
   "soap-media": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.soapmedia.co.uk/careers/",
    "careers_found": "linked from the homepage",
-   "hiring_status": "Hiring a WordPress or web role",
-   "listings": 6,
+   "hiring_status": "Careers page found, no roles detected",
+   "listings": 0,
    "note": "",
    "final_url": "https://www.soapmedia.co.uk/",
    "title": "Digital Marketing Agency Manchester / Preston | Soap Media",
@@ -485,7 +485,7 @@
    "read_with": "careers page"
   },
   "dcp-web-designers": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -509,7 +509,7 @@
    }
   },
   "creativeweb": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -519,7 +519,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "visions-design": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.visionsdesign.co.uk/careers",
@@ -540,7 +540,7 @@
    "read_with": "careers page"
   },
   "opace": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -566,7 +566,7 @@
    }
   },
   "seo-impact": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -591,7 +591,7 @@
    }
   },
   "kota": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -611,7 +611,7 @@
    }
   },
   "wholegrain-digital": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.wholegraindigital.com/jobs/",
@@ -632,7 +632,7 @@
    "read_with": "careers page"
   },
   "illustrate-digital": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -650,7 +650,7 @@
    }
   },
   "atomic-smash": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -660,7 +660,7 @@
    "note": "Couldn't open the website (HTTPError)."
   },
   "moove-agency": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -682,7 +682,7 @@
    }
   },
   "claritydx": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": false,
    "name_confirmed": false,
    "careers_url": "",
@@ -692,7 +692,7 @@
    "note": "The website doesn't allow automatic checks (robots.txt). Check it yourself."
   },
   "fhoke": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.fhoke.com/careers/",
@@ -718,7 +718,7 @@
    "read_with": "careers page"
   },
   "cude-design": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -743,7 +743,7 @@
    }
   },
   "high-rise-digital": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -763,7 +763,7 @@
    }
   },
   "10-degrees": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -785,7 +785,7 @@
    }
   },
   "blue-frontier": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.bluefrontier.co.uk/careers",
@@ -807,7 +807,7 @@
    "read_with": "careers page"
   },
   "elementary-digital": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "",
@@ -832,7 +832,7 @@
    }
   },
   "adigi": {
-   "checked_at": "2026-12-16T01:34:05Z",
+   "checked_at": "2026-12-16T09:47:09Z",
    "site_ok": true,
    "name_confirmed": true,
    "careers_url": "https://www.adigi.co.uk/careers/",
@@ -857,28 +857,6 @@
  },
  "vacancies": [
   {
-   "id": "10267c002f81",
-   "agencyId": "kanopi-studios",
-   "title": "Contract Website Developer (Drupal or WordPress)",
-   "company": "Kanopi Studios",
-   "country": "US",
-   "jobType": "Contract",
-   "location": "Wilmington, United States",
-   "sourceType": "Workable",
-   "sourceUrl": "https://kanopi.com/careers/",
-   "applicationUrl": "https://apply.workable.com/j/BB4268D989",
-   "datePosted": "2023-03-03T00:00:00Z",
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [
-    "WordPress",
-    "Web Developer"
-   ],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
    "id": "005ab346fd41",
    "agencyId": "social-driver",
    "title": "Senior Project Manager",
@@ -891,8 +869,8 @@
    "applicationUrl": "https://socialdriver.bamboohr.com/careers/196",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -910,8 +888,8 @@
    "applicationUrl": "https://socialdriver.bamboohr.com/careers/197",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -929,8 +907,8 @@
    "applicationUrl": "https://baunfire.com/careers/senior-project-manager",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -948,8 +926,8 @@
    "applicationUrl": "https://baunfire.com/careers/junior-visual-designer",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -967,8 +945,8 @@
    "applicationUrl": "https://baunfire.com/careers/freelance-senior-project-manager",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -986,8 +964,8 @@
    "applicationUrl": "https://baunfire.com/careers/freelance-designer",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -1005,46 +983,8 @@
    "applicationUrl": "https://apply.workable.com/j/B8AC49A63F",
    "datePosted": "2026-09-11T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "219ddea7aa39",
-   "agencyId": "human-made",
-   "title": "Freelance Scrum Master",
-   "company": "Human Made",
-   "country": "UK",
-   "jobType": "Contract",
-   "location": "United Kingdom",
-   "sourceType": "Workable",
-   "sourceUrl": "https://humanmade.com/careers/",
-   "applicationUrl": "https://apply.workable.com/j/8122248828",
-   "datePosted": "2022-09-08T00:00:00Z",
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "c0ab4b6d0f2c",
-   "agencyId": "human-made",
-   "title": "Freelance Scrum Master (Americas)",
-   "company": "Human Made",
-   "country": "UK",
-   "jobType": "Contract",
-   "location": "United States",
-   "sourceType": "Workable",
-   "sourceUrl": "https://humanmade.com/careers/",
-   "applicationUrl": "https://apply.workable.com/j/C0993D6E77",
-   "datePosted": "2026-04-27T00:00:00Z",
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -1062,148 +1002,8 @@
    "applicationUrl": "https://apply.workable.com/j/99F85C87EE",
    "datePosted": "2026-09-14T00:00:00Z",
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "2baf80658444",
-   "agencyId": "human-made",
-   "title": "Freelance Senior Web Engineer",
-   "company": "Human Made",
-   "country": "UK",
-   "jobType": "Contract",
-   "location": "United Kingdom",
-   "sourceType": "Workable",
-   "sourceUrl": "https://humanmade.com/careers/",
-   "applicationUrl": "https://apply.workable.com/j/B613C43D6D",
-   "datePosted": "2022-10-07T00:00:00Z",
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [
-    "Web Developer"
-   ],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "de5f902e8480",
-   "agencyId": "soap-media",
-   "title": "Mid-level WordPress Developer",
-   "company": "Soap Media",
-   "country": "UK",
-   "jobType": "",
-   "location": "",
-   "sourceType": "Careers page",
-   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
-   "applicationUrl": "https://www.soapmedia.co.uk/careers/mid-level-wordpress-developer/",
-   "datePosted": null,
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [
-    "WordPress"
-   ],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "d9f37f79d543",
-   "agencyId": "soap-media",
-   "title": "Front End WordPress Developer",
-   "company": "Soap Media",
-   "country": "UK",
-   "jobType": "",
-   "location": "",
-   "sourceType": "Careers page",
-   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
-   "applicationUrl": "https://www.soapmedia.co.uk/careers/front-end-developer/",
-   "datePosted": null,
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [
-    "WordPress",
-    "Frontend"
-   ],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "41f8f0e3f393",
-   "agencyId": "soap-media",
-   "title": "Junior Marketing Executive",
-   "company": "Soap Media",
-   "country": "UK",
-   "jobType": "",
-   "location": "",
-   "sourceType": "Careers page",
-   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
-   "applicationUrl": "https://www.soapmedia.co.uk/careers/junior-marketing-executive/",
-   "datePosted": null,
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "4bb3fe73d8bb",
-   "agencyId": "soap-media",
-   "title": "Graphic Designer",
-   "company": "Soap Media",
-   "country": "UK",
-   "jobType": "",
-   "location": "",
-   "sourceType": "Careers page",
-   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
-   "applicationUrl": "https://www.soapmedia.co.uk/careers/graphic-designer/",
-   "datePosted": null,
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "9a91a4049b76",
-   "agencyId": "soap-media",
-   "title": "Paid Social Media Manager",
-   "company": "Soap Media",
-   "country": "UK",
-   "jobType": "",
-   "location": "",
-   "sourceType": "Careers page",
-   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
-   "applicationUrl": "https://www.soapmedia.co.uk/careers/paid-social-media-manager/",
-   "datePosted": null,
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
-   "keywords": [],
-   "status": "Listed",
-   "collected": "automatic"
-  },
-  {
-   "id": "29b43295f596",
-   "agencyId": "soap-media",
-   "title": "Conversion Rate Optimisation (CRO) Specialist",
-   "company": "Soap Media",
-   "country": "UK",
-   "jobType": "",
-   "location": "",
-   "sourceType": "Careers page",
-   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
-   "applicationUrl": "https://www.soapmedia.co.uk/careers/conversion-rate-optimisation-specialist/",
-   "datePosted": null,
-   "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -1221,8 +1021,8 @@
    "applicationUrl": "https://www.visionsdesign.co.uk/jobs/web-developer-ai-led",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [
     "Web Developer"
    ],
@@ -1242,8 +1042,8 @@
    "applicationUrl": "https://www.fhoke.com/careers/digital-designer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [],
    "status": "Listed",
    "collected": "automatic"
@@ -1261,12 +1061,131 @@
    "applicationUrl": "https://www.fhoke.com/careers/wordpress-developer/",
    "datePosted": null,
    "firstSeen": "2026-12-14T20:09:49Z",
-   "lastSeen": "2026-12-16T01:34:05Z",
-   "lastChecked": "2026-12-16T01:34:05Z",
+   "lastSeen": "2026-12-16T09:47:09Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
    "keywords": [
     "WordPress"
    ],
    "status": "Listed",
+   "collected": "automatic"
+  },
+  {
+   "id": "de5f902e8480",
+   "agencyId": "soap-media",
+   "title": "Mid-level WordPress Developer",
+   "company": "Soap Media",
+   "country": "UK",
+   "jobType": "",
+   "location": "",
+   "sourceType": "Careers page",
+   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
+   "applicationUrl": "https://www.soapmedia.co.uk/careers/mid-level-wordpress-developer/",
+   "datePosted": null,
+   "firstSeen": "2026-12-14T20:09:49Z",
+   "lastSeen": "2026-12-16T01:34:05Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
+   "keywords": [
+    "WordPress"
+   ],
+   "status": "No longer listed",
+   "collected": "automatic"
+  },
+  {
+   "id": "d9f37f79d543",
+   "agencyId": "soap-media",
+   "title": "Front End WordPress Developer",
+   "company": "Soap Media",
+   "country": "UK",
+   "jobType": "",
+   "location": "",
+   "sourceType": "Careers page",
+   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
+   "applicationUrl": "https://www.soapmedia.co.uk/careers/front-end-developer/",
+   "datePosted": null,
+   "firstSeen": "2026-12-14T20:09:49Z",
+   "lastSeen": "2026-12-16T01:34:05Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
+   "keywords": [
+    "WordPress",
+    "Frontend"
+   ],
+   "status": "No longer listed",
+   "collected": "automatic"
+  },
+  {
+   "id": "41f8f0e3f393",
+   "agencyId": "soap-media",
+   "title": "Junior Marketing Executive",
+   "company": "Soap Media",
+   "country": "UK",
+   "jobType": "",
+   "location": "",
+   "sourceType": "Careers page",
+   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
+   "applicationUrl": "https://www.soapmedia.co.uk/careers/junior-marketing-executive/",
+   "datePosted": null,
+   "firstSeen": "2026-12-14T20:09:49Z",
+   "lastSeen": "2026-12-16T01:34:05Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
+   "keywords": [],
+   "status": "No longer listed",
+   "collected": "automatic"
+  },
+  {
+   "id": "4bb3fe73d8bb",
+   "agencyId": "soap-media",
+   "title": "Graphic Designer",
+   "company": "Soap Media",
+   "country": "UK",
+   "jobType": "",
+   "location": "",
+   "sourceType": "Careers page",
+   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
+   "applicationUrl": "https://www.soapmedia.co.uk/careers/graphic-designer/",
+   "datePosted": null,
+   "firstSeen": "2026-12-14T20:09:49Z",
+   "lastSeen": "2026-12-16T01:34:05Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
+   "keywords": [],
+   "status": "No longer listed",
+   "collected": "automatic"
+  },
+  {
+   "id": "9a91a4049b76",
+   "agencyId": "soap-media",
+   "title": "Paid Social Media Manager",
+   "company": "Soap Media",
+   "country": "UK",
+   "jobType": "",
+   "location": "",
+   "sourceType": "Careers page",
+   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
+   "applicationUrl": "https://www.soapmedia.co.uk/careers/paid-social-media-manager/",
+   "datePosted": null,
+   "firstSeen": "2026-12-14T20:09:49Z",
+   "lastSeen": "2026-12-16T01:34:05Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
+   "keywords": [],
+   "status": "No longer listed",
+   "collected": "automatic"
+  },
+  {
+   "id": "29b43295f596",
+   "agencyId": "soap-media",
+   "title": "Conversion Rate Optimisation (CRO) Specialist",
+   "company": "Soap Media",
+   "country": "UK",
+   "jobType": "",
+   "location": "",
+   "sourceType": "Careers page",
+   "sourceUrl": "https://www.soapmedia.co.uk/careers/",
+   "applicationUrl": "https://www.soapmedia.co.uk/careers/conversion-rate-optimisation-specialist/",
+   "datePosted": null,
+   "firstSeen": "2026-12-14T20:09:49Z",
+   "lastSeen": "2026-12-16T01:34:05Z",
+   "lastChecked": "2026-12-16T09:47:09Z",
+   "keywords": [],
+   "status": "No longer listed",
    "collected": "automatic"
   }
  ]
