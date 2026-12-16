@@ -13,7 +13,14 @@ The page is public to anyone with the link, but it isn't linked from the portfol
 
 ## Tabs
 
-- **Jobs:** collected vacancies only, numbered. By default it shows only jobs **open to you**: ones that welcome applicants abroad (worldwide, EMEA, Africa) or don't say. Jobs limited to named countries, citizens, security clearance or "right to work in" are hidden; switch to *Everything* to see them. Also skill filters, market (US, UK, worldwide, Europe), posted within 24 hours, 3, 7 or 30 days (default), part-time and contract, and grouping by source. Each links to the original listing. A job found on two sites shows once, with "also on".
+- **Jobs:** collected vacancies only, numbered. By default it shows only jobs **open to you**: every job except ones limited to named countries, citizens, security clearance or "right to work in". Each card shows:
+  - **Who can apply:** Worldwide, Africa / EMEA, Nigeria eligible, Unclear (the ad doesn't say) or Limited to named countries, with the ad's own words or location the label rests on. A job is never labelled worldwide or Nigeria eligible without that evidence.
+  - Pay (or "Pay in USD mentioned, amount not stated"), job type (full-time, part-time, contract, freelance), seniority, categories (WordPress, Frontend & web, Email & funnels, Hosting & website management, Agency & white-label, Technical SEO), and markets.
+  - **Link check:** each Refresh opens up to 80 job links (newest first, each at most once every 20 hours). *Link checked* means the page opened and doesn't say it's filled. *Needs checking* means the site blocked or didn't answer the check, or doesn't allow automatic checks, so open it yourself. *Expired* means the page is gone or says the job is filled or closed; expired jobs are hidden unless you choose to see them. Himalayas jobs are checked with Himalayas' own job status address.
+  - **Match score and reasons:** a simple score out of 100 (title match, skills in the ad, who can apply, pay stated), with the reasons listed under "why this job".
+  - Posted and collected dates, the source, and "also on" when the same job is on two sites.
+
+  Filters: a search box (title, company, location), who can apply, category, job type (or part-time, contract and freelance together), seniority, pay stated or not, market, posted within 24 hours, 3, 7, 14 or 30 days, link check, skills, newest or best match first, and grouping by source. *Clear filters* puts them back to the defaults. After a Refresh, the summary says how many jobs are new, how many duplicates were merged, how many links still need checking by hand and how many closed jobs were hidden.
 - **Search the web:** Google `site:` links (and the site's own search for Indeed, LinkedIn and Upwork) for every source, past week by default. US and UK job sites, whose remote jobs are almost always for people living there, are hidden unless you tick *Include US and UK job sites*. Links are built from the skills and market you pick. These are links, not vacancies, and are never counted.
 - **Sources:** every source, how it's read, and what happened at its last check.
 - **Saved:** jobs you starred, kept in this browser.

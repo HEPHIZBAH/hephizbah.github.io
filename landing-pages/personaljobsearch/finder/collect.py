@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
@@ -108,6 +109,7 @@ def collect(cfg, catalog, agencies, meta, t):
                 meta["remotive_at"] = t.strftime(FMT)
         except Exception as e:  # one broken source must not stop the others
             entry["failed"] += 1
+            entry["last_error"] = type(e).__name__
             print(f"{name}: skipped ({type(e).__name__})")  # the type only, never URLs or keys
     return found, list(report.values())
 
@@ -154,23 +156,59 @@ def date_undated(found, meta, t):
         known[name] = known[name][-1000:]
 
 
-def drop_closed(jobs, limit=80):
-    """Removes Himalayas jobs that Himalayas says have closed (410) or no longer exist (404).
-    If most checks come back 404, the address format has probably changed, so only 410s are trusted."""
-    codes = {}
-    for j in jobs:
-        if "himalayas.app/" in j["url"] and len(codes) < limit:
-            codes[j["id"] if "id" in j else j["url"]] = sources.himalayas_status(j["url"])
-    answered = [c for c in codes.values() if c]
-    trust_404 = answered and sum(c == 404 for c in answered) <= len(answered) / 2
-    gone = {k for k, c in codes.items() if c == 410 or (c == 404 and trust_404)}
-    out = []
-    for j in jobs:
-        if (j["id"] if "id" in j else j["url"]) in gone:
-            print(f"Closed: {j['title']} ({j['company']})")
-            continue
-        out.append(j)
-    return out
+def check_link(url, robots):
+    """(status, note) for one job link: verified, needs_checking or expired. A site that blocks
+    automatic checks is never treated as expired."""
+    if "himalayas.app/" in url:
+        code = sources.himalayas_status(url)
+        if code == 200:
+            return "verified", "Himalayas says the job is open."
+        if code == 410:
+            return "expired", "Himalayas says the job has closed."
+        if code == 404:
+            return "expired", "Himalayas no longer lists the job."
+        return "needs_checking", "Himalayas didn't answer."
+    host = urlparse(url).netloc
+    if host not in robots:
+        robots[host] = sources.allowed(url)
+    if not robots[host]:
+        return "needs_checking", "The site doesn't allow automatic checks. Open it to confirm."
+    try:
+        r = sources.requests.get(url, headers=sources.UA, timeout=20)
+    except sources.requests.RequestException as e:
+        return "needs_checking", f"Couldn't open the page ({type(e).__name__})."
+    if r.status_code in (404, 410):
+        return "expired", f"The page is gone (HTTP {r.status_code})."
+    if r.status_code != 200:
+        return "needs_checking", f"The site blocked or didn't answer the check (HTTP {r.status_code})."
+    if re.search(sources.FILLED, sources.clean(r.text)[:40000]):
+        return "expired", "The page says the job is filled or closed."
+    return "verified", "The application page opened and doesn't say the job has closed."
+
+
+def verify_links(jobs, t, limit=80, recheck_hours=20):
+    """Checks each job's link (newest first, up to `limit` a run) and records the result and its history.
+    Himalayas 404s are only trusted when most Himalayas checks don't come back 404 (the address format may change)."""
+    stamp = t.strftime(FMT)
+    due = [j for j in jobs if j.get("verification") != "expired" and
+           (not j.get("last_checked") or t - parse(j["last_checked"]) >= timedelta(hours=recheck_hours))][:limit]
+    robots = {}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(lambda j: check_link(j["url"], robots), due))
+    him = [(j, r) for j, r in zip(due, results) if "himalayas.app/" in j["url"]]
+    if him and sum(r[1] == "Himalayas no longer lists the job." for _, r in him) > len(him) / 2:
+        results = [("needs_checking", "Himalayas check unclear.") if r[1] == "Himalayas no longer lists the job." else r
+                   for j, r in zip(due, results)]
+    for j, (status, note) in zip(due, results):
+        if j.get("verification") != status:
+            j.setdefault("status_history", []).append({"status": status, "at": stamp})
+            j["status_history"] = j["status_history"][-10:]
+        j.update(verification=status, verification_note=note, last_checked=stamp)
+        if status == "verified":
+            j["last_active"] = stamp
+        if status == "expired":
+            print(f"Closed: {j['title']} ({j['company']}) - {note}")
+    return jobs
 
 
 def merge(old_jobs, found, cfg, t):
@@ -231,7 +269,7 @@ def source_status(catalog, report, jobs, old_status, t):
             s = rep.get(c["name"])
             if s:
                 row.update(ok=bool(s["ok"]), failed=bool(s["failed"] and not s["ok"]), listings=s["listings"],
-                           checked_at=s["checked_at"])
+                           checked_at=s["checked_at"], last_error=s.get("last_error", ""))
             elif prev.get(c["name"], {}).get("checked_at"):  # not checked this time (Remotive), keep the last result
                 p = prev[c["name"]]
                 row.update({k: p[k] for k in ("ok", "failed", "listings", "checked_at") if k in p})
@@ -279,12 +317,15 @@ def run():
 
     remember_boards(found, report, agencies, meta, t)
     date_undated(found, meta, t)
-    jobs = drop_closed(merge(old.get("jobs", []), found, cfg, t))
+    jobs = verify_links(merge(old.get("jobs", []), found, cfg, t), t)
 
     for gone in ("new_today", "sources", "max_age_hours", "matches"):
         meta.pop(gone, None)
     meta.update(generated_at=t.strftime(FMT), listings_checked=len(found), vacancies=len(jobs),
-                open_to_you=sum(1 for j in jobs if j.get("label") != "RESTRICTED"),
+                open_to_you=sum(1 for j in jobs if j.get("label") != "RESTRICTED" and j.get("verification") != "expired"),
+                new_this_run=sum(1 for j in jobs if j.get("first_seen") == t.strftime(FMT)),
+                needs_checking=sum(1 for j in jobs if j.get("verification", "needs_checking") == "needs_checking"),
+                expired=sum(1 for j in jobs if j.get("verification") == "expired"),
                 duplicates_merged=sum(len(j.get("also_on", [])) for j in jobs), max_age_days=cfg["max_age_days"])
     write("jobs.json", {"meta": meta, "jobs": jobs})
     write("sources.json", source_status(catalog, report, jobs, read("sources.json", {}), t))

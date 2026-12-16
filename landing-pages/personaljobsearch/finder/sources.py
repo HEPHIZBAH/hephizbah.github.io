@@ -284,6 +284,12 @@ def board(key, company):
 
 
 
+# Words on a job page that mean the role has gone
+FILLED = (r"(?i)(?:position|role|job|vacancy|opportunity|posting) (?:is |has been )?(?:now )?(?:filled|closed|expired)"
+          r"|(?:is|has been) now filled|no longer (?:accepting|available|open|active)|applications (?:are |have )?(?:now )?closed"
+          r"|this (?:job|position|role|vacancy|listing) (?:has )?(?:closed|expired|been removed)|job (?:not found|expired)")
+
+
 def allowed(url):
     """Respect the site's robots.txt."""
     p = urlparse(url)

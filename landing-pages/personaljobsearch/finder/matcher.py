@@ -45,11 +45,15 @@ OTHER_PLACES = ["india", "pakistan", "philippines", "latam", "latin america", "b
 
 
 def wrong_place(job):
-    """Jobs based in Nigeria (usually paid in naira) and jobs only for other regions are skipped.
-    A Nigeria mention is fine when the job is open internationally (for example "EMEA, incl. Nigeria")."""
+    """Skips jobs based in a Nigerian city (local jobs, usually paid in naira) and jobs only for other regions.
+    A remote job open to Nigeria (for example "Remote (Nigeria, Kenya, Ghana)" or "EMEA") is kept;
+    the currency check then drops it if the pay is in naira."""
     head = (job["title"] + " " + job["location"]).lower()
-    if any_of(head, ["nigeria", "lagos", "abuja"]):
-        return not any_of(head, INTERNATIONAL + ["emea", "africa", "europe", "united states", "united kingdom", "usa", "uk"])
+    international = INTERNATIONAL + ["emea", "africa", "europe", "united states", "united kingdom", "usa", "uk"]
+    if any_of(head, ["lagos", "abuja", "port harcourt", "ibadan", "onsite", "on-site"]) and any_of(head, ["nigeria", "lagos", "abuja"]):
+        return not any_of(head, international)
+    if any_of(head, ["nigeria", "africa", "emea"]):
+        return False
     return any_of(head, OTHER_PLACES) and not any_of(head, GOOD_PLACES + INTERNATIONAL)
 
 
@@ -92,19 +96,87 @@ RESTRICTED_TEXT = (
 )
 
 
+OPEN_TEXT = (r"work from anywhere|remote[ ,(-]+(?:worldwide|anywhere|global)|hire (?:from )?anywhere|"
+             r"open to (?:candidates|applicants) (?:from )?(?:anywhere|worldwide|all over)|any country|all countries|"
+             r"location[- ]independent")
+
+
+def snippet(text, m, width=70):
+    """The words around a match, to show as evidence."""
+    a, b = max(0, m.start() - width), min(len(text), m.end() + width)
+    out = re.sub(r"\s+", " ", text[a:b]).strip()
+    return ("…" if a else "") + out + ("…" if b < len(text) else "")
+
+
+def eligibility_info(job):
+    """(label, detail, evidence) about who can apply.
+    label:  OPEN (people abroad can apply), RESTRICTED (named countries only) or CHECK (the ad doesn't say).
+    detail: worldwide, africa, nigeria, restricted or unclear.
+    evidence: the ad's own words (or the location field) the decision rests on."""
+    loc_raw = job["location"] or ""
+    loc = loc_raw.lower()
+    raw = job["title"] + " | " + loc_raw + " | " + (job["text"] or "")
+    text = raw.lower()
+    m = re.search(RESTRICTED_TEXT, text)
+    if m:
+        return "RESTRICTED", "restricted", "Ad says: " + snippet(raw, m)
+    if any_of(loc, ["nigeria"]):
+        return "OPEN", "nigeria", f'Location: "{loc_raw}"'
+    m = re.search(r"\bnigeria\b", text)
+    if m and (any_of(loc, INTERNATIONAL + OPEN_REGIONS) or not loc):
+        return "OPEN", "nigeria", "Ad says: " + snippet(raw, m)
+    if any_of(loc, ["africa", "emea"]):
+        return "OPEN", "africa", f'Location: "{loc_raw}"'
+    if any_of(loc, INTERNATIONAL + OPEN_REGIONS):
+        return "OPEN", "worldwide", f'Location: "{loc_raw}"'
+    m = re.search(OPEN_TEXT, text)
+    if m:
+        return "OPEN", "worldwide", "Ad says: " + snippet(raw, m)
+    if any_of(loc, GOOD_PLACES) or any_of(loc, OTHER_PLACES) or re.search(r",\s*[A-Z]{2}\b", loc_raw):
+        return "RESTRICTED", "restricted", f'Location: "{loc_raw}"'  # names a country, region or US state
+    return "CHECK", "unclear", (f'Location: "{loc_raw}". ' if loc_raw else "") + "The ad doesn't say who can apply."
+
+
 def eligibility(job):
-    """OPEN: people abroad can apply. RESTRICTED: limited to named countries. CHECK: the ad doesn't say."""
-    loc = job["location"].lower()
-    text = (job["title"] + " " + loc + " " + job["text"]).lower()
-    if re.search(RESTRICTED_TEXT, text):
-        return "RESTRICTED"
-    if any_of(loc, INTERNATIONAL + OPEN_REGIONS) or any_of(text, ["any country", "all countries", "location independent"]) or re.search(
-            r"work from anywhere|remote[ ,(-]+(?:worldwide|anywhere|global)|hire (?:from )?anywhere|"
-            r"open to (?:candidates|applicants) (?:from )?(?:anywhere|worldwide|all over)", text):
-        return "OPEN"
-    if any_of(loc, GOOD_PLACES) or any_of(loc, OTHER_PLACES) or re.search(r",\s*[A-Z]{2}\b", job["location"]):
-        return "RESTRICTED"  # names a country, region or US state
-    return "CHECK"
+    return eligibility_info(job)[0]
+
+
+def categories(job, cfg, every):
+    """The spec's job categories this job fits, with the words that put it there."""
+    title = job["title"].lower()
+    out, why = [], []
+    for name, rule in (cfg.get("categories") or {}).items():
+        hit_t = [w for w in rule.get("title", []) if has(title, w)]
+        hit_a = [w for w in rule.get("ad", []) if has(every, w)]
+        if hit_t or (job.get("wordpress_board") and name == "WordPress") or len(set(hit_a)) >= rule.get("min_ad", 1):
+            out.append(name)
+            why.append(f"{name}: " + (f"title has \"{hit_t[0]}\"" if hit_t else "listed on a WordPress job board" if not hit_a
+                                      else "ad mentions " + ", ".join(sorted(set(hit_a))[:4])))
+    return out, why
+
+
+def employment(job, every):
+    t = ((job.get("type") or "") + " " + job["title"]).lower()
+    for label, words in (("Freelance", ["freelance", "freelancer", "project-based", "per project"]),
+                         ("Contract", ["contract", "contractor", "temporary", "temp"]),
+                         ("Part-time", ["part-time", "part time", "parttime"]),
+                         ("Full-time", ["full-time", "full time", "fulltime", "permanent"])):
+        if any_of(t, words):
+            return label
+    for label, words in (("Part-time", ["part-time", "part time"]), ("Contract", ["contract role", "contract position", "independent contractor"]),
+                         ("Freelance", ["freelance"]), ("Full-time", ["full-time", "full time"])):
+        if any_of(every, words):
+            return label
+    return "Unclear"
+
+
+def seniority(job):
+    t = job["title"].lower()
+    for label, words in (("Lead", ["lead", "principal", "head of", "staff", "architect"]), ("Senior", ["senior", "sr", "sr."]),
+                         ("Mid-level", ["mid-level", "mid level", "intermediate", "mid"]), ("Junior", ["junior", "jr", "entry level", "entry-level"])):
+        if any_of(t, words):
+            return label
+    return "Unclear"
 
 
 US_STATES = ("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC "
@@ -149,14 +221,28 @@ def evaluate(job, cfg):
     cur = currency(job)
     if cur == "OTHER":
         return None
-    label = eligibility(job)
+    label, detail, evidence = eligibility_info(job)
     skills = [name for name, rule in cfg["skills"].items()
               if any_of(every, rule.get("any", [])) or any_of(title, rule.get("title", []))]
+    cats, cat_why = categories(job, cfg, every)
+    pay_stated = bool(job.get("pay"))
+    # A simple, explainable score out of 100
+    score = (45 if not general else 30) + min(len(skills), 5) * 5 + \
+        {"nigeria": 20, "worldwide": 20, "africa": 18, "unclear": 8, "restricted": 0}[detail] + (5 if pay_stated or cur else 0)
+    reasons = (["Title matches your skills directly" if not general else "General web title, and the ad mentions your tools"]
+               + cat_why + ([f"Skills in the ad: {', '.join(skills[:6])}"] if skills else [])
+               + [{"nigeria": "Says people in Nigeria can apply", "worldwide": "Open to applicants worldwide",
+                   "africa": "Open to applicants in Africa / EMEA", "unclear": "Doesn't say who can apply",
+                   "restricted": "Limited to named countries"}[detail]]
+               + ([f"Pay in {cur}" + (" stated" if pay_stated else " mentioned in the ad")] if cur else ["Pay not stated"]))
     return {
         "title": job["title"], "company": job["company"], "url": job["url"],
         "location": job["location"] or "Remote", "type": job.get("type") or "Not stated",
         "pay": job.get("pay") or (f"{cur} (see listing)" if cur else "PAY NOT LISTED"),
-        "label": label, "markets": markets(job, label), "skills": skills,
+        "label": label, "eligibility": detail, "evidence": evidence, "markets": markets(job, label), "skills": skills,
+        "categories": cats, "employment": employment(job, every), "seniority": seniority(job),
+        "currency": cur or "", "pay_confidence": "stated" if pay_stated else "mentioned in the ad" if cur else "not stated",
+        "match_score": min(score, 100), "match_reasons": reasons,
         "contract": any_of(every, cfg["contract_words"]),
         "summary": job["text"] if len(job["text"]) <= 240 else job["text"][:240].rsplit(" ", 1)[0] + "…",
         "source": job.get("source") or job["company"], "source_url": job.get("source_url") or "",

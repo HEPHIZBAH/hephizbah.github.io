@@ -35,9 +35,7 @@ FMT = "%Y-%m-%dT%H:%M:%SZ"
 KEEP_GONE_DAYS = 30
 MAX_POSTED_DAYS = 120  # a listing posted longer ago than this is a standing pool or a forgotten ad, not a live opening
 MAX_PAGE_CHECKS = 15   # job pages opened per agency to see whether a role is filled
-FILLED = (r"(?i)(?:position|role|job|vacancy|opportunity) (?:is |has been )?(?:now )?(?:filled|closed)"
-          r"|(?:is|has been) now filled|no longer (?:accepting|available|open)|applications (?:are |have )?(?:now )?closed"
-          r"|this (?:job|position|role|vacancy) (?:has )?(?:closed|expired)")
+FILLED = sources.FILLED
 PAUSE_SECONDS = 1.5  # between agencies, to be gentle on their sites
 
 CAREERS_WORDS = r"\bcareers?\b|\bjobs?\b|join[- ]?(?:us|the[- ]team|our[- ]team)|work[- ](?:with|for)[- ]us|vacanc|we'?re[- ]hiring|open[- ]roles|opportunities"
