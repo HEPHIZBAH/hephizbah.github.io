@@ -145,3 +145,9 @@ footer { color: var(--ink-2); font-size: 13px; padding: 32px 0 40px; }
 .b.r-positive { background: var(--green-soft); color: var(--green); border-color: transparent; }
 .b.r-sent { background: var(--blue-soft); color: var(--blue-dark); border-color: transparent; }
 .b.r-closed { background: var(--red-soft); color: var(--red); border-color: transparent; }
+
+/* Directory paging and bulk upload */
+.more { margin: 14px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#importPanel h3 { margin: 18px 0 6px; font-size: 16px; }
+#importPanel ol { margin: 0 0 10px 18px; padding: 0; }
+#importPanel code { font-size: 13px; }

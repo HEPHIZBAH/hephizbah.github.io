@@ -1,4 +1,4 @@
-"""Agency Finder: daily check of the agencies in agency/agency-data.js.
+"""Agency Finder: checks the agencies in agency/agency-data.js and the shared list data/agency-list.json.
 
 For each agency it:
   1. opens the website (if robots.txt allows) and confirms the agency's name appears there;
@@ -9,7 +9,9 @@ For each agency it:
   4. adds jobs the Job Finder already collected from that agency.
 
 Writes ../data/agency-status.json. Nothing is guessed: anything not found stays empty.
-Agencies you add in the browser aren't checked here; they live only in your browser.
+Agencies you add or upload in the browser are checked once they're in the shared list.
+Each run checks up to MAX_PER_RUN agencies (never-checked ones first, then the longest ago),
+so a long list is covered over several runs. Earlier results are kept for the rest.
 
 Run:  python agency_monitor.py
 """
@@ -18,6 +20,7 @@ import json
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -31,6 +34,9 @@ ROOT = HERE.parent
 OUT = ROOT / "data" / "agency-status.json"
 JOBS = ROOT / "data" / "jobs.json"
 SEED_FILE = ROOT / "agency" / "agency-data.js"
+SHARED_FILE = ROOT / "data" / "agency-list.json"
+MAX_PER_RUN = 150  # agencies checked per run; the rest keep their last result
+WORKERS = 6        # websites checked side by side (each is a different agency's site)
 FMT = "%Y-%m-%dT%H:%M:%SZ"
 KEEP_GONE_DAYS = 30
 MAX_POSTED_DAYS = 120  # a listing posted longer ago than this is a standing pool or a forgotten ad, not a live opening
@@ -82,6 +88,40 @@ def load_seed(path=SEED_FILE):
     if not found:
         raise ValueError("Couldn't find the SEED list in agency-data.js")
     return json.loads(found.group(1))
+
+
+def host(url):
+    h = urlparse(url or "").hostname or ""
+    return h.lower().removeprefix("www.")
+
+
+def load_shared(path=SHARED_FILE):
+    """Agencies added beyond the 40 starting ones (uploaded on the Agency Finder page). [] when there's no list."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    rows = data.get("agencies", []) if isinstance(data, dict) else []
+    return [r for r in rows if isinstance(r, dict) and r.get("id") and r.get("name") and str(r.get("website", "")).startswith("http")]
+
+
+def load_agencies():
+    """The starting agencies plus the shared list, each website once."""
+    out, hosts, ids = [], set(), set()
+    for a in load_seed() + load_shared():
+        h = host(a.get("website"))
+        if not h or h in hosts or a["id"] in ids:
+            continue
+        hosts.add(h); ids.add(a["id"])
+        out.append(a)
+    return out
+
+
+def pick_batch(agencies, previous, limit=MAX_PER_RUN):
+    """Never-checked agencies first (in list order), then the ones checked longest ago."""
+    order = sorted(range(len(agencies)), key=lambda i: (agencies[i]["id"] in previous,
+                                                        (previous.get(agencies[i]["id"]) or {}).get("checked_at", ""), i))
+    return [agencies[i] for i in order[:limit]]
 
 
 def compact(s):
@@ -324,8 +364,10 @@ def from_job_finder(agencies):
     return out
 
 
-def merge_vacancies(old, agencies, results, found_by_agency, t):
-    """Keeps first-seen dates, marks jobs that disappeared, and drops them after KEEP_GONE_DAYS."""
+def merge_vacancies(old, agencies, results, found_by_agency, t, checked=None):
+    """Keeps first-seen dates, marks jobs that disappeared, and drops them after KEEP_GONE_DAYS.
+    checked: ids of the agencies checked this run (None means all). Others keep their vacancies as they were."""
+    known = {a["id"] for a in agencies}
     prev = {v["id"]: v for v in old}
     seen_titles = {}
     out = {}
@@ -355,7 +397,10 @@ def merge_vacancies(old, agencies, results, found_by_agency, t):
             }
             seen_titles[name_key] = i
     for i, p in prev.items():
-        if i in out or too_old(p.get("datePosted"), t):
+        if i in out or too_old(p.get("datePosted"), t) or p.get("agencyId") not in known:
+            continue
+        if checked is not None and p["agencyId"] not in checked:
+            out[i] = p  # not looked at this run
             continue
         res = results.get(p["agencyId"], {})
         checked_ok = bool(res.get("careers_url")) and res.get("site_ok") and not res.get("carried_over")
@@ -367,19 +412,26 @@ def merge_vacancies(old, agencies, results, found_by_agency, t):
     return sorted(ordered, key=lambda v: v["status"] != "Listed")                   # ...listed before gone
 
 
+def check_one(agency, t):
+    res, listings = check_agency(agency, t)
+    time.sleep(PAUSE_SECONDS)  # gentle on the agency's site before this worker moves on
+    return res, listings
+
+
 def run():
     t = now()
-    agencies = load_seed()
+    agencies = load_agencies()
     try:
         old = json.loads(OUT.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         old = {}
-    results, found = {}, {}
     previous = old.get("agencies", {})
-    for n, a in enumerate(agencies):
-        if n:
-            time.sleep(PAUSE_SECONDS)
-        res, listings = check_agency(a, t)
+    batch = pick_batch(agencies, previous)
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        done = list(pool.map(lambda a: check_one(a, t), batch))
+    results = {a["id"]: previous[a["id"]] for a in agencies if a["id"] in previous}  # earlier results for the rest
+    found = {}
+    for a, (res, listings) in zip(batch, done):
         before = previous.get(a["id"])
         if not res["site_ok"] and before and before.get("site_ok"):
             # a site that didn't respond today keeps its last good result, clearly dated
@@ -391,12 +443,16 @@ def run():
               + (f" - {res['note']}" if res["note"] else ""))
     for aid, extra in from_job_finder(agencies).items():
         found.setdefault(aid, []).extend(extra)
-    if not any(r["site_ok"] for r in results.values()):
+    if batch and not any(results[a["id"]]["site_ok"] for a in batch):
         sys.exit("No agency website could be opened. Kept the previous results.")
-    vacancies = merge_vacancies(old.get("vacancies", []), agencies, results, found, t)
+    checked = {a["id"] for a in batch}
+    vacancies = merge_vacancies(old.get("vacancies", []), agencies, results, found, t, checked)
     data = {
         "generated_at": stamp(t),
         "summary": {
+            "agencies_total": len(agencies),
+            "checked_this_run": len(batch),
+            "never_checked": sum(1 for a in agencies if a["id"] not in results),
             "agencies_checked": sum(1 for r in results.values() if r["site_ok"]),
             "names_confirmed": sum(1 for r in results.values() if r["name_confirmed"]),
             "careers_pages": sum(1 for r in results.values() if r["careers_url"]),
@@ -407,7 +463,8 @@ def run():
     }
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     s = data["summary"]
-    print(f"Checked {s['agencies_checked']} of {len(agencies)} websites, {s['names_confirmed']} names confirmed, "
+    print(f"Checked {len(batch)} of {len(agencies)} agencies this run ({s['never_checked']} never checked yet). "
+          f"{s['agencies_checked']} websites opened, {s['names_confirmed']} names confirmed, "
           f"{s['careers_pages']} careers pages, {s['vacancies_listed']} vacancies listed.")
 
 
