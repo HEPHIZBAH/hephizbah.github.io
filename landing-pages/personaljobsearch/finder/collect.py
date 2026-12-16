@@ -154,15 +154,21 @@ def date_undated(found, meta, t):
         known[name] = known[name][-1000:]
 
 
-def drop_closed(jobs, limit=60):
-    """Removes Himalayas jobs that Himalayas says have closed. Other sources drop out when they leave the feed."""
-    out, checked = [], 0
+def drop_closed(jobs, limit=80):
+    """Removes Himalayas jobs that Himalayas says have closed (410) or no longer exist (404).
+    If most checks come back 404, the address format has probably changed, so only 410s are trusted."""
+    codes = {}
     for j in jobs:
-        if "himalayas.app/" in j["url"] and checked < limit:
-            checked += 1
-            if not sources.himalayas_open(j["url"]):
-                print(f"Closed: {j['title']} ({j['company']})")
-                continue
+        if "himalayas.app/" in j["url"] and len(codes) < limit:
+            codes[j["id"] if "id" in j else j["url"]] = sources.himalayas_status(j["url"])
+    answered = [c for c in codes.values() if c]
+    trust_404 = answered and sum(c == 404 for c in answered) <= len(answered) / 2
+    gone = {k for k, c in codes.items() if c == 410 or (c == 404 and trust_404)}
+    out = []
+    for j in jobs:
+        if (j["id"] if "id" in j else j["url"]) in gone:
+            print(f"Closed: {j['title']} ({j['company']})")
+            continue
         out.append(j)
     return out
 

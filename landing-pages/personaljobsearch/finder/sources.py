@@ -134,16 +134,15 @@ def himalayas(query, country="", pages=1):
             for j in items]
 
 
-def himalayas_open(url):
-    """False when Himalayas says a job has closed (HTTP 410). True when open or when we can't tell."""
+def himalayas_status(url):
+    """Himalayas' own answer for one job: 200 open, 410 closed, 404 not found, or None when it isn't a Himalayas job or can't be reached."""
     m = re.search(r"himalayas\.app/companies/([^/]+)/jobs/([^/?#]+)", url or "")
     if not m:
-        return True
+        return None
     try:
-        r = requests.get(f"https://himalayas.app/jobs/api/companies/{m[1]}/jobs/{m[2]}", headers=UA, timeout=20)
-        return r.status_code != 410
+        return requests.get(f"https://himalayas.app/jobs/api/companies/{m[1]}/jobs/{m[2]}", headers=UA, timeout=20).status_code
     except requests.RequestException:
-        return True
+        return None
 
 
 def jobicy(tags):

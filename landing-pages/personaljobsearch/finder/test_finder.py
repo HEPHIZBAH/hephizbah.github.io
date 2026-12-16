@@ -306,15 +306,16 @@ class NewSources(unittest.TestCase):
         self.assertEqual(got[0]["location"], "Worldwide")
 
     def test_closed_himalayas_jobs_dropped(self):
-        jobs = [{"url": "https://himalayas.app/companies/a/jobs/x", "title": "A", "company": "A"},
-                {"url": "https://himalayas.app/companies/b/jobs/y", "title": "B", "company": "B"},
-                {"url": "https://jobicy.com/jobs/1", "title": "C", "company": "C"}]
-        codes = {"x": 410, "y": 200}
+        jobs = [{"url": f"https://himalayas.app/companies/a/jobs/{k}", "title": k, "company": "A"} for k in ("x", "y", "z")]
+        jobs.append({"url": "https://jobicy.com/jobs/1", "title": "C", "company": "C"})
+        codes = {"x": 410, "y": 200, "z": 404}
         def fake(url, **kw):
             return mock.Mock(status_code=codes[url.rsplit("/", 1)[1]])
         with mock.patch.object(sources.requests, "get", side_effect=fake):
-            self.assertEqual([j["title"] for j in collect.drop_closed(jobs)], ["B", "C"])
-
+            self.assertEqual([j["title"] for j in collect.drop_closed(jobs)], ["y", "C"])
+        codes.update(y=404)  # mostly 404s: the address format changed, so only trust 410
+        with mock.patch.object(sources.requests, "get", side_effect=fake):
+            self.assertEqual([j["title"] for j in collect.drop_closed(jobs)], ["y", "z", "C"])
 
 if __name__ == "__main__":
     unittest.main()
