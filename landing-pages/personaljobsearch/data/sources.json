@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T09:32:05Z",
+ "generated_at": "2026-12-16T09:44:22Z",
  "sources": [
   {
    "name": "WordPress Jobs",
@@ -14,25 +14,12 @@
    "note": null,
    "extra": null,
    "ats": null,
+   "abroad": null,
    "ok": true,
    "failed": false,
    "listings": 8,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 1
-  },
-  {
-   "name": "WPJobs.com",
-   "website": "https://wpjobs.com",
-   "market": "Remote",
-   "type": "WordPress job board",
-   "collection": "search",
-   "domains": [
-    "wpjobs.com"
-   ],
-   "site_search": null,
-   "note": null,
-   "extra": null,
-   "ats": null
   },
   {
    "name": "Indeed US",
@@ -46,7 +33,8 @@
    "site_search": "https://www.indeed.com/jobs?q={q}&l=Remote&sort=date&fromage={days}",
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "LinkedIn Jobs",
@@ -60,7 +48,8 @@
    "site_search": "https://www.linkedin.com/jobs/search/?keywords={q}&location={loc}&f_WT=2&f_TPR=r{secs}",
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": null
   },
   {
    "name": "Glassdoor",
@@ -74,7 +63,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "ZipRecruiter",
@@ -88,7 +78,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Dice",
@@ -102,7 +93,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Built In",
@@ -116,7 +108,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Wellfound",
@@ -130,7 +123,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": null
   },
   {
    "name": "FlexJobs",
@@ -144,7 +138,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Authentic Jobs",
@@ -158,7 +153,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "CareerBuilder",
@@ -172,7 +168,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Monster",
@@ -186,7 +183,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "SimplyHired",
@@ -200,7 +198,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "TechFetch",
@@ -214,7 +213,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Arc",
@@ -228,7 +228,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": null
   },
   {
    "name": "Indeed UK",
@@ -242,22 +243,23 @@
    "site_search": "https://uk.indeed.com/jobs?q={q}&l=Remote&sort=date&fromage={days}",
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Reed",
    "website": "https://www.reed.co.uk",
    "market": "UK",
    "type": "UK job site",
-   "collection": "key",
+   "collection": "search",
    "domains": [
     "reed.co.uk"
    ],
    "site_search": null,
-   "note": null,
+   "note": "UK jobs, so search links only. Its free API can be turned on in config.yaml (reed_queries) if you ever want it.",
    "extra": null,
    "ats": null,
-   "vacancies": 0
+   "abroad": false
   },
   {
    "name": "Totaljobs",
@@ -271,7 +273,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "CV-Library",
@@ -285,7 +288,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "CWJobs",
@@ -299,7 +303,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Technojobs",
@@ -313,7 +318,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Jobsite",
@@ -327,7 +333,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Adzuna UK",
@@ -341,7 +348,8 @@
    "site_search": null,
    "note": "Its free API allows only 25 test calls, so search links only.",
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "JobServe",
@@ -355,7 +363,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "WorkInStartups",
@@ -369,7 +378,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "Welcome to the Jungle",
@@ -383,7 +393,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
   },
   {
    "name": "GOV.UK Find a Job",
@@ -397,7 +408,38 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": false
+  },
+  {
+   "name": "Upwork",
+   "website": "https://www.upwork.com",
+   "market": "Global",
+   "type": "Freelance marketplace",
+   "collection": "search",
+   "domains": [
+    "upwork.com/freelance-jobs"
+   ],
+   "site_search": "https://www.upwork.com/nx/search/jobs/?q={q}&sort=recency",
+   "note": "Contract and part-time work from clients worldwide, paid in USD. Good for email templates, funnels and WordPress fixes.",
+   "extra": null,
+   "ats": null,
+   "abroad": null
+  },
+  {
+   "name": "Contra",
+   "website": "https://contra.com",
+   "market": "Global",
+   "type": "Freelance marketplace",
+   "collection": "search",
+   "domains": [
+    "contra.com"
+   ],
+   "site_search": null,
+   "note": "Commission-free freelance work, mostly US and European clients.",
+   "extra": null,
+   "ats": null,
+   "abroad": null
   },
   {
    "name": "We Work Remotely",
@@ -412,10 +454,11 @@
    "note": null,
    "extra": null,
    "ats": null,
+   "abroad": null,
    "ok": true,
    "failed": false,
-   "listings": 510,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "listings": 1893,
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 0
   },
   {
@@ -431,10 +474,11 @@
    "note": null,
    "extra": null,
    "ats": null,
+   "abroad": null,
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 0
   },
   {
@@ -450,6 +494,7 @@
    "note": "Read every 6 hours, as it asks.",
    "extra": null,
    "ats": null,
+   "abroad": null,
    "ok": true,
    "failed": false,
    "listings": 11,
@@ -468,7 +513,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": null
   },
   {
    "name": "Working Nomads",
@@ -483,10 +529,11 @@
    "note": null,
    "extra": null,
    "ats": null,
+   "abroad": null,
    "ok": true,
    "failed": false,
    "listings": 25,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 0
   },
   {
@@ -501,7 +548,8 @@
    "site_search": null,
    "note": null,
    "extra": null,
-   "ats": null
+   "ats": null,
+   "abroad": null
   },
   {
    "name": "Himalayas",
@@ -516,10 +564,11 @@
    "note": "Dates a listing by its last update, usually the posting date.",
    "extra": null,
    "ats": null,
+   "abroad": null,
    "ok": true,
    "failed": false,
-   "listings": 100,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "listings": 167,
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 3
   },
   {
@@ -536,9 +585,10 @@
    "note": null,
    "extra": null,
    "ats": "greenhouse",
+   "abroad": null,
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 0
   },
   {
@@ -554,9 +604,10 @@
    "note": null,
    "extra": null,
    "ats": "lever",
+   "abroad": null,
    "boards_read": 1,
    "listings": 116,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 0
   },
   {
@@ -572,9 +623,10 @@
    "note": null,
    "extra": null,
    "ats": "ashby",
+   "abroad": null,
    "boards_read": 1,
    "listings": 61,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 0
   },
   {
@@ -590,9 +642,10 @@
    "note": null,
    "extra": null,
    "ats": "workable",
+   "abroad": null,
    "boards_read": 1,
    "listings": 14,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 0
   },
   {
@@ -608,9 +661,10 @@
    "note": null,
    "extra": null,
    "ats": "smartrecruiters",
+   "abroad": null,
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 0
   },
   {
@@ -626,10 +680,11 @@
    "note": null,
    "extra": true,
    "ats": null,
+   "abroad": null,
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "vacancies": 1
   }
  ],
@@ -639,7 +694,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 14,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": "workable",
    "vacancies": 0
   },
@@ -648,7 +703,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -657,7 +712,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -666,7 +721,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 10,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -675,7 +730,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -684,7 +739,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 7,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -693,7 +748,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -702,7 +757,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -711,7 +766,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": null,
    "vacancies": 0
   },
@@ -720,7 +775,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 116,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": "lever",
    "vacancies": 0
   },
@@ -729,7 +784,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 61,
-   "checked_at": "2026-12-16T09:32:05Z",
+   "checked_at": "2026-12-16T09:44:22Z",
    "ats": "ashby",
    "vacancies": 0
   }

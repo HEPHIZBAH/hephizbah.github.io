@@ -1,9 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-16T09:32:05Z",
+  "generated_at": "2026-12-16T09:44:22Z",
   "remotive_at": "2026-12-16T09:07:32Z",
-  "listings_checked": 1059,
-  "matches": 2,
+  "listings_checked": 2509,
   "undated_seen": {
    "XWP": [
     "ec364cf3a186"
@@ -49,47 +48,45 @@
     "company": "Think Ahead",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:32:05Z"
+    "last_found": "2026-12-16T09:44:22Z"
    },
    "ashby:1password": {
     "company": "1Password",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T09:32:05Z"
+    "last_found": "2026-12-16T09:44:22Z"
+   },
+   "greenhouse:bloomreach": {
+    "company": "Bloomreach",
+    "first_found": "2026-12-16T09:44:22Z",
+    "fails": 0,
+    "last_found": "2026-12-16T09:44:22Z"
+   },
+   "workable:getellipsis": {
+    "company": "Ellipsis®",
+    "first_found": "2026-12-16T09:44:22Z",
+    "fails": 0,
+    "last_found": "2026-12-16T09:44:22Z"
+   },
+   "workable:chirocat": {
+    "company": "ChiroCat",
+    "first_found": "2026-12-16T09:44:22Z",
+    "fails": 0,
+    "last_found": "2026-12-16T09:44:22Z"
+   },
+   "ashby:solidgate": {
+    "company": "Solidgate",
+    "first_found": "2026-12-16T09:44:22Z",
+    "fails": 0,
+    "last_found": "2026-12-16T09:44:22Z"
    }
   },
   "vacancies": 5,
   "duplicates_merged": 0,
-  "max_age_days": 7
+  "max_age_days": 7,
+  "open_to_you": 2
  },
  "jobs": [
-  {
-   "title": "Drupal Web Developer",
-   "company": "FedWriters",
-   "url": "https://himalayas.app/companies/fedwriters/jobs/drupal-web-developer?utm_source=api",
-   "location": "United States",
-   "type": "Full Time",
-   "pay": "PAY NOT LISTED",
-   "label": "RESTRICTED",
-   "markets": [
-    "US"
-   ],
-   "skills": [
-    "PHP",
-    "Web Developer"
-   ],
-   "contract": true,
-   "summary": "Overview Join our team as a Drupal Developer and support the National Institute of Corrections (NIC) by building and publishing on its national Drupal website, nicic.gov. You will create pages, forms and features, test for accessibility…",
-   "source": "Himalayas",
-   "source_url": "https://himalayas.app",
-   "ats": "",
-   "posted": "2026-12-15T22:30:33Z",
-   "dated": true,
-   "wordpress_board": false,
-   "id": "24d91754e304",
-   "first_seen": "2026-12-16T09:07:32Z",
-   "last_seen": "2026-12-16T09:32:05Z"
-  },
   {
    "title": "Senior WordPress Developer & UX/UI Designer (Part-time)",
    "company": "Not stated",
@@ -97,7 +94,7 @@
    "location": "Remote",
    "type": "Not stated",
    "pay": "PAY NOT LISTED",
-   "label": "OPEN",
+   "label": "RESTRICTED",
    "tags": [
     "WordPress",
     "Hosting & DNS",
@@ -110,14 +107,16 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-16T09:32:05Z",
+   "last_seen": "2026-12-16T09:44:22Z",
    "markets": [
-    "Worldwide"
+    "Unclear"
    ],
    "skills": [
     "WordPress Developer",
     "PHP",
-    "Hosting & DNS"
+    "Hosting & DNS",
+    "Webflow",
+    "Landing pages & funnels"
    ],
    "contract": true,
    "ats": "",
@@ -141,7 +140,7 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-16T09:32:05Z",
+   "last_seen": "2026-12-16T09:44:22Z",
    "wordpress_board": false,
    "markets": [
     "Europe"
@@ -153,36 +152,6 @@
    "contract": false,
    "ats": "",
    "dated": true
-  },
-  {
-   "title": "Marketing Web Developer",
-   "company": "Clubessential",
-   "url": "https://himalayas.app/companies/clubessential/jobs/marketing-web-developer?utm_source=api",
-   "location": "United States",
-   "type": "Full Time",
-   "pay": "PAY NOT LISTED",
-   "label": "RESTRICTED",
-   "markets": [
-    "US"
-   ],
-   "skills": [
-    "WordPress Developer",
-    "PHP",
-    "Web Developer",
-    "WordPress Maintenance",
-    "Hosting & DNS"
-   ],
-   "contract": false,
-   "summary": "Xplor Technologies powers the experiences at the heart of everyday life. Through modern vertical software, embedded payments, and AI-powered capabilities, we help businesses in fitness, recreation, golf and club, field services, laundry,…",
-   "source": "Himalayas",
-   "source_url": "https://himalayas.app",
-   "ats": "",
-   "posted": "2026-12-12T11:28:17Z",
-   "dated": true,
-   "wordpress_board": false,
-   "id": "3de2f5bc557e",
-   "first_seen": "2026-12-14T19:19:24Z",
-   "last_seen": "2026-12-14T19:20:20Z"
   },
   {
    "title": "Web Developer",
@@ -212,6 +181,59 @@
    "id": "f011df9793fa",
    "first_seen": "2026-12-14T19:19:24Z",
    "last_seen": "2026-12-16T09:32:05Z"
+  },
+  {
+   "title": "Shopify Developer",
+   "company": "Hivex",
+   "url": "https://himalayas.app/companies/hivex/jobs/shopify-developer-8397197847?utm_source=api",
+   "location": "Worldwide",
+   "type": "Full Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [
+    "Shopify"
+   ],
+   "contract": false,
+   "summary": "We are looking for a talented and experienced Shopify Developer to join our innovative team and help develop cutting-edge mobile solutions that align with our commitment to excellence. Requirements: 2+ years of Shopify development,…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-11T16:42:18Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "1edfd610e7bb",
+   "first_seen": "2026-12-16T09:44:22Z",
+   "last_seen": "2026-12-16T09:44:22Z"
+  },
+  {
+   "title": "WordPress developer",
+   "company": "Hivex",
+   "url": "https://himalayas.app/companies/hivex/jobs/wordpress-developer-8192708368?utm_source=api",
+   "location": "Worldwide",
+   "type": "Part Time",
+   "pay": "PAY NOT LISTED",
+   "label": "OPEN",
+   "markets": [
+    "Worldwide"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "Website Support"
+   ],
+   "contract": true,
+   "summary": "We are looking for a talented and experienced Wordpress developer to join our creative team and contribute to the development of cutting-edge solutions that align with our commitment to excellence. ﻿ Requirements: ﻿﻿3+ years of ﻿experience…",
+   "source": "Himalayas",
+   "source_url": "https://himalayas.app",
+   "ats": "",
+   "posted": "2026-12-11T16:42:10Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "5d075dcc5c1b",
+   "first_seen": "2026-12-16T09:44:22Z",
+   "last_seen": "2026-12-16T09:44:22Z"
   }
  ]
 }
