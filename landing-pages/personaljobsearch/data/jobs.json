@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated_at": "2026-12-16T18:43:27Z",
-  "remotive_at": "2026-12-16T18:43:27Z",
-  "listings_checked": 2624,
+  "generated_at": "2026-12-18T07:24:27Z",
+  "remotive_at": "2026-12-18T07:24:27Z",
+  "listings_checked": 2551,
   "undated_seen": {
    "XWP": [
     "ec364cf3a186"
@@ -48,25 +48,25 @@
     "company": "Think Ahead",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T18:43:27Z"
+    "last_found": "2026-12-18T07:24:27Z"
    },
    "ashby:1password": {
     "company": "1Password",
     "first_found": "2026-12-14T19:19:24Z",
     "fails": 0,
-    "last_found": "2026-12-16T18:43:27Z"
+    "last_found": "2026-12-18T07:24:27Z"
    },
    "greenhouse:bloomreach": {
     "company": "Bloomreach",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T18:43:27Z"
+    "last_found": "2026-12-18T07:24:27Z"
    },
    "workable:getellipsis": {
     "company": "Ellipsis®",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T18:43:27Z"
+    "last_found": "2026-12-18T07:24:27Z"
    },
    "workable:chirocat": {
     "company": "ChiroCat",
@@ -78,18 +78,189 @@
     "company": "Solidgate",
     "first_found": "2026-12-16T09:44:22Z",
     "fails": 0,
-    "last_found": "2026-12-16T18:43:27Z"
+    "last_found": "2026-12-18T07:24:27Z"
    }
   },
-  "vacancies": 16,
+  "vacancies": 19,
   "duplicates_merged": 0,
   "max_age_days": 30,
   "open_to_you": 11,
-  "new_this_run": 1,
+  "new_this_run": 3,
   "needs_checking": 0,
-  "expired": 0
+  "expired": 1
  },
  "jobs": [
+  {
+   "title": "WordPress Developer Needed for Security Audit and Admin Permission Fix",
+   "company": "Not stated",
+   "url": "https://jobs.wordpress.net/job/wordpress-developer-needed-for-security-audit-and-admin-permission-fix/",
+   "location": "Remote",
+   "type": "Not stated",
+   "pay": "PAY NOT LISTED",
+   "label": "RESTRICTED",
+   "eligibility": "restricted",
+   "evidence": "Ad says: …Audit and Admin Permission Fix | | We are looking for an experienced U.S.-based WordPress developer to investigate and resolve security and user perm…",
+   "markets": [
+    "Unclear"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "PHP",
+    "WordPress Maintenance",
+    "Hosting & DNS"
+   ],
+   "categories": [
+    "WordPress",
+    "Hosting & website management"
+   ],
+   "employment": "Unclear",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 65,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: title has \"wordpress\"",
+    "Hosting & website management: ad mentions cpanel, hosting",
+    "Skills in the ad: WordPress Developer, PHP, WordPress Maintenance, Hosting & DNS",
+    "Limited to named countries",
+    "Pay not stated"
+   ],
+   "contract": false,
+   "summary": "We are looking for an experienced U.S.-based WordPress developer to investigate and resolve security and user permission issues affecting two existing WordPress websites. One website has an issue involving unnecessary or unauthorized…",
+   "source": "WordPress Jobs",
+   "source_url": "https://jobs.wordpress.net",
+   "ats": "",
+   "posted": "2026-12-18T06:30:38Z",
+   "dated": true,
+   "wordpress_board": true,
+   "id": "3b800f12402f",
+   "first_seen": "2026-12-18T07:24:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-18T07:24:27Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "The application page opened and doesn't say the job has closed.",
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
+  },
+  {
+   "title": "Website developer freelancer",
+   "company": "Not stated",
+   "url": "https://jobs.wordpress.net/job/website-developer-freelancer/",
+   "location": "Remote",
+   "type": "Not stated",
+   "pay": "PAY NOT LISTED",
+   "label": "CHECK",
+   "eligibility": "unclear",
+   "evidence": "The ad doesn't say who can apply.",
+   "markets": [
+    "Unclear"
+   ],
+   "skills": [
+    "WordPress Developer",
+    "PHP",
+    "Web Developer",
+    "WordPress Maintenance",
+    "Hosting & DNS"
+   ],
+   "categories": [
+    "WordPress",
+    "Frontend & web",
+    "Hosting & website management"
+   ],
+   "employment": "Freelance",
+   "seniority": "Unclear",
+   "currency": "",
+   "pay_confidence": "not stated",
+   "match_score": 78,
+   "match_reasons": [
+    "Title matches your skills directly",
+    "WordPress: ad mentions wordpress",
+    "Frontend & web: title has \"website developer\"",
+    "Hosting & website management: ad mentions hosting, server management",
+    "Skills in the ad: WordPress Developer, PHP, Web Developer, WordPress Maintenance, Hosting & DNS",
+    "Doesn't say who can apply",
+    "Pay not stated"
+   ],
+   "contract": true,
+   "summary": "Location: Niagara Region, Ontario (remote candidates considered) Type: Paid contract with ongoing monthly work I’m the owner of Vinyl-Fencing.ca, an established Niagara-based business operating since 1992. I’m looking for a motivated,…",
+   "source": "WordPress Jobs",
+   "source_url": "https://jobs.wordpress.net",
+   "ats": "",
+   "posted": "2026-12-18T06:22:35Z",
+   "dated": true,
+   "wordpress_board": true,
+   "id": "cb489d336a91",
+   "first_seen": "2026-12-18T07:24:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-18T07:24:27Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "The application page opened and doesn't say the job has closed.",
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
+  },
+  {
+   "title": "Senior Web Operations Manager",
+   "company": "1Password",
+   "url": "https://jobs.ashbyhq.com/1password/49316b02-470a-4c35-be77-f530a7ffc403",
+   "location": "Remote (United States | Canada)",
+   "type": "FullTime",
+   "pay": "USD (see listing)",
+   "label": "RESTRICTED",
+   "eligibility": "restricted",
+   "evidence": "Ad says: …quantitative insights with customer feedback and usability research. USA-based roles only: The annual base salary for this role is between $122,000…",
+   "markets": [
+    "US"
+   ],
+   "skills": [],
+   "categories": [
+    "Frontend & web",
+    "Hosting & website management"
+   ],
+   "employment": "Full-time",
+   "seniority": "Senior",
+   "currency": "USD",
+   "pay_confidence": "mentioned in the ad",
+   "match_score": 35,
+   "match_reasons": [
+    "General web title, and the ad mentions your tools",
+    "Frontend & web: ad mentions css, html",
+    "Hosting & website management: title has \"web operations\"",
+    "Limited to named countries",
+    "Pay in USD mentioned in the ad"
+   ],
+   "contract": true,
+   "summary": "1Password is growing. We’ve surpassed $500M in ARR and we’re continuing to accelerate, earning a spot on the Forbes Cloud 100 for four years in a row and teaming up with iconic partners like Oracle Red Bull Racing. About 1Password At…",
+   "source": "1Password",
+   "source_url": "",
+   "ats": "ashby",
+   "posted": "2026-12-17T14:44:43Z",
+   "dated": true,
+   "wordpress_board": false,
+   "id": "4e57c44bc995",
+   "first_seen": "2026-12-18T07:24:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
+   "status_history": [
+    {
+     "status": "verified",
+     "at": "2026-12-18T07:24:27Z"
+    }
+   ],
+   "verification": "verified",
+   "verification_note": "The application page opened and doesn't say the job has closed.",
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
+  },
   {
    "title": "Senior WordPress Developer & UX/UI Designer (Part-time)",
    "company": "Not stated",
@@ -110,7 +281,7 @@
    "wordpress_board": true,
    "id": "d86db946385f",
    "first_seen": "2026-12-14T17:54:34Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "markets": [
     "Unclear"
    ],
@@ -159,8 +330,8 @@
    ],
    "verification": "verified",
    "verification_note": "The application page opened and doesn't say the job has closed.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "Senior PHP/Wordpress Developer",
@@ -180,7 +351,7 @@
    "posted": "2026-12-14T03:20:46Z",
    "id": "3754582e8bb6",
    "first_seen": "2026-12-14T17:09:39Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "wordpress_board": false,
    "markets": [
     "Europe"
@@ -219,8 +390,8 @@
    ],
    "verification": "verified",
    "verification_note": "The application page opened and doesn't say the job has closed.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "Web Developer",
@@ -258,8 +429,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "Shopify Developer",
@@ -285,7 +456,7 @@
    "wordpress_board": false,
    "id": "1edfd610e7bb",
    "first_seen": "2026-12-16T09:44:22Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "worldwide",
    "evidence": "Location: \"Worldwide\"",
    "categories": [
@@ -311,8 +482,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "WordPress developer",
@@ -339,7 +510,7 @@
    "wordpress_board": false,
    "id": "5d075dcc5c1b",
    "first_seen": "2026-12-16T09:44:22Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "worldwide",
    "evidence": "Location: \"Worldwide\"",
    "categories": [
@@ -367,8 +538,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "WordPress & Elementor Developer for VPS Hosting Website",
@@ -398,7 +569,7 @@
    "wordpress_board": true,
    "id": "226e61b5c6c1",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "unclear",
    "evidence": "The ad doesn't say who can apply.",
    "categories": [
@@ -428,8 +599,8 @@
    ],
    "verification": "verified",
    "verification_note": "The application page opened and doesn't say the job has closed.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "Senior Webflow Developer",
@@ -456,7 +627,7 @@
    "wordpress_board": false,
    "id": "a9a45f8da51a",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "worldwide",
    "evidence": "Location: \"Worldwide\"",
    "categories": [
@@ -486,8 +657,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "I-CPT-0001 PHP Developer (WordPress)",
@@ -515,7 +686,7 @@
    "wordpress_board": false,
    "id": "5c2be47a2568",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "worldwide",
    "evidence": "Location: \"Worldwide\"",
    "categories": [
@@ -543,8 +714,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "CRO-Focused Web Designer",
@@ -571,7 +742,7 @@
    "wordpress_board": false,
    "id": "e0e96540c0bf",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "worldwide",
    "evidence": "Location: \"Worldwide\"",
    "categories": [
@@ -597,8 +768,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "Shopify Developer",
@@ -624,7 +795,7 @@
    "wordpress_board": false,
    "id": "3d52c5fe070f",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "worldwide",
    "evidence": "Location: \"Worldwide\"",
    "categories": [
@@ -650,8 +821,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "WordPress Theme & Plugin Developer",
@@ -700,11 +871,15 @@
     {
      "status": "verified",
      "at": "2026-12-16T11:56:12Z"
+    },
+    {
+     "status": "expired",
+     "at": "2026-12-18T07:24:27Z"
     }
    ],
-   "verification": "verified",
-   "verification_note": "The application page opened and doesn't say the job has closed.",
-   "last_checked": "2026-12-16T11:56:12Z",
+   "verification": "expired",
+   "verification_note": "The page is gone (HTTP 404).",
+   "last_checked": "2026-12-18T07:24:27Z",
    "last_active": "2026-12-16T11:56:12Z"
   },
   {
@@ -749,7 +924,7 @@
    "wordpress_board": false,
    "id": "406f59ea44af",
    "first_seen": "2026-12-16T18:43:27Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "status_history": [
     {
      "status": "verified",
@@ -758,8 +933,8 @@
    ],
    "verification": "verified",
    "verification_note": "The application page opened and doesn't say the job has closed.",
-   "last_checked": "2026-12-16T18:43:27Z",
-   "last_active": "2026-12-16T18:43:27Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "WordPress Developer",
@@ -788,7 +963,7 @@
    "wordpress_board": false,
    "id": "2a1a8fa457cc",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "restricted",
    "evidence": "Ad says: WordPress Developer | USA Only | Headquarters: United States URL: https://sitecare.com ROLE OVERVIEW…",
    "categories": [
@@ -816,8 +991,8 @@
    ],
    "verification": "verified",
    "verification_note": "The application page opened and doesn't say the job has closed.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "Webflow Developer",
@@ -843,7 +1018,7 @@
    "wordpress_board": false,
    "id": "bb251423a616",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "worldwide",
    "evidence": "Location: \"Worldwide\"",
    "categories": [
@@ -871,8 +1046,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "Web Designer",
@@ -896,7 +1071,7 @@
    "wordpress_board": false,
    "id": "ff696f020a23",
    "first_seen": "2026-12-16T09:46:35Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "eligibility": "worldwide",
    "evidence": "Location: \"Worldwide\"",
    "categories": [
@@ -921,8 +1096,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   },
   {
    "title": "Website Designer (Nigeria)",
@@ -962,7 +1137,7 @@
    "wordpress_board": false,
    "id": "7682338a10ee",
    "first_seen": "2026-12-16T11:56:12Z",
-   "last_seen": "2026-12-16T18:43:27Z",
+   "last_seen": "2026-12-18T07:24:27Z",
    "status_history": [
     {
      "status": "verified",
@@ -971,8 +1146,8 @@
    ],
    "verification": "verified",
    "verification_note": "Himalayas says the job is open.",
-   "last_checked": "2026-12-16T11:56:12Z",
-   "last_active": "2026-12-16T11:56:12Z"
+   "last_checked": "2026-12-18T07:24:27Z",
+   "last_active": "2026-12-18T07:24:27Z"
   }
  ]
 }
