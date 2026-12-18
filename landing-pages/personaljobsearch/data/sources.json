@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T07:24:27Z",
+ "generated_at": "2026-12-18T18:27:19Z",
  "sources": [
   {
    "name": "WordPress Jobs",
@@ -18,7 +18,7 @@
    "ok": true,
    "failed": false,
    "listings": 9,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "last_error": "",
    "vacancies": 5
   },
@@ -458,8 +458,8 @@
    "abroad": null,
    "ok": true,
    "failed": false,
-   "listings": 1818,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 1807,
+   "checked_at": "2026-12-18T18:27:19Z",
    "last_error": "",
    "vacancies": 1
   },
@@ -480,7 +480,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "last_error": "",
    "vacancies": 0
   },
@@ -500,8 +500,8 @@
    "abroad": null,
    "ok": true,
    "failed": false,
-   "listings": 12,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 13,
+   "checked_at": "2026-12-18T18:27:19Z",
    "last_error": "",
    "vacancies": 1
   },
@@ -536,8 +536,8 @@
    "abroad": null,
    "ok": true,
    "failed": false,
-   "listings": 25,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 24,
+   "checked_at": "2026-12-18T18:27:19Z",
    "last_error": "",
    "vacancies": 0
   },
@@ -572,8 +572,8 @@
    "abroad": null,
    "ok": true,
    "failed": false,
-   "listings": 165,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 164,
+   "checked_at": "2026-12-18T18:27:19Z",
    "last_error": "",
    "vacancies": 10
   },
@@ -593,8 +593,8 @@
    "ats": "greenhouse",
    "abroad": null,
    "boards_read": 1,
-   "listings": 52,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 53,
+   "checked_at": "2026-12-18T18:27:19Z",
    "vacancies": 0
   },
   {
@@ -612,8 +612,8 @@
    "ats": "lever",
    "abroad": null,
    "boards_read": 1,
-   "listings": 116,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 115,
+   "checked_at": "2026-12-18T18:27:19Z",
    "vacancies": 0
   },
   {
@@ -632,7 +632,7 @@
    "abroad": null,
    "boards_read": 2,
    "listings": 113,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "vacancies": 1
   },
   {
@@ -651,7 +651,7 @@
    "abroad": null,
    "boards_read": 3,
    "listings": 16,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "vacancies": 0
   },
   {
@@ -670,7 +670,7 @@
    "abroad": null,
    "boards_read": 0,
    "listings": 0,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "vacancies": 0
   },
   {
@@ -690,7 +690,7 @@
    "ok": true,
    "failed": false,
    "listings": 100,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "last_error": "",
    "vacancies": 1
   }
@@ -701,7 +701,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 14,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": "workable",
    "vacancies": 0
   },
@@ -710,7 +710,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": null,
    "vacancies": 0
   },
@@ -719,7 +719,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": null,
    "vacancies": 0
   },
@@ -727,8 +727,8 @@
    "name": "WebDevStudios",
    "ok": 1,
    "failed": 0,
-   "listings": 10,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 9,
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": null,
    "vacancies": 0
   },
@@ -737,7 +737,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": null,
    "vacancies": 0
   },
@@ -746,7 +746,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 7,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": null,
    "vacancies": 0
   },
@@ -755,7 +755,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": null,
    "vacancies": 0
   },
@@ -764,7 +764,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 3,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": null,
    "vacancies": 0
   },
@@ -773,7 +773,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 0,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": null,
    "vacancies": 0
   },
@@ -781,8 +781,8 @@
    "name": "Think Ahead",
    "ok": 1,
    "failed": 0,
-   "listings": 116,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 115,
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": "lever",
    "vacancies": 0
   },
@@ -790,8 +790,8 @@
    "name": "1Password",
    "ok": 1,
    "failed": 0,
-   "listings": 59,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 60,
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": "ashby",
    "vacancies": 1
   },
@@ -799,8 +799,8 @@
    "name": "Bloomreach",
    "ok": 1,
    "failed": 0,
-   "listings": 52,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 53,
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": "greenhouse",
    "vacancies": 0
   },
@@ -809,16 +809,7 @@
    "ok": 1,
    "failed": 0,
    "listings": 1,
-   "checked_at": "2026-12-18T07:24:27Z",
-   "ats": "workable",
-   "vacancies": 0
-  },
-  {
-   "name": "ChiroCat",
-   "ok": 1,
-   "failed": 0,
-   "listings": 1,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": "workable",
    "vacancies": 0
   },
@@ -826,9 +817,18 @@
    "name": "Solidgate",
    "ok": 1,
    "failed": 0,
-   "listings": 54,
-   "checked_at": "2026-12-18T07:24:27Z",
+   "listings": 53,
+   "checked_at": "2026-12-18T18:27:19Z",
    "ats": "ashby",
+   "vacancies": 0
+  },
+  {
+   "name": "ChiroCat",
+   "ok": 1,
+   "failed": 0,
+   "listings": 1,
+   "checked_at": "2026-12-18T18:27:19Z",
+   "ats": "workable",
    "vacancies": 0
   }
  ]
